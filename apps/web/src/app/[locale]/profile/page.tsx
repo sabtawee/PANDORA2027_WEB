@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { auth, signIn } from "@/core/auth";
 import { prisma } from "@/core/db/prisma";
-import { redirect } from "@/core/i18n/navigation";
+import { Link, redirect } from "@/core/i18n/navigation";
 import { routing, type Locale } from "@/core/i18n/routing";
 import { buildMetadata, localeUrl } from "@/core/seo";
 import { ImageField } from "@/core/ui/ImageField";
 import { RefreshMe } from "@/core/ui/UserMenu";
+import { isGameAccountEnabled } from "@/modules/game-account/service";
 import { invitePath } from "@/modules/referral/invite";
 import { ShareButtons } from "@/modules/share/ShareButtons";
 import { saveProfile } from "./actions";
@@ -27,12 +28,14 @@ export default async function ProfilePage({ params, searchParams }: PageProps<"/
   if (!session?.user) return redirect({ href: "/login", locale });
   const userId = session.user.id;
 
-  const [t, ts, sp, user, accounts] = await Promise.all([
+  const [t, ts, tg, sp, user, accounts, gameEnabled] = await Promise.all([
     getTranslations("profile"),
     getTranslations("share"),
+    getTranslations("gameAccount"),
     searchParams,
     prisma.user.findUniqueOrThrow({ where: { id: userId }, select: { name: true, email: true, image: true, locale: true, createdAt: true } }),
     prisma.account.findMany({ where: { userId }, select: { provider: true } }),
+    isGameAccountEnabled(),
   ]);
   const providers = new Set(accounts.map((a) => a.provider));
   const error = ERRORS.find((e) => e === sp.error);
@@ -123,6 +126,19 @@ export default async function ProfilePage({ params, searchParams }: PageProps<"/
           ))}
         </ul>
       </div>
+
+      {/* ───── Game ID ───── */}
+      {gameEnabled && (
+        <div className="panel mt-4 flex flex-wrap items-center justify-between gap-4 p-6">
+          <div>
+            <h2 className="font-medium">{tg("pageTitle")}</h2>
+            <p className="mt-1 text-sm text-muted">{tg("profileLink")}</p>
+          </div>
+          <Link href="/game-accounts" className="btn-gold text-sm">
+            {tg("profileLinkCta")}
+          </Link>
+        </div>
+      )}
 
       {/* ───── Invite link ───── */}
       <div className="panel mt-4 p-6">

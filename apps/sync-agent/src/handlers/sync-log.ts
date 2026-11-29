@@ -1,0 +1,50 @@
+import type { Pool, PoolConnection } from "mariadb";
+
+/**
+ * The agent's own bookkeeping table inside the game DB. rAthena's `login`
+ * table is MyISAM (no transactions), so this log is what makes a retried
+ * job safe: it records "this job is creating <username>" before the insert.
+ */
+export async function ensureSyncLog(db: Pool) {
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS web_sync_log (
+      idempotency_key VARCHAR(128) NOT NULL PRIMARY KEY,
+      job_type        VARCHAR(32)  NOT NULL,
+      username        VARCHAR(23)  NULL,
+      account_id      INT UNSIGNED NULL,
+      created_at      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      KEY username (username)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`);
+  // IDs frozen for a sale, with the values to put back when they are released.
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS web_account_lock (
+      account_id      INT UNSIGNED NOT NULL PRIMARY KEY,
+      prev_state      INT UNSIGNED NOT NULL,
+      prev_unban_time INT UNSIGNED NOT NULL,
+      lock_key        VARCHAR(128) NOT NULL,
+      locked_at       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`);
+}
+
+export interface SyncLogRow {
+  idempotency_key: string;
+  username: string | null;
+  account_id: number | null;
+}
+
+export async function readLog(conn: PoolConnection, key: string): Promise<SyncLogRow | undefined> {
+  const rows: SyncLogRow[] = await conn.query("SELECT idempotency_key, username, account_id FROM web_sync_log WHERE idempotency_key = ?", [key]);
+  return rows[0];
+}
+
+/** Serialize work on one resource across agent processes (MariaDB named lock). */
+export async function withLock<T>(conn: PoolConnection, name: string, fn: () => Promise<T>): Promise<T> {
+  const [{ got }] = await conn.query("SELECT GET_LOCK(?, 10) AS got", [name]);
+  if (Number(got) !== 1) throw new Error(`Could not get lock ${name}`);
+  try {
+    return await fn();
+  } finally {
+    await conn.query("SELECT RELEASE_LOCK(?)", [name]);
+  }
+}

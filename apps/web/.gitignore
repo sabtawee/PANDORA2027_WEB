@@ -45,3 +45,6 @@ next-env.d.ts
 
 # admin-uploaded images (see core/media/storage.ts)
 /uploads/
+
+# transfer slips (never public, see core/media/private.ts)
+/uploads-private/

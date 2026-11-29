@@ -34,6 +34,16 @@ const schema = z.object({
   prizeTh: z.string().trim().max(300),
   prizeEn: z.string().trim().max(300),
   maxSignupsPerIp24h: z.coerce.number().int().min(0).max(1000),
+  maxGameAccountsPerUser: z.coerce.number().int().min(1).max(100),
+  market: z.object({
+    feePercent: z.coerce.number().int().min(0).max(50),
+    minAccountAgeDays: z.coerce.number().int().min(0).max(365),
+    resellCooldownDays: z.coerce.number().int().min(0).max(365),
+    payoutHoldHours: z.coerce.number().int().min(0).max(720),
+    confirmTimeoutHours: z.coerce.number().int().min(1).max(720),
+    maxPrice: z.coerce.number().int().min(1).max(100_000_000),
+    topupInfo: z.string().trim().max(500),
+  }),
 });
 
 export async function saveSettings(formData: FormData) {
@@ -56,6 +66,16 @@ export async function saveSettings(formData: FormData) {
     prizeTh: s("prizeTh"),
     prizeEn: s("prizeEn"),
     maxSignupsPerIp24h: s("maxSignupsPerIp24h"),
+    maxGameAccountsPerUser: s("maxGameAccountsPerUser"),
+    market: {
+      feePercent: s("marketFeePercent"),
+      minAccountAgeDays: s("marketMinAccountAgeDays"),
+      resellCooldownDays: s("marketResellCooldownDays"),
+      payoutHoldHours: s("marketPayoutHoldHours"),
+      confirmTimeoutHours: s("marketConfirmTimeoutHours"),
+      maxPrice: s("marketMaxPrice"),
+      topupInfo: s("marketTopupInfo"),
+    },
   });
 
   const values: Partial<Record<SettingKey, unknown>> = {
@@ -66,6 +86,8 @@ export async function saveSettings(formData: FormData) {
     "modules.enabled": parsed.modules,
     leaderboard: { prizeTh: parsed.prizeTh, prizeEn: parsed.prizeEn },
     fraud: { maxSignupsPerIp24h: parsed.maxSignupsPerIp24h },
+    gameAccount: { maxPerUser: parsed.maxGameAccountsPerUser },
+    market: parsed.market,
   };
 
   const beforeRows = await prisma.setting.findMany({ where: { key: { in: Object.keys(values) } } });

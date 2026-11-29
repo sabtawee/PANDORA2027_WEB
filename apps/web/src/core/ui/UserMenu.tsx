@@ -43,6 +43,7 @@ export function UserMenu() {
   const pathname = usePathname();
   const [me, setMe] = useState<Me | undefined>(undefined); // undefined = loading
   const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const box = useRef<HTMLDivElement>(null);
 
   // Refetch on navigation (returning from login, logout redirects) and when a
@@ -86,6 +87,24 @@ export function UserMenu() {
   }
 
   const name = me.name || t("player");
+
+  const copyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(me.memberCode);
+    } catch {
+      // Older browsers / non-secure origins: fall back to a hidden textarea.
+      const ta = document.createElement("textarea");
+      ta.value = me.memberCode;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
   const item = "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm hover:bg-bg-raised";
 
   return (
@@ -122,10 +141,46 @@ export function UserMenu() {
               </p>
             </div>
           </div>
+          <div className="mb-1 flex items-center justify-between gap-2 border-b border-line px-3 pb-3">
+            <div className="min-w-0">
+              <p className="text-[11px] text-faint">{t("memberCode")}</p>
+              <p className="font-mono tracking-widest text-gold-bright">{me.memberCode}</p>
+            </div>
+            <button
+              type="button"
+              onClick={copyCode}
+              aria-label={t("copyMemberCode")}
+              className={`shrink-0 rounded-md border px-2.5 py-1 text-xs transition-colors ${copied ? "border-success/60 text-success" : "border-line-strong text-muted hover:border-gold hover:text-text"}`}
+            >
+              {copied ? `✓ ${t("copied")}` : t("copy")}
+            </button>
+          </div>
           <Link href="/dashboard" role="menuitem" className={item} onClick={() => setOpen(false)}>
             <span aria-hidden>🎁</span>
             {t("dashboard")}
           </Link>
+          {me.gameAccounts && (
+            <Link href="/game-accounts" role="menuitem" className={item} onClick={() => setOpen(false)}>
+              <span aria-hidden>🎮</span>
+              {t("gameAccounts")}
+            </Link>
+          )}
+          {me.market && (
+            <>
+              <Link href="/market" role="menuitem" className={item} onClick={() => setOpen(false)}>
+                <span aria-hidden>🏪</span>
+                {t("market")}
+              </Link>
+              <Link href="/trades" role="menuitem" className={item} onClick={() => setOpen(false)}>
+                <span aria-hidden>⇄</span>
+                {t("trades")}
+              </Link>
+              <Link href="/wallet" role="menuitem" className={item} onClick={() => setOpen(false)}>
+                <span aria-hidden>💰</span>
+                {t("wallet")}
+              </Link>
+            </>
+          )}
           <Link href="/profile" role="menuitem" className={item} onClick={() => setOpen(false)}>
             <span aria-hidden>👤</span>
             {t("profile")}

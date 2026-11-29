@@ -3,15 +3,22 @@ import { notFound } from "next/navigation";
 import { pickLocale } from "@/core/i18n/localized";
 import { requireAdmin } from "@/core/admin/session";
 import { getUserDetail } from "@/modules/admin/users";
+import { creditBalance } from "@/modules/credits/service";
+import { gameAccountsWithJobs } from "@/modules/sync/admin";
+import { adjustCreditsAction } from "../../credits/actions";
+import { syncJobAction } from "../../sync/actions";
 import { Badge, Card, Field, Flash, fmtDate, inputCls, PageTitle, SaveButton } from "../../ui";
 import { adjustPoints, setUserStatus } from "../actions";
 
 const REF_TONE = { PENDING: "default", QUALIFIED: "success", REJECTED: "danger" } as const;
+const GAME_TONE = { PENDING: "gold", ACTIVE: "success", FAILED: "danger" } as const;
+const GAME_LABEL = { PENDING: "รอสร้างในเกม", ACTIVE: "ใช้งานได้", FAILED: "สร้างไม่สำเร็จ" } as const;
 
 export default async function UserDetailPage({ params, searchParams }: PageProps<"/admin/users/[id]">) {
   await requireAdmin("ADMIN");
-  const [{ id }, { ok }] = await Promise.all([params, searchParams]);
-  const detail = await getUserDetail(id);
+  const [{ id }, sp] = await Promise.all([params, searchParams]);
+  const { ok } = sp;
+  const [detail, gameAccounts, credits] = await Promise.all([getUserDetail(id), gameAccountsWithJobs(id), creditBalance(id)]);
   if (!detail) notFound();
   const { user, ledger, balance, sameIp, sameDevice } = detail;
   const banned = user.status === "BANNED";
@@ -29,6 +36,8 @@ export default async function UserDetailPage({ params, searchParams }: PageProps
         </span>
       </PageTitle>
       <Flash ok={ok} />
+      {typeof sp.done === "string" && <p className="mb-4 rounded-md border border-success/40 bg-success/10 px-3 py-2 text-sm text-success">{sp.done} ✓</p>}
+      {typeof sp.err === "string" && <p className="mb-4 rounded-md border border-ember/40 bg-ember/10 px-3 py-2 text-sm text-ember">{sp.err}</p>}
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
@@ -98,6 +107,42 @@ export default async function UserDetailPage({ params, searchParams }: PageProps
             </dl>
           </Card>
 
+          <Card title={`ID เกม (${gameAccounts.length})`}>
+            {gameAccounts.length === 0 ? (
+              <p className="text-sm text-faint">ยังไม่ได้สร้าง ID เกม</p>
+            ) : (
+              <ul className="divide-y divide-line text-sm">
+                {gameAccounts.map(({ link, job }) => (
+                  <li key={link.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                    <span>
+                      <span className="font-mono">{link.username}</span>
+                      {link.rathenaAccountId && <span className="ml-2 text-xs text-faint">account_id {link.rathenaAccountId}</span>}
+                    </span>
+                    <span className="flex flex-wrap items-center gap-2">
+                      <Badge tone={GAME_TONE[link.status]}>{GAME_LABEL[link.status]}</Badge>
+                      {link.error && <span className="text-xs text-ember">{link.error}</span>}
+                      <span className="text-xs text-faint">{fmtDate(link.createdAt, false)}</span>
+                      {job && job.status !== "DONE" && (
+                        <form action={syncJobAction}>
+                          <input type="hidden" name="id" value={job.id} />
+                          <input type="hidden" name="back" value={`/admin/users/${user.id}`} />
+                          <button name="op" value="sync" className="btn-gold px-3 py-1 text-xs">
+                            {job.status === "FAILED" ? "ลองซิงก์ใหม่" : "ซิงก์ตอนนี้"}
+                          </button>
+                        </form>
+                      )}
+                      {job && (
+                        <Link href={`/admin/sync?q=${encodeURIComponent(link.username)}`} className="text-xs text-gold-bright hover:underline">
+                          ดูงานซิงก์
+                        </Link>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+
           <Card title="ประวัติแต้ม (100 รายการล่าสุด)">
             {ledger.length === 0 ? (
               <p className="text-sm text-faint">ยังไม่มี</p>
@@ -153,6 +198,20 @@ export default async function UserDetailPage({ params, searchParams }: PageProps
         </div>
 
         <div className="space-y-6">
+          <Card title="เครดิตเว็บ">
+            <p className="text-2xl font-semibold text-gold-bright tabular-nums">{credits.toLocaleString()}</p>
+            <form action={adjustCreditsAction} className="mt-3 space-y-3">
+              <input type="hidden" name="userId" value={user.id} />
+              <Field label="ปรับเครดิต" hint="ติดลบเพื่อหัก (หักเกินยอดคงเหลือไม่ได้) · ปกติให้เติมผ่านหน้าเติมเครดิต">
+                <input type="number" name="amount" required className={inputCls} />
+              </Field>
+              <Field label="เหตุผล (บังคับ)">
+                <input name="note" required minLength={3} maxLength={200} className={inputCls} />
+              </Field>
+              <SaveButton>ปรับเครดิต</SaveButton>
+            </form>
+          </Card>
+
           <Card title="ปรับแต้ม">
             <form action={adjustPoints} className="space-y-3">
               <input type="hidden" name="userId" value={user.id} />

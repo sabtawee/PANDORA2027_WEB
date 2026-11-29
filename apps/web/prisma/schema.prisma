@@ -48,6 +48,11 @@ model User {
   rewardClaims   RewardClaim[]
   gameAccounts   GameAccountLink[]
   auditLogs      AuditLog[]
+  creditWallet   CreditWallet?
+  creditLedger   CreditLedger[]
+  creditTopups   CreditTopup[]
+  tradesSold     GameAccountTrade[] @relation("seller")
+  tradesBought   GameAccountTrade[] @relation("buyer")
   signupFingerprint String?        @db.VarChar(64)
   signupIp          String?        @db.VarChar(45)
 
@@ -294,17 +299,78 @@ model ItemCatalog {
 
 // ───────────────────────────── Game account link ─────────────────────────────
 
-model GameAccountLink {
-  id               String   @id @default(cuid())
-  userId           String
-  username         String   @unique @db.VarChar(23)
-  /// rAthena login.account_id, filled once the agent creates it
-  rathenaAccountId Int?     @unique
-  createdAt        DateTime @default(now())
+enum GameAccountStatus {
+  /// Waiting for the sync agent to create it in game
+  PENDING
+  ACTIVE
+  /// The agent gave up (see error); the user can remove it and pick another name
+  FAILED
+}
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+model GameAccountLink {
+  id               String            @id @default(cuid())
+  userId           String
+  username         String            @unique @db.VarChar(23)
+  status           GameAccountStatus @default(PENDING)
+  /// Error code from the agent when status = FAILED
+  error            String?           @db.VarChar(255)
+  /// rAthena login.account_id, filled once the agent creates it
+  rathenaAccountId Int?              @unique
+  /// Copied from rAthena by the sync agent (see GameCharacter)
+  lastGameLoginAt  DateTime?
+  gameLoginCount   Int               @default(0)
+  /// rAthena login.state (0 = ok, 5 = banned) and unban_time (unix s)
+  gameState        Int               @default(0)
+  gameUnbanTime    Int               @default(0)
+  /// When the agent last sent this account's data
+  gameSyncedAt     DateTime?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @default(now()) @updatedAt
+
+  /// The trade this ID is currently in (listed, reserved, locked …). One at a time.
+  activeTradeId    String?           @unique
+
+  user       User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  characters GameCharacter[]
+  trades     GameAccountTrade[]
 
   @@index([userId])
+}
+
+/// Read-only copy of a rAthena character, pushed by the sync agent every minute.
+/// The game DB stays the source of truth; never edit these rows from the web.
+model GameCharacter {
+  /// rAthena char.char_id
+  charId           Int       @id
+  rathenaAccountId Int
+  slot             Int
+  name             String    @db.VarChar(30)
+  jobId            Int
+  baseLevel        Int
+  jobLevel         Int
+  zeny             Int
+  hp               Int
+  maxHp            Int
+  sp               Int
+  maxSp            Int
+  str              Int
+  agi              Int
+  vit              Int
+  int              Int
+  dex              Int
+  luk              Int
+  lastMap          String    @db.VarChar(16)
+  online           Boolean   @default(false)
+  guildName        String?   @db.VarChar(30)
+  partyName        String?   @db.VarChar(30)
+  lastLogin        DateTime?
+  /// Unix seconds when a pending deletion completes; 0 = not being deleted
+  deleteDate       Int       @default(0)
+  syncedAt         DateTime  @default(now()) @updatedAt
+
+  account GameAccountLink @relation(fields: [rathenaAccountId], references: [rathenaAccountId], onDelete: Cascade)
+
+  @@index([rathenaAccountId])
 }
 
 // ───────────────────────────── Sync (outbox) ─────────────────────────────
@@ -315,6 +381,9 @@ enum SyncJobType {
   DELIVER_REWARD
   BAN
   UNBAN
+  LOCK_ACCOUNT
+  UNLOCK_ACCOUNT
+  TRANSFER_ACCOUNT
 }
 
 enum SyncJobStatus {
@@ -484,4 +553,164 @@ model AuditLog {
   @@index([createdAt])
   @@index([adminId, createdAt])
   @@index([entity, target])
+}
+
+// ───────────────────────────── Web credits (escrow for the ID market) ─────────────────────────────
+
+/// Credits are bought from staff (top-up with a bank slip) and can only be spent on the site.
+model CreditWallet {
+  userId    String   @id
+  /// Never negative; changed only together with a CreditLedger row
+  balance   Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum CreditReason {
+  /// Staff approved a top-up
+  TOPUP
+  /// Staff correction (+/-)
+  ADJUST
+  /// Buyer's credits held while an ID purchase is in progress
+  PURCHASE_HOLD
+  /// Held credits returned (trade cancelled / rejected)
+  REFUND
+  /// Seller paid after the hold period (price minus fee)
+  SALE
+}
+
+model CreditLedger {
+  id           String       @id @default(cuid())
+  userId       String
+  amount       Int
+  balanceAfter Int
+  reason       CreditReason
+  tradeId      String?
+  topupId      String?
+  /// Staff member for TOPUP / ADJUST
+  adminId      String?
+  note         String?      @db.VarChar(255)
+  createdAt    DateTime     @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([tradeId])
+}
+
+enum TopupStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model CreditTopup {
+  id        String      @id @default(cuid())
+  userId    String
+  /// Credits requested (= baht transferred)
+  amount    Int
+  /// Private upload key of the transfer slip (never public)
+  slipKey   String      @db.VarChar(120)
+  /// What the player typed: bank, time, reference
+  reference String?     @db.VarChar(200)
+  status    TopupStatus @default(PENDING)
+  adminId   String?
+  adminNote String?     @db.VarChar(255)
+  decidedAt DateTime?
+  createdAt DateTime    @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
+}
+
+// ───────────────────────────── Game ID market ─────────────────────────────
+
+enum TradeMode {
+  /// Public listing on the market
+  MARKET
+  /// Offer to one named member (by their referral code)
+  DIRECT
+}
+
+enum TradePayment {
+  /// Paid in web credits, held by the site until the ID is delivered
+  CREDIT
+  /// Paid outside the site; the site only guarantees the ID handover
+  OFFSITE
+}
+
+enum TradeStatus {
+  /// Seller listed it; the agent is freezing the ID (it goes on the market once frozen)
+  PENDING_LOCK
+  /// ID frozen in game and on the market / offer waiting for the named buyer
+  LISTED
+  /// Unused since listings lock up front (kept for old rows)
+  RESERVED
+  /// A buyer committed (credits held); waiting for both sides to confirm
+  LOCKED
+  /// Both confirmed; staff must approve
+  AWAITING_ADMIN
+  /// Approved; agent is handing the ID to the buyer
+  TRANSFERRING
+  COMPLETED
+  CANCELLED
+  REJECTED
+  /// Handover failed; staff must look at it (Sync page)
+  FAILED
+}
+
+model GameAccountTrade {
+  id                String       @id @default(cuid())
+  linkId            String
+  sellerId          String
+  buyerId           String?
+  mode              TradeMode
+  payment           TradePayment
+  /// Credits (CREDIT) or baht (OFFSITE, informational)
+  price             Int
+  /// Fee rate locked in when the buyer commits
+  feePercent        Int          @default(0)
+  title             String?      @db.VarChar(80)
+  description       String?      @db.Text
+  sellerContact     String?      @db.VarChar(100)
+  buyerContact      String?      @db.VarChar(100)
+  status            TradeStatus  @default(PENDING_LOCK)
+  /// Seller's current game password, sealed for the agent; proves ownership at lock time
+  sealedProof       String?      @db.Text
+  /// New game password chosen by the buyer, sealed; moved into the TRANSFER job on approval
+  sealedNewPassword String?      @db.Text
+  /// What the buyer gets, read from the game at lock time
+  snapshot          Json?
+  reservedAt        DateTime?
+  lockedAt          DateTime?
+  buyerConfirmedAt  DateTime?
+  sellerConfirmedAt DateTime?
+  adminId           String?
+  adminNote         String?      @db.VarChar(255)
+  decidedAt         DateTime?
+  completedAt       DateTime?
+  /// CREDIT: when the seller gets paid (after the dispute window)
+  payoutAt          DateTime?
+  paidOutAt         DateTime?
+  refundedAt        DateTime?
+  /// SELLER / BUYER / ADMIN / SYSTEM
+  cancelledBy       String?      @db.VarChar(10)
+  cancelReason      String?      @db.VarChar(255)
+  disputedAt        DateTime?
+  disputeNote       String?      @db.VarChar(500)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  link   GameAccountLink @relation(fields: [linkId], references: [id], onDelete: Cascade)
+  seller User            @relation("seller", fields: [sellerId], references: [id], onDelete: Cascade)
+  buyer  User?           @relation("buyer", fields: [buyerId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([mode, status, createdAt])
+  @@index([sellerId, createdAt])
+  @@index([buyerId, createdAt])
+  @@index([linkId])
 }

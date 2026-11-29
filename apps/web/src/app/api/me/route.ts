@@ -1,6 +1,8 @@
 import { auth } from "@/core/auth";
 import { pickLocale } from "@/core/i18n/localized";
 import { routing, type Locale } from "@/core/i18n/routing";
+import { isGameAccountEnabled } from "@/modules/game-account/service";
+import { isMarketEnabled } from "@/modules/market/service";
 import { getBalance, getLifetimeEarned } from "@/modules/points/service";
 import { getActiveTiers, resolveTier, TIER_COLORS } from "@/modules/rewards/tiers";
 
@@ -10,6 +12,12 @@ export interface MeResponse {
     image: string | null;
     points: number;
     tier: { title: string; color: string } | null;
+    /** Show the "My game IDs" menu item */
+    gameAccounts: boolean;
+    /** Show market / trades / wallet menu items */
+    market: boolean;
+    /** Member code: others enter it to send this member an ID transfer offer */
+    memberCode: string;
   };
 }
 
@@ -25,7 +33,13 @@ export async function GET(req: Request) {
   const q = new URL(req.url).searchParams.get("locale") ?? "";
   const locale: Locale = (routing.locales as readonly string[]).includes(q) ? (q as Locale) : routing.defaultLocale;
   const userId = session.user.id;
-  const [points, lifetime, tiers] = await Promise.all([getBalance(userId), getLifetimeEarned(userId), getActiveTiers()]);
+  const [points, lifetime, tiers, gameAccounts, market] = await Promise.all([
+    getBalance(userId),
+    getLifetimeEarned(userId),
+    getActiveTiers(),
+    isGameAccountEnabled(),
+    isMarketEnabled(),
+  ]);
   const current = resolveTier(lifetime, tiers).current;
 
   return Response.json(
@@ -35,6 +49,9 @@ export async function GET(req: Request) {
         image: session.user.image ?? null,
         points,
         tier: current ? { title: pickLocale(current.title, locale), color: TIER_COLORS[current.key] ?? "var(--gold)" } : null,
+        gameAccounts,
+        market,
+        memberCode: session.user.referralCode,
       },
     } satisfies MeResponse,
     { headers },

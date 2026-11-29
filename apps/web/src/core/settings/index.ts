@@ -12,6 +12,26 @@ export const SETTING_DEFAULTS = {
   leaderboard: { prizeTh: "", prizeEn: "" },
   /** Anti-fraud limits. 0 = off. Net cafés share one IP, so keep this generous. */
   fraud: { maxSignupsPerIp24h: 10 },
+  /** Game IDs one web member (Google/Discord login) may create. IDs can be traded, so allow several. */
+  gameAccount: { maxPerUser: 10 },
+  /** Game ID market. Credits are only spendable on the site (no cash-out). */
+  market: {
+    /** % of the price kept by the site when a CREDIT sale completes */
+    feePercent: 5,
+    /** A game ID must be this old before it can be sold */
+    minAccountAgeDays: 3,
+    /** After buying an ID, wait this long before reselling it */
+    resellCooldownDays: 7,
+    /** Seller is paid this long after handover; the buyer can report a problem meanwhile */
+    payoutHoldHours: 48,
+    /** A locked trade is cancelled if both sides haven't confirmed within this time */
+    confirmTimeoutHours: 72,
+    maxPrice: 1_000_000,
+    /** Bank details shown on the top-up page */
+    topupInfo: "",
+  },
+  /** Written by the sync API each time the agent polls (not edited by hand). */
+  "sync.agent": { lastSeenAt: null as string | null, ip: null as string | null },
   "modules.enabled": {
     preregister: true,
     quests: true,
@@ -20,6 +40,7 @@ export const SETTING_DEFAULTS = {
     news: false,
     gameAccount: false,
     ranking: false,
+    market: false,
   },
 };
 

@@ -20,6 +20,11 @@ export async function SiteHeader() {
               {t("news")}
             </Link>
           )}
+          {modules.market && (
+            <Link href="/market" className="hidden text-sm text-muted hover:text-text sm:inline">
+              {t("market")}
+            </Link>
+          )}
           <Link href="/leaderboard" className="hidden text-sm text-muted hover:text-text sm:inline">
             {t("leaderboard")}
           </Link>

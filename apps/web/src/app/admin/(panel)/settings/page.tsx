@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireAdmin } from "@/core/admin/session";
 import { getSetting, SETTING_DEFAULTS } from "@/core/settings";
 import { Card, Field, Flash, inputCls, PageTitle, SaveButton } from "../ui";
@@ -17,12 +18,13 @@ const MODULE_LABELS: Record<string, string> = {
   rewards: "รับของรางวัล",
   news: "ข่าวสาร",
   gameAccount: "สร้าง ID เกม",
+  market: "ตลาดซื้อขาย ID + เครดิต",
   ranking: "Ranking",
 };
 
 export default async function SettingsPage({ searchParams }: PageProps<"/admin/settings">) {
   await requireAdmin("ADMIN");
-  const [{ ok }, launch, links, tracking, maintenance, modules, leaderboard, fraud] = await Promise.all([
+  const [{ ok }, launch, links, tracking, maintenance, modules, leaderboard, fraud, gameAccount, market] = await Promise.all([
     searchParams,
     getSetting("site.launch"),
     getSetting("site.links"),
@@ -31,7 +33,10 @@ export default async function SettingsPage({ searchParams }: PageProps<"/admin/s
     getSetting("modules.enabled"),
     getSetting("leaderboard"),
     getSetting("fraud"),
+    getSetting("gameAccount"),
+    getSetting("market"),
   ]);
+  const mk = { ...SETTING_DEFAULTS.market, ...market };
   const mods = { ...SETTING_DEFAULTS["modules.enabled"], ...modules };
 
   return (
@@ -98,6 +103,45 @@ export default async function SettingsPage({ searchParams }: PageProps<"/admin/s
           <p className="mt-3 text-xs text-faint">
             Turnstile (กันบอท) {process.env.TURNSTILE_SECRET_KEY ? "เปิดอยู่" : "ยังไม่ได้ตั้งค่า — ใส่ TURNSTILE_SECRET_KEY และ NEXT_PUBLIC_TURNSTILE_SITE_KEY ใน .env"}
           </p>
+        </Card>
+
+        <Card title="ID เกม">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="สร้าง ID เกมได้สูงสุดต่อ 1 บัญชีเว็บ" hint="นับ ID ที่รอสร้าง + ใช้งานได้ (ไม่นับที่สร้างไม่สำเร็จ) · บัญชีเว็บ 1 บัญชี = Google หรือ Discord">
+              <input type="number" name="maxGameAccountsPerUser" min={1} max={100} defaultValue={gameAccount.maxPerUser} className={inputCls} />
+            </Field>
+          </div>
+          <p className="mt-3 text-xs text-faint">
+            ต้องเปิด module “สร้าง ID เกม” ด้านล่างด้วย · สถานะการซิงก์ดูได้ที่เมนู <Link href="/admin/sync" className="text-gold-bright hover:underline">ซิงก์เกม</Link>
+          </p>
+        </Card>
+
+        <Card title="ตลาดซื้อขาย ID / เครดิต">
+          <div className="grid gap-4 sm:grid-cols-3">
+            <Field label="ค่าธรรมเนียม (%)" hint="หักจากผู้ขาย เฉพาะการขายด้วยเครดิต">
+              <input type="number" name="marketFeePercent" min={0} max={50} defaultValue={mk.feePercent} className={inputCls} />
+            </Field>
+            <Field label="อายุ ID ขั้นต่ำก่อนขาย (วัน)">
+              <input type="number" name="marketMinAccountAgeDays" min={0} max={365} defaultValue={mk.minAccountAgeDays} className={inputCls} />
+            </Field>
+            <Field label="ซื้อแล้วขายต่อได้หลัง (วัน)">
+              <input type="number" name="marketResellCooldownDays" min={0} max={365} defaultValue={mk.resellCooldownDays} className={inputCls} />
+            </Field>
+            <Field label="ช่วงแจ้งปัญหา / ถือเครดิต (ชม.)" hint="ผู้ขายได้เครดิตหลังพ้นช่วงนี้">
+              <input type="number" name="marketPayoutHoldHours" min={0} max={720} defaultValue={mk.payoutHoldHours} className={inputCls} />
+            </Field>
+            <Field label="หมดเวลายืนยัน (ชม.)" hint="ล็อกแล้วไม่ยืนยันภายในเวลานี้ → ยกเลิกอัตโนมัติ">
+              <input type="number" name="marketConfirmTimeoutHours" min={1} max={720} defaultValue={mk.confirmTimeoutHours} className={inputCls} />
+            </Field>
+            <Field label="ราคาสูงสุด">
+              <input type="number" name="marketMaxPrice" min={1} max={100000000} defaultValue={mk.maxPrice} className={inputCls} />
+            </Field>
+          </div>
+          <div className="mt-4">
+            <Field label="ข้อมูลบัญชีรับโอน (แสดงในหน้าเติมเครดิต)" hint="เช่น ธนาคาร / เลขบัญชี / ชื่อบัญชี / PromptPay">
+              <textarea name="marketTopupInfo" rows={3} maxLength={500} defaultValue={mk.topupInfo} className={inputCls} />
+            </Field>
+          </div>
         </Card>
 
         <Card title="Module / สถานะ">
