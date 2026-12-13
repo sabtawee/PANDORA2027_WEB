@@ -1,5 +1,5 @@
 -- AlterTable
-ALTER TABLE `gameaccountlink` ADD COLUMN `gameLoginCount` INTEGER NOT NULL DEFAULT 0,
+ALTER TABLE `GameAccountLink` ADD COLUMN `gameLoginCount` INTEGER NOT NULL DEFAULT 0,
     ADD COLUMN `gameState` INTEGER NOT NULL DEFAULT 0,
     ADD COLUMN `gameSyncedAt` DATETIME(3) NULL,
     ADD COLUMN `gameUnbanTime` INTEGER NOT NULL DEFAULT 0,

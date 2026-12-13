@@ -1,3 +1,3 @@
 -- AlterTable
-ALTER TABLE `gameaccounttrade` ADD COLUMN `sealedNewPassword` TEXT NULL;
+ALTER TABLE `GameAccountTrade` ADD COLUMN `sealedNewPassword` TEXT NULL;
 
