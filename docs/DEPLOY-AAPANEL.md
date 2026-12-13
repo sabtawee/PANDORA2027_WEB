@@ -33,6 +33,7 @@ nano apps/web/.env
 | `NEXT_PUBLIC_SITE_URL` | `https://your-domain.com` (ต้องตั้งก่อน build — ค่า `NEXT_PUBLIC_*` ฝังตอน build) |
 | `AUTH_SECRET` | `npx auth secret` |
 | `AUTH_TRUST_HOST` | `true` (อยู่หลัง nginx) |
+| `AUTH_URL` | `https://your-domain.com` — ถ้าไม่ตั้ง URL callback ของ login อาจกลายเป็น `localhost:3000` |
 | Google / Discord OAuth | เพิ่ม Redirect URI `https://your-domain.com/api/auth/callback/google` และ `/discord` ในคอนโซลของแต่ละเจ้า |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | คีย์จริง (ไม่ใช่ test key) |
 | `UPLOAD_DIR` | `/www/wwwroot/pandora-data/uploads` |
