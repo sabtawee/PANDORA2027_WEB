@@ -48,3 +48,6 @@ next-env.d.ts
 
 # transfer slips (never public, see core/media/private.ts)
 /uploads-private/
+
+# item catalog + icons built by `npm run items:build` (see scripts/items/build.ts)
+/item-assets/

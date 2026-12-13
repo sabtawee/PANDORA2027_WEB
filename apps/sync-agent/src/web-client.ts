@@ -1,4 +1,4 @@
-import { SYNC_API, type GameAccountSnapshot, type SyncJobAck, type SyncJobDTO, type SyncJobType } from "@pandora/shared";
+import { SYNC_API, type GameAccountSnapshot, type ItemDbPush, type SyncJobAck, type SyncJobDTO, type SyncJobType } from "@pandora/shared";
 import { SYNC_SIGNATURE_HEADER, SYNC_TIMESTAMP_HEADER, syncSignature } from "@pandora/shared/crypto";
 import type { AgentConfig } from "./env.ts";
 
@@ -29,6 +29,9 @@ export function webClient(cfg: AgentConfig) {
     },
     async ack(id: string, ack: SyncJobAck): Promise<void> {
       await call("POST", SYNC_API.ack(id), JSON.stringify(ack));
+    },
+    async pushItemDb(push: ItemDbPush): Promise<void> {
+      await call("POST", SYNC_API.itemDb, JSON.stringify(push));
     },
     async pushGameData(accounts: GameAccountSnapshot[]): Promise<void> {
       await call("POST", SYNC_API.gameData, JSON.stringify({ accounts }));

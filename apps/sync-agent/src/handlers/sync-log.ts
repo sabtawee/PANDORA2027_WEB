@@ -25,6 +25,17 @@ export async function ensureSyncLog(db: Pool) {
       lock_key        VARCHAR(128) NOT NULL,
       locked_at       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`);
+  // Reloads asked of the map server; the web_reload NPC (npc/custom/web_reload.txt) runs them.
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS web_reload_request (
+      id           INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      kind         VARCHAR(16)  NOT NULL,
+      ref          VARCHAR(128) NOT NULL,
+      requested_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      done_at      DATETIME     NULL,
+      UNIQUE KEY ref (ref),
+      KEY pending (kind, done_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`);
 }
 
 export interface SyncLogRow {

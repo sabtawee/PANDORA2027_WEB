@@ -27,3 +27,24 @@ export function jobTier(id: number): "novice" | "first" | "second" | "trans" {
   if (id >= 4008 && id <= 4022) return "trans";
   return "second";
 }
+
+/** Base job (0–23) → artwork in public/classes. 13/21 are the mounted Knight/Crusader. */
+const ART: Record<number, string> = {
+  0: "novice", 1: "swordman", 2: "mage", 3: "archer", 4: "acolyte", 5: "merchant", 6: "thief",
+  7: "knight", 8: "priest", 9: "wizard", 10: "blacksmith", 11: "hunter", 12: "assassin", 13: "knight",
+  14: "crusader", 15: "monk", 16: "sage", 17: "rogue", 18: "alchemist", 19: "bard", 20: "dancer", 21: "crusader",
+  23: "supernovice",
+};
+
+/**
+ * Artwork path for a job, or null when we have none (Gunslinger, Ninja, Taekwon line, costumes).
+ * Transcendent (4001–4022) and baby (4023–4044) jobs reuse their base job's art.
+ */
+export function jobArt(id: number): string | null {
+  let base = id;
+  if (id >= 4001 && id <= 4022) base = id - 4001;
+  else if (id >= 4023 && id <= 4044) base = id - 4023;
+  else if (id === 4045) base = 23;
+  const key = ART[base];
+  return key ? `/classes/${key}.png` : null;
+}

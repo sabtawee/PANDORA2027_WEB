@@ -194,8 +194,10 @@
   },
   "classes": {
     "title": "Choose your path",
-    "subtitle": "Six starting classes, each branching into the path that fits you",
-    "placeholderNote": "Placeholder artwork",
+    "subtitle": "Six starting classes, each advancing into a second class",
+    "first": "1st class",
+    "second": "2nd class",
+    "artCredit": "Artwork © Gravity Co., Ltd.",
     "swordman": {
       "name": "Swordman",
       "desc": "Sturdy front line that takes hits for the team"
@@ -204,9 +206,9 @@
       "name": "Mage",
       "desc": "Elemental spells and area damage from afar"
     },
-    "archer": {
-      "name": "Archer",
-      "desc": "Precise, agile ranged attacks"
+    "merchant": {
+      "name": "Merchant",
+      "desc": "Trading, crafting and making money"
     },
     "acolyte": {
       "name": "Acolyte",
@@ -216,9 +218,33 @@
       "name": "Thief",
       "desc": "Fast, evasive, relentless strikes"
     },
-    "merchant": {
-      "name": "Merchant",
-      "desc": "Trading, crafting and making money"
+    "archer": {
+      "name": "Archer",
+      "desc": "Precise, agile ranged attacks"
+    },
+    "knight": {
+      "name": "Knight",
+      "desc": "Heavy-hitting tank, rides a Peco Peco"
+    },
+    "wizard": {
+      "name": "Wizard",
+      "desc": "Devastating area spells that clear whole packs"
+    },
+    "blacksmith": {
+      "name": "Blacksmith",
+      "desc": "Forges and refines gear, hits hard with axes"
+    },
+    "priest": {
+      "name": "Priest",
+      "desc": "Master healer and buffer, bane of the undead"
+    },
+    "assassin": {
+      "name": "Assassin",
+      "desc": "Katars and poison, lightning-fast critical hits"
+    },
+    "hunter": {
+      "name": "Hunter",
+      "desc": "Traps and a falcon companion, deadly from range"
     }
   },
   "gameAccount": {
@@ -288,7 +314,8 @@
       "map": "Map",
       "guild": "Guild",
       "party": "Party",
-      "deleting": "This character is being deleted"
+      "deleting": "This character is being deleted",
+      "viewItems": "View items"
     },
     "sell": "Sell / transfer this ID",
     "inTrade": "In a trade",
@@ -532,5 +559,64 @@
       "pending": "You already have 3 pending requests",
       "rate": "Too many requests, wait a moment"
     }
+  },
+  "items": {
+    "pageTitle": "Character items",
+    "tab": {
+      "inventory": "Inventory",
+      "cart": "Cart",
+      "storage": "Storage"
+    },
+    "filter": {
+      "all": "All",
+      "usable": "Usable",
+      "equip": "Equipment",
+      "etc": "Etc"
+    },
+    "group": {
+      "main": "Equipment",
+      "costume": "Costume",
+      "shadow": "Shadow"
+    },
+    "slot": {
+      "headTop": "Head (top)",
+      "headMid": "Head (mid)",
+      "headLow": "Head (low)",
+      "armor": "Armor",
+      "weapon": "Weapon",
+      "shield": "Shield",
+      "garment": "Garment",
+      "shoes": "Shoes",
+      "accR": "Accessory (R)",
+      "accL": "Accessory (L)",
+      "ammo": "Ammo"
+    },
+    "empty": "No items here",
+    "emptySlot": "Empty",
+    "pick": "Select an item to see its details",
+    "stat": {
+      "type": "Type",
+      "weight": "Weight",
+      "atk": "Attack",
+      "matk": "Magic attack",
+      "def": "Defense",
+      "range": "Range",
+      "equipLevel": "Required level",
+      "weaponLevel": "Weapon level",
+      "armorLevel": "Armor level",
+      "amount": "Amount",
+      "cards": "Card slots",
+      "options": "Random options",
+      "enchant": "Enchant grade"
+    },
+    "broken": "Broken",
+    "bound": "Bound",
+    "crafted": "Crafted",
+    "expires": "Expires",
+    "noInfo": "This item is not in the item catalog yet.",
+    "option": "Option",
+    "syncedAt": "Updated {time}",
+    "notSynced": "Not synced yet",
+    "delayNote": "The game saves items every few minutes and on logout, so this can lag behind the game a little."
   }
 }

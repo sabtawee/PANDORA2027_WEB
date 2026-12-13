@@ -13,6 +13,8 @@ export const SYNC_JOB_TYPES = [
   "LOCK_ACCOUNT",
   "UNLOCK_ACCOUNT",
   "TRANSFER_ACCOUNT",
+  "PULL_ITEM_DB",
+  "APPLY_ITEM_DB",
 ] as const;
 
 export type SyncJobType = (typeof SYNC_JOB_TYPES)[number];
@@ -57,7 +59,53 @@ export type SyncJobPayloadMap = {
   LOCK_ACCOUNT: LockAccountPayload;
   UNLOCK_ACCOUNT: UnlockAccountPayload;
   TRANSFER_ACCOUNT: TransferAccountPayload;
+  PULL_ITEM_DB: PullItemDbPayload;
+  APPLY_ITEM_DB: ApplyItemDbPayload;
 };
+
+// ───────────────────────────── Item DB editor ─────────────────────────────
+
+/** Ask the agent to read rAthena's item_db YAML and upload it (SYNC_API.itemDb). */
+export interface PullItemDbPayload {
+  /** Who asked, for the agent log */
+  requestedBy: string;
+}
+
+/**
+ * Write every published web override to db/import/item_db_web.yml (the whole
+ * file is replaced, so re-running a job is safe) and optionally hot-reload.
+ */
+export interface ApplyItemDbPayload {
+  /** ItemDbRelease.id; the agent refuses to write a release older than the one on disk */
+  releaseId: number;
+  /** "now" = @reloaditemdb via the web_reload NPC; "restart" = picked up on the next map-server start */
+  reload: "now" | "restart";
+  /** Each entry: Id + only the keys to set (rAthena merges them over the base item) */
+  entries: ({ Id: number } & Record<string, unknown>)[];
+}
+
+export interface ApplyItemDbResult {
+  written: boolean;
+  /** true when a newer release was already on disk, so this one was skipped */
+  skipped?: boolean;
+  entries: number;
+  /** "done" = the map server reloaded; "pending" = the NPC did not answer in time; "not_requested" = reload on restart */
+  reload: "done" | "pending" | "not_requested";
+}
+
+/** One chunk of the base item_db upload (agent → web). */
+export interface ItemDbPush {
+  /** Hash of all YAML files read; rows of other revisions are dropped after the final chunk */
+  revision: string;
+  /** Chunk number, from 0 */
+  part: number;
+  final: boolean;
+  /** Total entries in this revision (sent with every chunk) */
+  total: number;
+  /** Server mode the files were read in */
+  mode: "renewal" | "prerenewal";
+  items: ({ Id: number } & Record<string, unknown>)[];
+}
 
 /**
  * Freeze a game ID while it is being sold: nobody can log in, so nothing can
@@ -137,6 +185,8 @@ export const SYNC_API = {
   ack: (id: string) => `/api/sync/jobs/${encodeURIComponent(id)}/ack`,
   /** Agent → web: character snapshots (POST GameDataPush) */
   gameData: "/api/sync/game-data",
+  /** Agent → web: base item_db upload in chunks (POST ItemDbPush) */
+  itemDb: "/api/sync/item-db",
 } as const;
 
 // ───────────────────────────── Game → Web snapshots ─────────────────────────────
@@ -171,6 +221,30 @@ export interface GameCharacterSnapshot {
   deleteDate: number;
 }
 
+export type GameItemLocation = "INVENTORY" | "CART" | "STORAGE";
+
+/** One rAthena item row (inventory / cart_inventory / storage). */
+export interface GameItemSnapshot {
+  location: GameItemLocation;
+  /** null for account storage */
+  charId: number | null;
+  itemId: number;
+  amount: number;
+  /** rAthena EQP_* bitmask where it is worn; 0 = not equipped */
+  equip: number;
+  identify: boolean;
+  refine: number;
+  /** 1 = broken */
+  attribute: number;
+  cards: [number, number, number, number];
+  /** Random options that are set (id ≠ 0) */
+  options: { id: number; value: number; param: number }[];
+  enchantGrade: number;
+  bound: number;
+  /** Unix seconds; 0 = permanent */
+  expireTime: number;
+}
+
 /** A game account plus all its characters. The web replaces what it had for this account. */
 export interface GameAccountSnapshot {
   accountId: number;
@@ -181,6 +255,8 @@ export interface GameAccountSnapshot {
   /** Unix seconds; 0 = not temporarily banned */
   unbanTime: number;
   characters: GameCharacterSnapshot[];
+  /** Every item of the account (all characters + storage). Omitted by older agents → web keeps what it had. */
+  items?: GameItemSnapshot[];
 }
 
 export interface GameDataPush {

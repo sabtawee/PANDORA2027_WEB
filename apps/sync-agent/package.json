@@ -14,11 +14,13 @@
   "dependencies": {
     "@pandora/shared": "^0.1.0",
     "dotenv": "^18.0.10",
-    "mariadb": "^3.5.4"
+    "mariadb": "^3.5.4",
+    "js-yaml": "^4.3.2"
   },
   "devDependencies": {
     "@types/node": "^20",
     "tsx": "^4.23.15",
-    "typescript": "^5"
+    "typescript": "^5",
+    "@types/js-yaml": "^4.0.9"
   }
 }

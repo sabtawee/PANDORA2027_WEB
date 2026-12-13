@@ -1,4 +1,5 @@
 import "dotenv/config";
+import path from "node:path";
 
 export function requireEnv(name: string): string {
   const value = process.env[name];
@@ -20,6 +21,10 @@ export function loadConfig() {
     md5Passwords: /^(1|true|yes)$/i.test(process.env.RATHENA_MD5_PASSWORDS ?? ""),
     /** login.state written while an ID is frozen for a sale (any non-zero value refuses login; 5 = "blocked") */
     lockState: Math.max(1, Number(process.env.RATHENA_LOCK_STATE) || 5),
+    /** rAthena folder (holds db/item_db.yml); needed only for the item DB editor jobs */
+    rathenaDir: process.env.RATHENA_DIR ? path.resolve(process.env.RATHENA_DIR) : "",
+    /** Which item_db imports rAthena reads: must match how the map server was compiled (PRERE) */
+    rathenaMode: (/^pre/i.test(process.env.RATHENA_MODE ?? "") ? "prerenewal" : "renewal") as "renewal" | "prerenewal",
   };
 }
 

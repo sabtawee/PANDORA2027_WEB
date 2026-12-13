@@ -10,6 +10,7 @@ const NAV: { href: string; label: string; min: AdminRole }[] = [
   { href: "/admin/fraud", label: "Fraud Review", min: "ADMIN" },
   { href: "/admin/sync", label: "ซิงก์เกม", min: "ADMIN" },
   { href: "/admin/trades", label: "ซื้อขาย ID", min: "ADMIN" },
+  { href: "/admin/item-db", label: "Item DB", min: "ADMIN" },
   { href: "/admin/credits", label: "เติมเครดิต", min: "ADMIN" },
   { href: "/admin/news", label: "ข่าวสาร", min: "EDITOR" },
   { href: "/admin/settings", label: "ตั้งค่าเว็บ", min: "ADMIN" },

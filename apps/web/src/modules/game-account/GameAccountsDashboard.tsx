@@ -1,10 +1,11 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import type { GameCharacter } from "@/generated/prisma/client";
 import { Link } from "@/core/i18n/navigation";
 import type { Locale } from "@/core/i18n/routing";
 import { createGameAccount, removeGameAccount } from "./actions";
 import { AutoRefresh } from "./AutoRefresh";
-import { jobName, jobTier } from "./jobs";
+import { jobArt, jobName, jobTier } from "./jobs";
 import { prisma } from "@/core/db/prisma";
 import { CancelTradeButton } from "@/modules/market/CancelTradeButton";
 import { isMarketEnabled, sellBlock, type SellBlock } from "@/modules/market/service";
@@ -286,29 +287,46 @@ function AccountDetail({
 }
 
 function CharacterCard({ t, c, nf }: { t: T; c: GameCharacter; nf: Intl.NumberFormat }) {
+  const art = jobArt(c.jobId);
   return (
     <article className={`panel border-l-4 p-4 ${TIER_ACCENT[jobTier(c.jobId)]}`}>
-      <header className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h4 className="truncate text-lg font-medium">{c.name}</h4>
-          <p className="text-sm text-gold-bright">{jobName(c.jobId)}</p>
-        </div>
-        <span className={`flex shrink-0 items-center gap-1.5 text-xs ${c.online ? "text-success" : "text-faint"}`}>
-          <span className={`inline-block size-2 rounded-full ${c.online ? "bg-success" : "bg-line-strong"}`} />
-          {c.online ? t("onlineNow") : t("offline")}
-        </span>
-      </header>
+      <header className="flex items-start gap-4">
+        {art && (
+          <div className="relative h-32 w-24 shrink-0 overflow-hidden rounded-lg bg-bg-sunken">
+            <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-gold/15 to-transparent" />
+            <Image
+              src={art}
+              alt={jobName(c.jobId)}
+              fill
+              sizes="96px"
+              className="object-contain object-bottom p-1 drop-shadow-[0_4px_8px_rgba(0,0,0,0.5)]"
+            />
+          </div>
+        )}
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h4 className="truncate text-lg font-medium">{c.name}</h4>
+              <p className="text-sm text-gold-bright">{jobName(c.jobId)}</p>
+            </div>
+            <span className={`flex shrink-0 items-center gap-1.5 text-xs ${c.online ? "text-success" : "text-faint"}`}>
+              <span className={`inline-block size-2 rounded-full ${c.online ? "bg-success" : "bg-line-strong"}`} />
+              {c.online ? t("onlineNow") : t("offline")}
+            </span>
+          </div>
 
-      <div className="mt-3 flex gap-6 text-sm">
-        <p>
-          <span className="text-xs text-faint">Base Lv </span>
-          <span className="text-lg font-semibold tabular-nums">{c.baseLevel}</span>
-        </p>
-        <p>
-          <span className="text-xs text-faint">Job Lv </span>
-          <span className="text-lg font-semibold tabular-nums">{c.jobLevel}</span>
-        </p>
-      </div>
+          <div className="mt-3 flex gap-6 text-sm">
+            <p>
+              <span className="text-xs text-faint">Base Lv </span>
+              <span className="text-lg font-semibold tabular-nums">{c.baseLevel}</span>
+            </p>
+            <p>
+              <span className="text-xs text-faint">Job Lv </span>
+              <span className="text-lg font-semibold tabular-nums">{c.jobLevel}</span>
+            </p>
+          </div>
+        </div>
+      </header>
 
       <div className="mt-3 space-y-1.5">
         <Bar label="HP" value={c.hp} max={c.maxHp} color="bg-success" nf={nf} />
@@ -332,6 +350,10 @@ function CharacterCard({ t, c, nf }: { t: T; c: GameCharacter; nf: Intl.NumberFo
       </dl>
 
       {c.deleteDate > 0 && <p className="mt-3 text-xs text-ember">{t("char.deleting")}</p>}
+
+      <Link href={`/game-accounts/characters/${c.charId}`} className="btn-ghost mt-3 block py-1.5 text-center text-sm">
+        {t("char.viewItems")} →
+      </Link>
     </article>
   );
 }

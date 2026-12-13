@@ -33,6 +33,22 @@ const characterSchema = z.object({
   deleteDate: int.min(0),
 });
 
+const itemSchema = z.object({
+  location: z.enum(["INVENTORY", "CART", "STORAGE"]),
+  charId: int.positive().nullable(),
+  itemId: int.positive(),
+  amount: int.min(0),
+  equip: int.min(0),
+  identify: z.boolean(),
+  refine: int.min(0).max(255),
+  attribute: int.min(0),
+  cards: z.tuple([int, int, int, int]),
+  options: z.array(z.object({ id: int, value: int, param: int })).max(5),
+  enchantGrade: int.min(0),
+  bound: int.min(0),
+  expireTime: int.min(0),
+});
+
 export const gameDataSchema = z.object({
   accounts: z
     .array(
@@ -43,6 +59,8 @@ export const gameDataSchema = z.object({
         state: int.min(0),
         unbanTime: int.min(0),
         characters: z.array(characterSchema).max(30),
+        // 15 chars × (inventory + cart) + storage stays well below this
+        items: z.array(itemSchema).max(20_000).optional(),
       }),
     )
     .max(500),
@@ -84,6 +102,23 @@ export async function applyGameData(accounts: GameAccountSnapshot[]) {
       for (const c of a.characters) {
         const data = { ...c, rathenaAccountId: a.accountId, lastLogin: date(c.lastLogin) };
         await tx.gameCharacter.upsert({ where: { charId: c.charId }, create: data, update: data });
+      }
+      // Older agents don't send items: keep what we had instead of wiping it.
+      if (a.items) {
+        await tx.gameItem.deleteMany({ where: { rathenaAccountId: a.accountId } });
+        if (a.items.length) {
+          await tx.gameItem.createMany({
+            data: a.items.map(({ cards, options, ...it }) => ({
+              ...it,
+              rathenaAccountId: a.accountId,
+              card0: cards[0],
+              card1: cards[1],
+              card2: cards[2],
+              card3: cards[3],
+              options: options.length ? options : undefined,
+            })),
+          });
+        }
       }
     });
     updated++;

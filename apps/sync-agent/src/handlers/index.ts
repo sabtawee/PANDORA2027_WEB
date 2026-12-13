@@ -2,6 +2,7 @@ import type { SyncJobDTO, SyncJobType } from "@pandora/shared";
 import type { AgentConfig } from "../env.ts";
 import { lockAccount, transferAccount, unlockAccount } from "./account-lock.ts";
 import { createGameAccount } from "./create-account.ts";
+import { applyItemDb, pullItemDb } from "./item-db.ts";
 
 type Handler<T extends SyncJobType> = (job: SyncJobDTO<T>, cfg: AgentConfig) => Promise<Record<string, unknown>>;
 
@@ -14,6 +15,8 @@ export const handlers: { [T in SyncJobType]?: Handler<T> } = {
   LOCK_ACCOUNT: async (job, cfg) => ({ ...(await lockAccount(job, cfg)) }),
   UNLOCK_ACCOUNT: async (job) => ({ ...(await unlockAccount(job)) }),
   TRANSFER_ACCOUNT: async (job, cfg) => ({ ...(await transferAccount(job, cfg)) }),
+  PULL_ITEM_DB: async (job, cfg) => ({ ...(await pullItemDb(job, cfg)) }),
+  APPLY_ITEM_DB: async (job, cfg) => ({ ...(await applyItemDb(job, cfg)) }),
 };
 
 export const supportedTypes = Object.keys(handlers) as SyncJobType[];

@@ -8,16 +8,18 @@ function createClient(url: string) {
   return new PrismaClient({ adapter });
 }
 
-const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient; prismaUrl?: string };
+const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient; prismaUrl?: string; prismaClass?: typeof PrismaClient };
 
 function getClient(): PrismaClient {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL is not set");
-  // Rebuild if .env changed while `next dev` was running (it reloads env, not globals).
-  if (!globalForPrisma.prisma || globalForPrisma.prismaUrl !== url) {
+  // Rebuild if .env changed while `next dev` was running (it reloads env, not globals),
+  // or `prisma generate` produced a new client class (new models after a migration).
+  if (!globalForPrisma.prisma || globalForPrisma.prismaUrl !== url || globalForPrisma.prismaClass !== PrismaClient) {
     void globalForPrisma.prisma?.$disconnect();
     globalForPrisma.prisma = createClient(url);
     globalForPrisma.prismaUrl = url;
+    globalForPrisma.prismaClass = PrismaClient;
   }
   return globalForPrisma.prisma;
 }

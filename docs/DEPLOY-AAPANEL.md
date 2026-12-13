@@ -96,6 +96,24 @@ location / {
 `X-Forwarded-For` / `X-Real-IP` จำเป็น — ระบบ anti-fraud, audit log และ `SYNC_IP_ALLOWLIST` อ่าน IP จาก header เหล่านี้
 (ถ้าใช้ Cloudflare proxy จะใช้ `CF-Connecting-IP` ให้อัตโนมัติ)
 
+## 6.5 ข้อมูลไอเทม + รูปไอเทม (หน้า "ดูไอเทม" ของตัวละคร)
+
+ชื่อ คำอธิบาย และรูปไอเทม สร้างจากไฟล์เซิร์ฟเวอร์ rAthena + client RO ด้วยสคริปต์ ไม่ได้อยู่ใน git
+ให้รันบนเครื่องที่มีทั้งสองโฟลเดอร์ (เช่นเครื่อง dev):
+
+```bash
+npm run items:build -w web -- --server D:/Github/PANDORA2027_SV --client D:/RO/Game_20261112 --out ./item-assets
+```
+
+ได้โฟลเดอร์ `apps/web/item-assets` (~65 MB: `items/`, `icon/`, `collection/`) → zip แล้วอัปโหลดไปไว้ที่
+`/www/wwwroot/pandora-data/item-assets` และตั้งใน `apps/web/.env`:
+
+```
+ITEM_ASSET_DIR=/www/wwwroot/pandora-data/item-assets
+```
+
+รันใหม่และอัปโหลดทับทุกครั้งที่เพิ่มไอเทม custom หรือแพตช์ client — เว็บจะโหลดข้อมูลใหม่เองภายใน 1 นาที ไม่ต้อง restart
+
 ## 7. อัปเดตเวอร์ชันใหม่
 
 ```bash
@@ -135,3 +153,31 @@ pm2 start ecosystem.config.cjs --only pandora-web   # ถ้าเกมอย�
 
 ถ้าเกมอยู่คนละเครื่อง ให้รัน sync-agent บนเครื่องเกมแทน (`npm ci && npm run start -w sync-agent`)
 โดยตั้ง `WEB_URL=https://your-domain.com` และใส่ IP เครื่องเกมใน `SYNC_IP_ALLOWLIST`
+
+## แก้ Item DB จากหน้าแอดมิน (`/admin/item-db`)
+
+rAthena ตั้ง `use_sql_db: no` ไว้ item_db จึงเป็นไฟล์ YAML บนเครื่องเกม เว็บไม่แตะไฟล์เอง
+แต่ทำงานแบบนี้:
+
+1. **ดึง item_db** → sync agent อ่าน `db/item_db.yml` และไฟล์ที่ import ต่อกันมา แล้วอัปโหลดขึ้นเว็บ (ใช้แสดงค่าเดิม)
+2. แอดมินแก้ไอเทม → บันทึกเป็น **draft** (เก็บเฉพาะค่าที่ต่างจากเซิร์ฟเวอร์)
+3. **Publish** → agent เขียน `db/import/item_db_web.yml` ใหม่ทั้งไฟล์ (มี backup 10 ชุดล่าสุดใน
+   `db/import/.item_db_web_backup/`) แล้วให้ NPC `web_reload` สั่ง `@reloaditemdb`
+
+ตั้งค่าครั้งแรก:
+
+- `apps/sync-agent/.env`:
+  - `RATHENA_DIR=/path/to/rathena` — โฟลเดอร์ rAthena บนเครื่องที่ agent รัน
+  - `RATHENA_MODE=renewal` (หรือ `prerenewal` ถ้าคอมไพล์ด้วย `PRERE`)
+- ฝั่ง rAthena (มีใน repo PANDORA2027_SV แล้ว):
+  - `db/import/item_db.yml` ต้องมี `Footer.Imports` → `db/import/item_db_web.yml` (agent จะไม่ยอมเขียนถ้าไม่มี)
+  - `npc/addon/systems/web_reload.txt` โหลดใน `npc/scripts_custom.conf` — สร้างตาราง `web_reload_request` เอง
+    และเช็คคำขอทุก 10 วิ (ใช้ SQL connection ของ map-server = DB เกม)
+  - `item_db_web.yml` อยู่ใน `.gitignore` — agent สร้างไฟล์เปล่าให้ตอนเริ่มทำงาน
+- user ที่รัน agent ต้องเขียนไฟล์ใน `db/import/` ได้
+
+สิทธิ์: Admin แก้ค่าทั่วไปและ publish ได้ · Script/EquipScript/UnEquipScript และ "ย้อนกลับ" ทำได้เฉพาะ Super Admin
+· ทุกการแก้บันทึกใน Audit Log
+
+ข้อควรรู้: ชื่อ คำอธิบาย และรูปที่ผู้เล่นเห็นมาจาก client (itemInfo/GRF) — แก้จากเว็บไม่เปลี่ยน ·
+ไอเทม ID ใหม่ต้อง patch client ด้วย · Script ที่ผิด rAthena จะแจ้งใน log ของ map-server ตอน reload

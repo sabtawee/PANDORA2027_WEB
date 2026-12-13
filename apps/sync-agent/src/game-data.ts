@@ -1,8 +1,10 @@
 import { createHash } from "node:crypto";
-import type { GameAccountSnapshot, GameCharacterSnapshot } from "@pandora/shared";
+import type { GameAccountSnapshot, GameCharacterSnapshot, GameItemLocation, GameItemSnapshot } from "@pandora/shared";
 import { gameDb } from "./game-db.ts";
 
 const CHUNK = 100;
+/** Accounts per POST: with items a snapshot can be a few thousand rows. */
+const PUSH_BATCH = 20;
 
 /** What we last sent per account, so unchanged accounts aren't re-sent every minute. */
 const sentHash = new Map<number, string>();
@@ -36,6 +38,55 @@ interface CharRow {
   party_name: string | null;
 }
 
+const ITEM_COLS = `nameid, amount, equip, identify, refine, attribute, card0, card1, card2, card3,
+  option_id0, option_val0, option_parm0, option_id1, option_val1, option_parm1, option_id2, option_val2, option_parm2,
+  option_id3, option_val3, option_parm3, option_id4, option_val4, option_parm4, expire_time, bound, enchantgrade`;
+
+type ItemRow = Record<string, number>;
+
+function toItem(r: ItemRow, location: GameItemLocation, charId: number | null): GameItemSnapshot {
+  const options = [0, 1, 2, 3, 4]
+    .map((i) => ({ id: r[`option_id${i}`], value: r[`option_val${i}`], param: r[`option_parm${i}`] }))
+    .filter((o) => o.id !== 0);
+  return {
+    location,
+    charId,
+    itemId: r.nameid,
+    amount: r.amount,
+    equip: r.equip,
+    identify: r.identify > 0,
+    refine: r.refine,
+    attribute: r.attribute,
+    cards: [r.card0, r.card1, r.card2, r.card3],
+    options,
+    enchantGrade: r.enchantgrade ?? 0,
+    bound: r.bound,
+    expireTime: r.expire_time,
+  };
+}
+
+/** Inventory + cart of every character, and Kafra storage, grouped by account id. */
+async function readItems(accountIds: number[], chars: { char_id: number; account_id: number }[]): Promise<Map<number, GameItemSnapshot[]>> {
+  const db = gameDb();
+  const out = new Map<number, GameItemSnapshot[]>();
+  const add = (accountId: number, item: GameItemSnapshot) => {
+    const list = out.get(accountId) ?? [];
+    list.push(item);
+    out.set(accountId, list);
+  };
+  const accountOf = new Map(chars.map((c) => [c.char_id, c.account_id]));
+  const charIds = [...accountOf.keys()];
+  if (charIds.length) {
+    for (const [table, location] of [["inventory", "INVENTORY"], ["cart_inventory", "CART"]] as const) {
+      const rows: (ItemRow & { char_id: number })[] = await db.query(`SELECT char_id, ${ITEM_COLS} FROM ${table} WHERE char_id IN (?) ORDER BY id`, [charIds]);
+      for (const r of rows) add(accountOf.get(r.char_id)!, toItem(r, location, r.char_id));
+    }
+  }
+  const rows: (ItemRow & { account_id: number })[] = await db.query(`SELECT account_id, ${ITEM_COLS} FROM storage WHERE account_id IN (?) ORDER BY id`, [accountIds]);
+  for (const r of rows) add(r.account_id, toItem(r, "STORAGE", null));
+  return out;
+}
+
 /** Read snapshots for the given rAthena account ids (accounts missing from `login` are skipped). */
 export async function readSnapshots(accountIds: number[]): Promise<GameAccountSnapshot[]> {
   const db = gameDb();
@@ -57,6 +108,7 @@ export async function readSnapshots(accountIds: number[]): Promise<GameAccountSn
         ORDER BY c.char_num`,
       [ids],
     );
+    const items = await readItems(ids, chars);
     const byAccount = new Map<number, GameCharacterSnapshot[]>();
     for (const c of chars) {
       const list = byAccount.get(c.account_id) ?? [];
@@ -95,6 +147,7 @@ export async function readSnapshots(accountIds: number[]): Promise<GameAccountSn
         state: a.state,
         unbanTime: a.unban_time,
         characters: byAccount.get(a.account_id) ?? [],
+        items: items.get(a.account_id) ?? [],
       });
     }
   }
@@ -117,8 +170,8 @@ const hashOf = (s: GameAccountSnapshot) => createHash("sha1").update(JSON.string
 export async function syncGameData(push: (accounts: GameAccountSnapshot[]) => Promise<void>): Promise<number> {
   const snapshots = await readSnapshots(await linkedAccountIds());
   const changed = snapshots.filter((s) => sentHash.get(s.accountId) !== hashOf(s));
-  for (let i = 0; i < changed.length; i += CHUNK) {
-    const batch = changed.slice(i, i + CHUNK);
+  for (let i = 0; i < changed.length; i += PUSH_BATCH) {
+    const batch = changed.slice(i, i + PUSH_BATCH);
     await push(batch);
     for (const s of batch) sentHash.set(s.accountId, hashOf(s));
   }

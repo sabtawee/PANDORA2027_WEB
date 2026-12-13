@@ -32,6 +32,8 @@ export const SETTING_DEFAULTS = {
   },
   /** Written by the sync API each time the agent polls (not edited by hand). */
   "sync.agent": { lastSeenAt: null as string | null, ip: null as string | null },
+  /** Last item_db upload from the agent (PULL_ITEM_DB), for /admin/item-db. Not edited by hand. */
+  "itemdb.base": { revision: null as string | null, total: 0, mode: "", pulledAt: null as string | null },
   "modules.enabled": {
     preregister: true,
     quests: true,

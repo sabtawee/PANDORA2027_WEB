@@ -332,6 +332,7 @@ model GameAccountLink {
 
   user       User               @relation(fields: [userId], references: [id], onDelete: Cascade)
   characters GameCharacter[]
+  items      GameItem[]
   trades     GameAccountTrade[]
 
   @@index([userId])
@@ -373,6 +374,43 @@ model GameCharacter {
   @@index([rathenaAccountId])
 }
 
+enum GameItemLocation {
+  INVENTORY
+  CART
+  STORAGE
+}
+
+/// Read-only copy of rAthena inventory / cart_inventory / storage rows, replaced
+/// per account on every agent push. Names and icons come from ITEM_ASSET_DIR.
+model GameItem {
+  id               Int              @id @default(autoincrement())
+  rathenaAccountId Int
+  /// null = account (Kafra) storage
+  charId           Int?
+  location         GameItemLocation
+  itemId           Int
+  amount           Int
+  /// rAthena EQP_* bitmask; 0 = not worn
+  equip            Int              @default(0)
+  identify         Boolean          @default(true)
+  refine           Int              @default(0)
+  attribute        Int              @default(0)
+  card0            Int              @default(0)
+  card1            Int              @default(0)
+  card2            Int              @default(0)
+  card3            Int              @default(0)
+  /// [{ id, value, param }] random options
+  options          Json?
+  enchantGrade     Int              @default(0)
+  bound            Int              @default(0)
+  expireTime       Int              @default(0)
+
+  account GameAccountLink @relation(fields: [rathenaAccountId], references: [rathenaAccountId], onDelete: Cascade)
+
+  @@index([rathenaAccountId, location])
+  @@index([charId, location])
+}
+
 // ───────────────────────────── Sync (outbox) ─────────────────────────────
 
 enum SyncJobType {
@@ -384,6 +422,8 @@ enum SyncJobType {
   LOCK_ACCOUNT
   UNLOCK_ACCOUNT
   TRANSFER_ACCOUNT
+  PULL_ITEM_DB
+  APPLY_ITEM_DB
 }
 
 enum SyncJobStatus {
@@ -713,4 +753,56 @@ model GameAccountTrade {
   @@index([sellerId, createdAt])
   @@index([buyerId, createdAt])
   @@index([linkId])
+}
+
+// ───────────────────────────── Item DB editor (rAthena item_db YAML) ─────────────────────────────
+
+/// rAthena item_db as read from the game server's YAML files (without the web's own import file).
+/// Uploaded by the sync agent (PULL_ITEM_DB); the editor shows it as "the original value".
+model ItemDbBase {
+  id       Int    @id
+  aegis    String @db.VarChar(64)
+  name     String @db.VarChar(120)
+  type     String @db.VarChar(20)
+  /// Full YAML entry as JSON
+  data     Json
+  revision String @db.VarChar(64)
+
+  @@index([aegis])
+  @@index([name])
+}
+
+/// Web edits to one item. `published` is what is live in db/import/item_db_web.yml,
+/// `draft` what the next publish will write (only when hasDraft).
+model ItemDbOverride {
+  itemId      Int       @id
+  /// Live keys (null = no live override)
+  published   Json?
+  /// Pending keys; null with hasDraft = remove the override on publish
+  draft       Json?
+  hasDraft    Boolean   @default(false)
+  /// Item id not in the base item_db (needs a client patch to show)
+  isNew       Boolean   @default(false)
+  note        String?   @db.VarChar(255)
+  updatedById String?
+  updatedAt   DateTime  @updatedAt
+  publishedAt DateTime?
+
+  @@index([hasDraft])
+}
+
+/// One publish: the full set of overrides written to the game server, and what changed.
+model ItemDbRelease {
+  id          Int      @id @default(autoincrement())
+  /// Every published override after this release: [{ Id, ...keys }]
+  entries     Json
+  /// [{ itemId, before, after }] (before/after = override keys, null = none)
+  changes     Json
+  reload      String   @db.VarChar(10)
+  /// "rollback:<id>" when this release restores an older one
+  note        String?  @db.VarChar(255)
+  /// SyncJob.idempotencyKey ("item-db:<id>")
+  jobKey      String   @unique @db.VarChar(128)
+  createdById String?
+  createdAt   DateTime @default(now())
 }

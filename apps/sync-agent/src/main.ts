@@ -10,6 +10,7 @@ import { PermanentError } from "./handlers/errors.ts";
 import { handlers, supportedTypes } from "./handlers/index.ts";
 import { syncGameData } from "./game-data.ts";
 import { ensureSyncLog } from "./handlers/sync-log.ts";
+import { ensureWebFile } from "./item-db.ts";
 import { webClient } from "./web-client.ts";
 
 const BATCH = 10;
@@ -61,7 +62,14 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {
   await ensureSyncLog(gameDb());
-  log(`sync agent started → ${cfg.webUrl}, every ${cfg.pollMs} ms, jobs: ${supportedTypes.join(", ")}, game data every ${cfg.gameDataMs / 1000} s, passwords: ${cfg.md5Passwords ? "MD5" : "plain"}`);
+  if (cfg.rathenaDir) {
+    try {
+      if (ensureWebFile(cfg.rathenaDir)) log("created empty db/import/item_db_web.yml");
+    } catch (err) {
+      log("could not create item_db_web.yml:", (err as Error).message);
+    }
+  }
+  log(`sync agent started → ${cfg.webUrl}, every ${cfg.pollMs} ms, jobs: ${supportedTypes.join(", ")}, game data every ${cfg.gameDataMs / 1000} s, passwords: ${cfg.md5Passwords ? "MD5" : "plain"}, rAthena dir: ${cfg.rathenaDir || "(not set — item DB jobs fail)"} [${cfg.rathenaMode}]`);
 
   while (!stopping) {
     let full = false;

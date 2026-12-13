@@ -15,7 +15,8 @@
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
     "admin:create": "tsx --conditions=react-server scripts/admin-create.ts",
-    "news:sample": "tsx scripts/seed-sample-news.ts"
+    "news:sample": "tsx scripts/seed-sample-news.ts",
+    "items:build": "tsx scripts/items/build.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",
@@ -34,13 +35,16 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/js-yaml": "^4.0.9",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "dotenv": "^18.0.10",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "js-yaml": "^4.3.2",
     "prisma": "^7.10.1",
+    "sharp": "^0.35.5",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5"

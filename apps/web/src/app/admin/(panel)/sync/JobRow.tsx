@@ -14,6 +14,8 @@ export const TYPE_LABEL: Record<string, string> = {
   LOCK_ACCOUNT: "ล็อก ID (ขาย)",
   UNLOCK_ACCOUNT: "ปลดล็อก ID",
   TRANSFER_ACCOUNT: "ส่งมอบ ID",
+  PULL_ITEM_DB: "ดึง Item DB",
+  APPLY_ITEM_DB: "Publish Item DB",
 };
 const ERROR_LABEL: Record<string, string> = {
   USERNAME_TAKEN: "ID นี้มีในเกมแล้ว",
