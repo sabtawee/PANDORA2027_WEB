@@ -8,6 +8,8 @@ export const revalidate = 3600;
 const PUBLIC_PATHS = [
   { path: "", priority: 1, changeFrequency: "daily" as const },
   { path: "/leaderboard", priority: 0.5, changeFrequency: "daily" as const },
+  { path: "/terms", priority: 0.2, changeFrequency: "weekly" as const },
+  { path: "/privacy", priority: 0.2, changeFrequency: "weekly" as const },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

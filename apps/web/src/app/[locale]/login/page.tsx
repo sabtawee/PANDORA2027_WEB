@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { auth } from "@/core/auth";
-import { redirect } from "@/core/i18n/navigation";
+import { Link, redirect } from "@/core/i18n/navigation";
 import type { Locale } from "@/core/i18n/routing";
 import { buildMetadata } from "@/core/seo";
 import { LoginForm } from "./LoginForm";
@@ -53,7 +53,12 @@ export default async function LoginPage({ params, searchParams }: PageProps<"/[l
           />
         </div>
 
-        <p className="mt-6 text-xs leading-relaxed text-faint">{t("terms")}</p>
+        <p className="mt-6 text-xs leading-relaxed text-faint">
+          {t.rich("terms", {
+            terms: (c) => <Link href="/terms" className="underline hover:text-gold">{c}</Link>,
+            privacy: (c) => <Link href="/privacy" className="underline hover:text-gold">{c}</Link>,
+          })}
+        </p>
       </div>
     </section>
   );

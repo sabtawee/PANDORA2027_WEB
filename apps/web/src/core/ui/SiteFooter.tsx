@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/core/i18n/navigation";
 import { getSetting } from "@/core/settings";
 
 export async function SiteFooter() {
@@ -22,6 +23,10 @@ export async function SiteFooter() {
             ))}
           </nav>
         )}
+        <nav aria-label={t("terms")} className="mb-3 flex justify-center gap-4">
+          <Link href="/terms" className="hover:text-gold">{t("terms")}</Link>
+          <Link href="/privacy" className="hover:text-gold">{t("privacy")}</Link>
+        </nav>
         <p>{t("disclaimer")}</p>
         <p className="mt-2">{t("rights", { year: new Date().getFullYear() })}</p>
       </div>
