@@ -108,6 +108,12 @@
     "more": "แชร์อื่นๆ",
     "followPage": "กดติดตามเพจ Facebook เพื่อไม่พลาดข่าวสาร"
   },
+  "sharePage": {
+    "label": "แชร์หน้านี้",
+    "copy": "คัดลอกลิงก์",
+    "copied": "คัดลอกแล้ว ✓",
+    "copyPrompt": "คัดลอกลิงก์นี้"
+  },
   "discord": {
     "join": "เข้าเซิร์ฟ Discord",
     "verify": "ตรวจสอบ",

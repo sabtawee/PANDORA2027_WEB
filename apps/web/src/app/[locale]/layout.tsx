@@ -9,6 +9,7 @@ import { SiteHeader } from "@/core/ui/SiteHeader";
 import { SiteFooter } from "@/core/ui/SiteFooter";
 import { RevealObserver } from "@/core/motion/RevealObserver";
 import { getSetting } from "@/core/settings";
+import { SharePageButton } from "@/modules/share/SharePageButton";
 import { ConsentBanner } from "@/modules/tracking/ConsentBanner";
 import { Trackers } from "@/modules/tracking/Trackers";
 import "../globals.css";
@@ -59,6 +60,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <main className="flex-1">{children}</main>
           <SiteFooter />
           <RevealObserver />
+          <SharePageButton />
           <ConsentBanner />
           <Trackers ids={trackingIds} />
         </NextIntlClientProvider>

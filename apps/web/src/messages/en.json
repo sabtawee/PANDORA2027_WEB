@@ -108,6 +108,12 @@
     "more": "More",
     "followPage": "Follow our Facebook page for the latest news"
   },
+  "sharePage": {
+    "label": "Share",
+    "copy": "Copy link",
+    "copied": "Copied ✓",
+    "copyPrompt": "Copy this link"
+  },
   "discord": {
     "join": "Join Discord",
     "verify": "Verify",
