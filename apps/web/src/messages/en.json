@@ -110,9 +110,15 @@
   },
   "sharePage": {
     "label": "Share",
-    "copy": "Copy link",
+    "copy": "Copy text + link",
     "copied": "Copied ✓",
-    "copyPrompt": "Copy this link"
+    "copyPrompt": "Copy this link",
+    "message": "🔥 PANDORA-RO — a brand-new Ragnarok Classic Ep 1.0-4.0 low-rate server!\n📦 Pre-register now, collect points and claim rewards on launch day\n👥 Bring your friends — the more sign-ups, the bigger the rewards\n👉 Register here: {url}\n\n#PANDORARO #RagnarokClassic",
+    "fbCopied": "Invite text copied",
+    "fbHint": "When the Facebook post window opens, click \"What's on your mind\" and paste (Ctrl+V)",
+    "fbOpen": "Open Facebook",
+    "fbCopyFailed": "Couldn't copy automatically — copy this text yourself",
+    "back": "Back"
   },
   "discord": {
     "join": "Join Discord",
