@@ -20,6 +20,8 @@ export interface MobDrop {
 export interface MobSpawn {
   map: string;
   mapName?: string;
+  /** minimap key: map/<key>.png */
+  img?: string;
   count: number;
   delay: number;
 }
@@ -117,6 +119,7 @@ async function mobs() {
 }
 
 export const mobImageUrl = (key: string) => `/item-img/mob/${key}.png`;
+export const mapImageUrl = (key: string) => `/item-img/map/${key}.png`;
 
 export async function getMob(id: number): Promise<Mob | null> {
   return (await mobs()).byId.get(id) ?? null;

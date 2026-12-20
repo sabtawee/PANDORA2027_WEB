@@ -1,5 +1,5 @@
 import { Link } from "@/core/i18n/navigation";
-import { mobImageUrl, type Mob } from "./data";
+import { mapImageUrl, mobImageUrl, type Mob } from "./data";
 
 export const fieldCls = "mt-1 w-full rounded-lg border border-line-strong bg-bg-sunken px-3 py-2 text-sm outline-none focus:border-gold";
 
@@ -126,5 +126,28 @@ export function FilterSelect({ name, label, value, options, all }: { name: strin
         ))}
       </select>
     </label>
+  );
+}
+
+/** Minimap thumbnail; grows on hover and opens full size on click. */
+export function MapPicture({ map, img }: { map: string; img?: string }) {
+  if (!img)
+    return (
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-line bg-bg-sunken text-lg text-faint" aria-hidden>
+        ?
+      </span>
+    );
+  return (
+    <a href={mapImageUrl(img)} target="_blank" rel="noopener" className="relative block h-14 w-14 shrink-0">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={mapImageUrl(img)}
+        alt={map}
+        width={56}
+        height={56}
+        loading="lazy"
+        className="absolute left-0 top-0 h-14 w-14 origin-left rounded-md border border-line bg-bg-sunken shadow-lg transition-transform duration-200 hover:z-20 hover:scale-[3.5]"
+      />
+    </a>
   );
 }

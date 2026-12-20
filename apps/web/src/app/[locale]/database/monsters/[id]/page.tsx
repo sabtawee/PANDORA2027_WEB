@@ -6,7 +6,7 @@ import type { Locale } from "@/core/i18n/routing";
 import { buildMetadata } from "@/core/seo";
 import { getMob, type MobDrop } from "@/modules/database/data";
 import { requireDatabaseUser } from "@/modules/database/guard";
-import { DatabaseTabs, delayText, ItemIcon, MobBadges, MobPicture, rateText } from "@/modules/database/ui";
+import { DatabaseTabs, delayText, ItemIcon, MapPicture, MobBadges, MobPicture, rateText } from "@/modules/database/ui";
 import { getItemInfos, itemImageUrl } from "@/modules/items/catalog";
 
 export const dynamic = "force-dynamic";
@@ -177,19 +177,24 @@ export default async function MonsterPage({ params }: PageProps<"/[locale]/datab
             <thead className="text-left text-xs text-faint">
               <tr>
                 <th className="py-1 font-normal">{t("map")}</th>
-                <th className="py-1 text-right font-normal">{t("count")}</th>
-                <th className="py-1 text-right font-normal">{t("respawn")}</th>
+                <th className="whitespace-nowrap py-1 pl-2 text-right font-normal">{t("count")}</th>
+                <th className="whitespace-nowrap py-1 pl-2 text-right font-normal">{t("respawn")}</th>
               </tr>
             </thead>
             <tbody>
               {mob.spawns.map((s) => (
                 <tr key={s.map} className="border-t border-line/40">
-                  <td className="py-1.5">
-                    {s.mapName ?? s.map}
-                    {s.mapName && <span className="ml-1.5 text-xs text-faint">{s.map}</span>}
+                  <td className="py-2">
+                    <div className="flex items-center gap-3">
+                      <MapPicture map={s.map} img={s.img} />
+                      <span className="min-w-0">
+                        <span className="block font-medium">{s.mapName ?? s.map}</span>
+                        {s.mapName && <span className="block text-xs text-faint">{s.map}</span>}
+                      </span>
+                    </div>
                   </td>
-                  <td className="py-1.5 text-right tabular-nums">{s.count}</td>
-                  <td className="py-1.5 text-right text-muted">{delayText(s.delay, time)}</td>
+                  <td className="py-2 text-right tabular-nums">{s.count}</td>
+                  <td className="whitespace-nowrap py-2 pl-2 text-right text-muted">{delayText(s.delay, time)}</td>
                 </tr>
               ))}
             </tbody>

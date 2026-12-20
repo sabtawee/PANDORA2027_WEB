@@ -15,12 +15,14 @@
  *   mobs/mobs.json   every monster: stats, drops (final rates), spawns, picture key
  *   mobs/drops.json  item id → monsters that drop it
  *   mob/<key>.png    standing picture
+ *   map/<key>.png    minimap of each spawn map
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
+import { decodeBmp } from "../items/bmp";
 import { Grf, GrfSet } from "../items/grf";
 import { confNum, loadConf, loadYamlDb, resolveMode } from "../lib/rathena";
 import { luaAssignments } from "./luac";
@@ -125,6 +127,8 @@ export interface MobDropJson {
 export interface MobSpawnJson {
   map: string;
   mapName?: string;
+  /** minimap key: map/<key>.png */
+  img?: string;
   count: number;
   /** respawn delay in ms (0 = immediately) */
   delay: number;
@@ -344,6 +348,32 @@ async function main() {
     return ok ? key : null;
   };
 
+  // Minimaps: data\texture\유저인터페이스\map\<map>.bmp (512×512, magenta = outside the map).
+  mkdirSync(path.join(OUT, "map"), { recursive: true });
+  const MINIMAP_DIR = "data\\texture\\" + Buffer.from("c0afc0fac0cec5cdc6e4c0ccbdba", "hex").toString("latin1") + "\\map\\";
+  const minimaps = new Map<string, string | null>(); // map name → key (null = none)
+  const mapPicture = async (map: string): Promise<string | null> => {
+    const name = map.toLowerCase();
+    if (minimaps.has(name)) return minimaps.get(name)!;
+    const key = keyOf(`map:${name}`);
+    const file = path.join(OUT, "map", `${key}.png`);
+    let ok = false;
+    if (args["no-images"]) ok = existsSync(file);
+    else {
+      const bmp = grfs.get(`${MINIMAP_DIR}${name}.bmp`);
+      const img = bmp && decodeBmp(bmp);
+      if (img) {
+        await sharp(img.data, { raw: { width: img.width, height: img.height, channels: 4 } })
+          .resize(256, 256, { fit: "inside", kernel: "lanczos3" })
+          .png({ compressionLevel: 9, palette: true })
+          .toFile(file);
+        ok = true;
+      }
+    }
+    minimaps.set(name, ok ? key : null);
+    return ok ? key : null;
+  };
+
   const ratioFor = (item: YamlItem, mob: YamlMob, fallback: number) => {
     const r = item.AegisName ? ratios.get(item.AegisName) : undefined;
     if (!r || r.Ratio === undefined) return fallback;
@@ -410,9 +440,11 @@ async function main() {
     for (const s of spriteCandidates(m)) if ((img = await picture(s))) break;
     if (!img) noPicture++;
 
-    const sp: MobSpawnJson[] = [...(spawns.get(m.Id) ?? [])]
-      .map(([map, s]) => ({ map, mapName: mapNames.get(map.toLowerCase()), count: s.count, delay: s.delay }))
-      .sort((a, b) => b.count - a.count || a.map.localeCompare(b.map));
+    const sp: MobSpawnJson[] = [];
+    for (const [map, s] of spawns.get(m.Id) ?? []) {
+      sp.push({ map, mapName: mapNames.get(map.toLowerCase()), img: (await mapPicture(map)) ?? undefined, count: s.count, delay: s.delay });
+    }
+    sp.sort((a, b) => b.count - a.count || a.map.localeCompare(b.map));
 
     const mob: MobJson = {
       id: m.Id,
@@ -470,7 +502,7 @@ async function main() {
 
   const shown = out.filter((m) => !m.hidden).length;
   console.log(
-    `monsters: ${out.length} (${shown} listed) · pictures: ${[...pictures.values()].filter(Boolean).length} · without picture: ${noPicture} · unknown drop items: ${unknownItems} · ${((Date.now() - t0) / 1000).toFixed(1)}s`,
+    `monsters: ${out.length} (${shown} listed) · pictures: ${[...pictures.values()].filter(Boolean).length} · minimaps: ${[...minimaps.values()].filter(Boolean).length}/${minimaps.size} · without picture: ${noPicture} · unknown drop items: ${unknownItems} · ${((Date.now() - t0) / 1000).toFixed(1)}s`,
   );
   console.log("output:", OUT);
 }
