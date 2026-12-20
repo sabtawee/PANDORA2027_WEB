@@ -36,13 +36,31 @@ export interface ChangePasswordPayload {
   sealedPassword: string;
 }
 
+/**
+ * Send items to one character's RoDEX mailbox. Long lists are split into
+ * several mails (rAthena allows only a few attachments per mail). Title and
+ * message should be plain ASCII: rAthena's tables and the game client do not
+ * use UTF-8, so the agent drops any other character.
+ */
 export interface DeliverRewardPayload {
   rathenaAccountId: number;
+  /** Must belong to rathenaAccountId; the agent checks */
   charId: number;
   title: string;
   message: string;
-  items: { itemId: number; amount: number }[];
+  /** Sender shown in RoDEX (default "PANDORA") */
+  sender?: string;
+  /** stackable = false (weapons, armor, pet eggs …) → one attachment per piece */
+  items: { itemId: number; amount: number; stackable?: boolean }[];
 }
+
+export interface DeliverRewardResult {
+  /** rAthena mail.id of every mail this job wrote */
+  mailIds: number[];
+}
+
+/** Bounds both sides enforce on a DELIVER_REWARD job (a bad payload must not flood a mailbox). */
+export const DELIVER_LIMITS = { maxLines: 30, maxAmount: 30_000, maxMails: 20 } as const;
 
 export interface BanPayload {
   rathenaAccountId: number;
@@ -172,6 +190,9 @@ export const SYNC_ERRORS = {
   ACCOUNT_ONLINE: "ACCOUNT_ONLINE",
   ACCOUNT_NOT_FOUND: "ACCOUNT_NOT_FOUND",
   NOT_LOCKED: "NOT_LOCKED",
+  /** DELIVER_REWARD: the character is gone, being deleted, or not on that account */
+  CHAR_NOT_FOUND: "CHAR_NOT_FOUND",
+  BAD_PAYLOAD: "BAD_PAYLOAD",
 } as const;
 
 /** Game username/password rules. Both the web form and the agent enforce them. */

@@ -4,6 +4,7 @@ import { prisma } from "@/core/db/prisma";
 import { getSetting } from "@/core/settings";
 import type { Prisma, SyncJob, SyncJobStatus } from "@/generated/prisma/client";
 import { onTradeJobFailed, tradeIdOf } from "@/modules/market/service";
+import { onShopJobFailed, onShopJobRetry, shopJobBlocked } from "@/modules/shop/service";
 import { linkIdOf, onFailed, scrub } from "./service";
 
 /** The agent polls every few seconds; quiet for longer than this = offline. */
@@ -24,7 +25,7 @@ export async function agentStatus() {
 export function jobTarget(job: Pick<SyncJob, "type" | "payload">): string {
   const p = (job.payload ?? {}) as Record<string, unknown>;
   if (typeof p.username === "string") return p.username;
-  if (typeof p.rathenaAccountId === "number") return `account #${p.rathenaAccountId}`;
+  if (typeof p.rathenaAccountId === "number") return typeof p.charId === "number" ? `account #${p.rathenaAccountId} · char #${p.charId}` : `account #${p.rathenaAccountId}`;
   if (typeof p.releaseId === "number") return `item db #${p.releaseId}`;
   return "-";
 }
@@ -88,6 +89,9 @@ export async function syncJobNow(id: string): Promise<SyncAdminResult> {
         await tx.gameAccountTrade.update({ where: { id: trade.tradeId }, data: { status: "TRANSFERRING" } });
       }
     }
+    const shopBlock = await shopJobBlocked(tx, before);
+    if (shopBlock) return { ok: false, error: shopBlock };
+    await onShopJobRetry(tx, before);
     const linkId = linkIdOf(before);
     if (linkId && !(await tx.gameAccountLink.findUnique({ where: { id: linkId }, select: { id: true } }))) {
       return { ok: false, error: "ผู้เล่นลบ ID นี้ไปแล้ว ซิงก์ซ้ำไม่ได้" };
@@ -122,6 +126,7 @@ export async function cancelJob(id: string): Promise<SyncAdminResult> {
     });
     await onFailed(tx, before, "CANCELLED_BY_ADMIN");
     await onTradeJobFailed(tx, before, "CANCELLED_BY_ADMIN");
+    await onShopJobFailed(tx, before, "CANCELLED_BY_ADMIN");
     return { ok: true, job, before };
   });
 }

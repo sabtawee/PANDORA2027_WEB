@@ -24,6 +24,8 @@ export function loadConfig() {
     /** rAthena folder (holds db/item_db.yml); needed only for the item DB editor jobs */
     rathenaDir: process.env.RATHENA_DIR ? path.resolve(process.env.RATHENA_DIR) : "",
     /** Which item_db imports rAthena reads: must match how the map server was compiled (PRERE) */
+    /** RoDEX attachments per mail: 5 when PACKETVER >= 20150513, else 1 (rAthena MAIL_MAX_ITEM) */
+    mailMaxItems: Math.min(5, Math.max(1, Number(process.env.RATHENA_MAIL_MAX_ITEMS) || 5)),
     rathenaMode: (/^pre/i.test(process.env.RATHENA_MODE ?? "") ? "prerenewal" : "renewal") as "renewal" | "prerenewal",
   };
 }

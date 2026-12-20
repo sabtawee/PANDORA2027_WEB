@@ -47,6 +47,8 @@ export const SETTING_DEFAULTS = {
     market: false,
     // Monster / item database for signed-in players (/database)
     database: true,
+    // Donate packs (/shop): weekly 19 / 49 / 99 credit tiers, delivered by RoDEX
+    shop: false,
   },
 };
 

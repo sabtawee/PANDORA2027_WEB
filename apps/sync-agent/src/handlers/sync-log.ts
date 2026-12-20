@@ -25,6 +25,17 @@ export async function ensureSyncLog(db: Pool) {
       lock_key        VARCHAR(128) NOT NULL,
       locked_at       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`);
+  // Mails written by DELIVER_REWARD, one row per mail, so a retried job never sends twice.
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS web_mail_log (
+      idempotency_key VARCHAR(128)    NOT NULL,
+      part            SMALLINT        NOT NULL,
+      mail_id         BIGINT UNSIGNED NOT NULL,
+      char_id         INT UNSIGNED    NOT NULL,
+      created_at      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (idempotency_key, part),
+      KEY char_id (char_id)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`);
   // Reloads asked of the map server; the web_reload NPC (npc/custom/web_reload.txt) runs them.
   await db.query(`
     CREATE TABLE IF NOT EXISTS web_reload_request (

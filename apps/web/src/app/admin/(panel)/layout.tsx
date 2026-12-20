@@ -13,6 +13,8 @@ const NAV: { href: string; label: string; min: AdminRole }[] = [
   { href: "/admin/item-db", label: "Item DB", min: "ADMIN" },
   { href: "/admin/world-map", label: "แผนที่โลก", min: "ADMIN" },
   { href: "/admin/credits", label: "เติมเครดิต", min: "ADMIN" },
+  { href: "/admin/shop", label: "แพ็กเติมเงิน", min: "ADMIN" },
+  { href: "/admin/shop/purchases", label: "รายการซื้อแพ็ก", min: "ADMIN" },
   { href: "/admin/news", label: "ข่าวสาร", min: "EDITOR" },
   { href: "/admin/settings", label: "ตั้งค่าเว็บ", min: "ADMIN" },
   { href: "/admin/quests", label: "ภารกิจ / แต้ม", min: "ADMIN" },

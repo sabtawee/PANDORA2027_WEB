@@ -17,6 +17,8 @@ export interface MeResponse {
     gameAccounts: boolean;
     /** Show market / trades / wallet menu items */
     market: boolean;
+    /** Show the donate pack shop (and the wallet, where credits are topped up) */
+    shop: boolean;
     /** Show the monster / item database menu item */
     database: boolean;
     /** Member code: others enter it to send this member an ID transfer offer */
@@ -56,6 +58,7 @@ export async function GET(req: Request) {
         gameAccounts,
         market,
         database: modules.database !== false,
+        shop: Boolean(modules.shop),
         memberCode: session.user.referralCode,
       },
     } satisfies MeResponse,

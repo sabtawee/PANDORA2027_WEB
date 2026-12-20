@@ -51,6 +51,7 @@ model User {
   creditWallet   CreditWallet?
   creditLedger   CreditLedger[]
   creditTopups   CreditTopup[]
+  shopPurchases  ShopPurchase[]
   tradesSold     GameAccountTrade[] @relation("seller")
   tradesBought   GameAccountTrade[] @relation("buyer")
   signupFingerprint String?        @db.VarChar(64)
@@ -618,6 +619,10 @@ enum CreditReason {
   REFUND
   /// Seller paid after the hold period (price minus fee)
   SALE
+  /// Bought a donate pack tier (see ShopPurchase)
+  SHOP_PURCHASE
+  /// Staff refunded a pack purchase that could not be delivered
+  SHOP_REFUND
 }
 
 model CreditLedger {
@@ -628,6 +633,8 @@ model CreditLedger {
   reason       CreditReason
   tradeId      String?
   topupId      String?
+  /// ShopPurchase.id for SHOP_PURCHASE / SHOP_REFUND
+  purchaseId   String?
   /// Staff member for TOPUP / ADJUST
   adminId      String?
   note         String?      @db.VarChar(255)
@@ -805,4 +812,114 @@ model ItemDbRelease {
   jobKey      String   @unique @db.VarChar(128)
   createdById String?
   createdAt   DateTime @default(now())
+}
+
+// ───────────────────────────── Donate packs (weekly 19 / 49 / 99 …) ─────────────────────────────
+
+enum ShopPeriod {
+  /// Resets every Monday 00:00 (Thai time)
+  WEEKLY
+  /// Resets on the 1st of the month (Thai time)
+  MONTHLY
+  /// Never resets: each game ID can buy each tier once ever
+  ONCE
+}
+
+/// A set of tiers sold together, e.g. "Weekly Pack" with 19 / 49 / 99 credit tiers.
+model ShopPack {
+  id          String     @id @default(cuid())
+  key         String     @unique @db.VarChar(30)
+  /// { th, en }
+  title       Json
+  description Json?
+  image       String?
+  period      ShopPeriod @default(WEEKLY)
+  /// Tier N can only be bought after tier N-1 in the same period, for the same game ID
+  stepUp      Boolean    @default(false)
+  isActive    Boolean    @default(false)
+  startsAt    DateTime?
+  endsAt      DateTime?
+  sortOrder   Int        @default(0)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  tiers     ShopPackTier[]
+  purchases ShopPurchase[]
+}
+
+model ShopPackTier {
+  id        String   @id @default(cuid())
+  packId    String
+  /// 1, 2, 3 … (order on the page and for stepUp)
+  level     Int
+  title     Json
+  /// In web credits (1 credit = 1 baht)
+  price     Int
+  image     String?
+  /// [{ itemId, amount }] — copied into each purchase, so later edits never change what was sold
+  items     Json
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  pack      ShopPack       @relation(fields: [packId], references: [id], onDelete: Cascade)
+  purchases ShopPurchase[]
+
+  @@unique([packId, level])
+}
+
+enum ShopPurchaseStatus {
+  /// Paid; DELIVER_REWARD job queued for the sync agent
+  DELIVERING
+  /// Items are in the character's RoDEX mailbox
+  DELIVERED
+  /// The agent gave up; staff retries the job or refunds
+  FAILED
+  /// Credits returned; the slot is free again
+  REFUNDED
+}
+
+/// One paid tier for one game ID in one period.
+model ShopPurchase {
+  id               String             @id @default(cuid())
+  userId           String
+  packId           String
+  tierId           String
+  level            Int
+  /// "2026-W52", "2026-12" or "once" (Thai time, decided by the server)
+  periodKey        String             @db.VarChar(16)
+  linkId           String
+  /// The rule "one game ID, one purchase per tier per period" is on this, not on the web member
+  rathenaAccountId Int
+  /// Character whose RoDEX mailbox receives the items
+  charId           Int
+  charName         String             @db.VarChar(30)
+  gameUsername     String             @db.VarChar(23)
+  price            Int
+  /// Snapshot of tier title and items at purchase time
+  title            Json
+  items            Json
+  status           ShopPurchaseStatus @default(DELIVERING)
+  /// "<tierId>:<periodKey>:<rathenaAccountId>"; unique so two racing purchases can't both pass.
+  /// Set to null on refund so the ID may buy that tier again.
+  slotKey          String?            @unique @db.VarChar(120)
+  /// SyncJob.idempotencyKey of the delivery
+  jobKey           String             @unique @db.VarChar(128)
+  error            String?            @db.VarChar(255)
+  deliveredAt      DateTime?
+  refundedAt       DateTime?
+  adminId          String?
+  adminNote        String?            @db.VarChar(255)
+  ip               String?            @db.VarChar(45)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  user User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pack ShopPack     @relation(fields: [packId], references: [id], onDelete: Restrict)
+  tier ShopPackTier @relation(fields: [tierId], references: [id], onDelete: Restrict)
+
+  @@index([userId, createdAt])
+  @@index([rathenaAccountId, periodKey])
+  @@index([status, createdAt])
+  @@index([packId, periodKey])
 }

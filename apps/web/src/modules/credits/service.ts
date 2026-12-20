@@ -13,7 +13,7 @@ export class InsufficientCredits extends Error {}
  */
 export async function applyCredit(
   tx: Tx,
-  e: { userId: string; amount: number; reason: CreditReason; tradeId?: string; topupId?: string; adminId?: string; note?: string },
+  e: { userId: string; amount: number; reason: CreditReason; tradeId?: string; topupId?: string; purchaseId?: string; adminId?: string; note?: string },
 ): Promise<number> {
   if (!Number.isInteger(e.amount) || e.amount === 0) throw new Error("credit amount must be a non-zero integer");
   await tx.creditWallet.upsert({ where: { userId: e.userId }, create: { userId: e.userId }, update: {} });
@@ -35,6 +35,7 @@ export async function applyCredit(
       reason: e.reason,
       tradeId: e.tradeId,
       topupId: e.topupId,
+      purchaseId: e.purchaseId,
       adminId: e.adminId,
       note: e.note?.slice(0, 255),
     },

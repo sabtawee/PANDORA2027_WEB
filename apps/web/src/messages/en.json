@@ -26,7 +26,8 @@
     "copy": "Copy",
     "copied": "Copied",
     "copyMemberCode": "Copy member code",
-    "database": "Database"
+    "database": "Database",
+    "shop": "Donate packs"
   },
   "hero": {
     "eyebrow": "Ragnarok Classic · Episode 1.0 - 4.0 · Low Rate",
@@ -540,7 +541,7 @@
   },
   "wallet": {
     "title": "Credit wallet",
-    "intro": "Credits buy IDs on the market (site only, no cash-out).",
+    "intro": "Credits buy donate packs and game IDs on the market (site only, no cash-out).",
     "balance": "Balance",
     "topupTitle": "Top up",
     "topupHint": "Transfer to the account below and attach the slip. Staff check it and add the credits (1 THB = 1 credit).",
@@ -563,7 +564,9 @@
       "ADJUST": "Staff adjustment",
       "PURCHASE_HOLD": "Held for ID purchase",
       "REFUND": "Refund",
-      "SALE": "ID sale"
+      "SALE": "ID sale",
+      "SHOP_PURCHASE": "Donate pack",
+      "SHOP_REFUND": "Pack refund"
     },
     "ok": {
       "topup": "Request sent. Staff will check it soon."
@@ -760,6 +763,61 @@
       "openMonster": "Open monster details",
       "viewOnMap": "View on world map",
       "off": "Not open yet"
+    }
+  },
+  "shop": {
+    "title": "Donate packs",
+    "intro": "Support the server and get items in game. Pay with site credits (1 THB = 1 credit), then pick the game ID and character that receives them.",
+    "balance": "Your credits",
+    "topup": "Top up",
+    "resetsAt": "Resets {date}",
+    "once": "Once per game ID",
+    "rule": {
+      "WEEKLY": "Each game ID can buy each tier once a week",
+      "MONTHLY": "Each game ID can buy each tier once a month",
+      "ONCE": "Each game ID can buy each tier once"
+    },
+    "stepUp": "Step-up: buy the previous tier for that ID first",
+    "tier": "Tier {level}",
+    "price": "{price, number} THB",
+    "youGet": "You get",
+    "buy": "Buy",
+    "sendTo": "Send to game ID",
+    "character": "Character that receives it (RoDEX)",
+    "pick": "— choose —",
+    "bought": "bought this period",
+    "noChars": "This ID has no characters yet",
+    "agree": "I checked the ID and character, and understand purchases are not refundable (unless delivery fails)",
+    "confirm": "Buy for {price, number} credits",
+    "notEnough": "Not enough credits",
+    "noIds": "You have no ready game ID yet. Create one, then log in to the game and make a character.",
+    "createId": "Create a game ID",
+    "empty": "No packs on sale right now",
+    "allBought": "All your game IDs already bought this tier this period",
+    "history": "Purchase history",
+    "deliveryNote": "Items arrive in the character's RoDEX mailbox within a few minutes. If you are online, reopen RoDEX.",
+    "status": {
+      "DELIVERING": "Delivering",
+      "DELIVERED": "Delivered",
+      "FAILED": "Delivery failed (staff is checking)",
+      "REFUNDED": "Refunded"
+    },
+    "ok": {
+      "bought": "Done! The items are on their way to the character's RoDEX mailbox."
+    },
+    "err": {
+      "disabled": "Packs are switched off",
+      "banned": "This account is suspended",
+      "notOnSale": "This tier is no longer on sale",
+      "account": "That game ID is not in your account",
+      "inTrade": "That ID is listed on the market; it can't receive packs",
+      "gameBanned": "That ID is banned in game",
+      "char": "That character is not on the chosen ID (or is being deleted)",
+      "stepUp": "Buy the previous tier for this ID first",
+      "bought": "This ID already bought this tier this period",
+      "credits": "Not enough credits. Top up first.",
+      "agree": "Please tick the confirmation box",
+      "rate": "Too many attempts, please wait"
     }
   }
 }

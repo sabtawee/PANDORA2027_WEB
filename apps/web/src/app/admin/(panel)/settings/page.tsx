@@ -21,6 +21,7 @@ const MODULE_LABELS: Record<string, string> = {
   market: "ตลาดซื้อขาย ID + เครดิต",
   ranking: "Ranking",
   database: "ฐานข้อมูลมอนสเตอร์ / ไอเท็ม (ต้องล็อกอิน)",
+  shop: "แพ็กเติมเงินรายสัปดาห์ (/shop)",
 };
 
 export default async function SettingsPage({ searchParams }: PageProps<"/admin/settings">) {

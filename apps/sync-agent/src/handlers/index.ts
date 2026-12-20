@@ -2,16 +2,18 @@ import type { SyncJobDTO, SyncJobType } from "@pandora/shared";
 import type { AgentConfig } from "../env.ts";
 import { lockAccount, transferAccount, unlockAccount } from "./account-lock.ts";
 import { createGameAccount } from "./create-account.ts";
+import { deliverReward } from "./deliver-reward.ts";
 import { applyItemDb, pullItemDb } from "./item-db.ts";
 
 type Handler<T extends SyncJobType> = (job: SyncJobDTO<T>, cfg: AgentConfig) => Promise<Record<string, unknown>>;
 
 /**
  * Job types this agent can run. The agent only claims these, so jobs for
- * types not built yet (DELIVER_REWARD, BAN …) stay queued on the web.
+ * types not built yet (BAN …) stay queued on the web.
  */
 export const handlers: { [T in SyncJobType]?: Handler<T> } = {
   CREATE_GAME_ACCOUNT: async (job, cfg) => ({ ...(await createGameAccount(job, cfg)) }),
+  DELIVER_REWARD: async (job, cfg) => ({ ...(await deliverReward(job, cfg)) }),
   LOCK_ACCOUNT: async (job, cfg) => ({ ...(await lockAccount(job, cfg)) }),
   UNLOCK_ACCOUNT: async (job) => ({ ...(await unlockAccount(job)) }),
   TRANSFER_ACCOUNT: async (job, cfg) => ({ ...(await transferAccount(job, cfg)) }),

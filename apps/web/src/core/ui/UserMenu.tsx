@@ -171,6 +171,12 @@ export function UserMenu() {
               {t("gameAccounts")}
             </Link>
           )}
+          {me.shop && (
+            <Link href="/shop" role="menuitem" className={item} onClick={() => setOpen(false)}>
+              <span aria-hidden>💎</span>
+              {t("shop")}
+            </Link>
+          )}
           {me.market && (
             <>
               <Link href="/market" role="menuitem" className={item} onClick={() => setOpen(false)}>
@@ -181,11 +187,13 @@ export function UserMenu() {
                 <span aria-hidden>⇄</span>
                 {t("trades")}
               </Link>
-              <Link href="/wallet" role="menuitem" className={item} onClick={() => setOpen(false)}>
-                <span aria-hidden>💰</span>
-                {t("wallet")}
-              </Link>
             </>
+          )}
+          {(me.market || me.shop) && (
+            <Link href="/wallet" role="menuitem" className={item} onClick={() => setOpen(false)}>
+              <span aria-hidden>💰</span>
+              {t("wallet")}
+            </Link>
           )}
           <Link href="/profile" role="menuitem" className={item} onClick={() => setOpen(false)}>
             <span aria-hidden>👤</span>
