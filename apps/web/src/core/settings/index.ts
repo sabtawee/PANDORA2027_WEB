@@ -43,6 +43,8 @@ export const SETTING_DEFAULTS = {
     gameAccount: false,
     ranking: false,
     market: false,
+    // Monster / item database for signed-in players (/database)
+    database: true,
   },
 };
 

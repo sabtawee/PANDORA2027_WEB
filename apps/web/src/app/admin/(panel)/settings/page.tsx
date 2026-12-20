@@ -20,6 +20,7 @@ const MODULE_LABELS: Record<string, string> = {
   gameAccount: "สร้าง ID เกม",
   market: "ตลาดซื้อขาย ID + เครดิต",
   ranking: "Ranking",
+  database: "ฐานข้อมูลมอนสเตอร์ / ไอเท็ม (ต้องล็อกอิน)",
 };
 
 export default async function SettingsPage({ searchParams }: PageProps<"/admin/settings">) {

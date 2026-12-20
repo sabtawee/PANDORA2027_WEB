@@ -27,7 +27,7 @@ type Slots = Record<EquipGroup, { name: SlotName; item: ItemView | null }[]>;
  * Item descriptions use the client's ^RRGGBB colour codes (^000000 = default).
  * Dark client colours are lifted so they stay readable on the dark theme.
  */
-function ColoredLine({ line }: { line: string }) {
+export function ColoredLine({ line }: { line: string }) {
   const parts = line.split(/\^([0-9a-fA-F]{6})/);
   const out: React.ReactNode[] = [];
   let color: string | null = null;

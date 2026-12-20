@@ -5,7 +5,7 @@
  *   (add --no-images to refresh only names/stats and keep the pictures already in --out)
  *
  * Reads:
- *   - rAthena item_db YAML (follows Footer.Imports from db/item_db.yml, renewal mode)
+ *   - rAthena item_db YAML (follows Footer.Imports from db/item_db.yml; pre-renewal or renewal as the server is built)
  *   - client System/itemInfo*.lub(display names, descriptions, resource names)
  *   - client private.grf + data.grf (icons and collection images; private.grf wins)
  * Writes to --out (upload this folder to ITEM_ASSET_DIR on the server):
@@ -21,23 +21,27 @@ import yaml from "js-yaml";
 import sharp from "sharp";
 import { decodeBmp } from "./bmp";
 import { Grf, GrfSet } from "./grf";
+import { resolveMode } from "../lib/rathena";
 
 const { values: args } = parseArgs({
   options: {
     server: { type: "string" },
     client: { type: "string" },
     out: { type: "string", default: "./item-assets" },
+    renewal: { type: "boolean", default: false },
     prerenewal: { type: "boolean", default: false },
     "no-images": { type: "boolean", default: false },
   },
 });
 if (!args.server || !args.client) {
-  console.error("usage: items:build -- --server <rAthena dir> --client <RO client dir> [--out ./item-assets] [--no-images]");
+  console.error("usage: items:build -- --server <rAthena dir> --client <RO client dir> [--out ./item-assets] [--no-images] [--renewal|--prerenewal]");
   process.exit(1);
 }
 const SERVER = path.resolve(args.server);
 const CLIENT = path.resolve(args.client);
 const OUT = path.resolve(args.out!);
+/** Pre-renewal or renewal item_db: read from the server's src/config/renewal.hpp unless --renewal / --prerenewal is given. */
+const PRERE = resolveMode(SERVER, args);
 export const SHARD = 1000;
 
 // ───────────────────────────── rAthena YAML ─────────────────────────────
@@ -74,7 +78,7 @@ function loadYaml(rel: string, seen = new Set<string>()) {
     serverItems.set(it.Id, { ...serverItems.get(it.Id), ...it });
   }
   for (const imp of doc?.Footer?.Imports ?? []) {
-    if (imp.Mode && imp.Mode.toLowerCase() !== (args.prerenewal ? "prerenewal" : "renewal")) continue;
+    if (imp.Mode && imp.Mode.toLowerCase() !== (PRERE ? "prerenewal" : "renewal")) continue;
     loadYaml(imp.Path, seen);
   }
 }
@@ -236,6 +240,7 @@ async function writePng(buf: Buffer | null, file: string): Promise<boolean> {
 
 async function main() {
   const t0 = Date.now();
+  console.log("mode:", PRERE ? "pre-renewal" : "renewal");
   loadYaml("db/item_db.yml");
   console.log("server items:", serverItems.size);
   const client = loadItemInfo();
@@ -310,7 +315,12 @@ async function main() {
   grfs?.close();
 
   for (const [shard, map] of shards) writeFileSync(path.join(OUT, "items", `${shard}.json`), JSON.stringify(map));
-  writeFileSync(path.join(OUT, "items", "meta.json"), JSON.stringify({ builtAt: new Date().toISOString(), items: serverItems.size, shard: SHARD }));
+  // Search index for /database/items: [id, name, type, subType, slots, iconKey]
+  const index: [number, string, string, string, number, string][] = [];
+  for (const map of shards.values()) for (const [id, it] of Object.entries(map)) index.push([Number(id), it.name, it.type, it.subType ?? "", it.slots, it.icon ?? ""]);
+  index.sort((a, b) => a[0] - b[0]);
+  writeFileSync(path.join(OUT, "items", "index.json"), JSON.stringify(index));
+  writeFileSync(path.join(OUT, "items", "meta.json"), JSON.stringify({ builtAt: new Date().toISOString(), prerenewal: PRERE, items: serverItems.size, shard: SHARD }));
 
   console.log(
     `items: ${serverItems.size} in ${shards.size} shards · icons: ${icons} · collection: ${bigs} · items without icon: ${missingIcon} · ${((Date.now() - t0) / 1000).toFixed(1)}s`,

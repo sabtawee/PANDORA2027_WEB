@@ -25,6 +25,11 @@ export async function SiteHeader() {
               {t("market")}
             </Link>
           )}
+          {modules.database !== false && (
+            <Link href="/database/monsters" className="hidden text-sm text-muted hover:text-text sm:inline">
+              {t("database")}
+            </Link>
+          )}
           <Link href="/leaderboard" className="hidden text-sm text-muted hover:text-text sm:inline">
             {t("leaderboard")}
           </Link>

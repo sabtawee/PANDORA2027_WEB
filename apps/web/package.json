@@ -16,7 +16,8 @@
     "db:studio": "prisma studio",
     "admin:create": "tsx --conditions=react-server scripts/admin-create.ts",
     "news:sample": "tsx scripts/seed-sample-news.ts",
-    "items:build": "tsx scripts/items/build.ts"
+    "items:build": "tsx scripts/items/build.ts",
+    "mobs:build": "tsx scripts/mobs/build.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",

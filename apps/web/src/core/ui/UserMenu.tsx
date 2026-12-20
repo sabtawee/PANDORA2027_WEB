@@ -159,6 +159,12 @@ export function UserMenu() {
             <span aria-hidden>🎁</span>
             {t("dashboard")}
           </Link>
+          {me.database && (
+            <Link href="/database/monsters" role="menuitem" className={item} onClick={() => setOpen(false)}>
+              <span aria-hidden>📖</span>
+              {t("database")}
+            </Link>
+          )}
           {me.gameAccounts && (
             <Link href="/game-accounts" role="menuitem" className={item} onClick={() => setOpen(false)}>
               <span aria-hidden>🎮</span>

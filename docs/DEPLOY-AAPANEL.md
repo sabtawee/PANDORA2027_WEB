@@ -97,16 +97,22 @@ location / {
 `X-Forwarded-For` / `X-Real-IP` จำเป็น — ระบบ anti-fraud, audit log และ `SYNC_IP_ALLOWLIST` อ่าน IP จาก header เหล่านี้
 (ถ้าใช้ Cloudflare proxy จะใช้ `CF-Connecting-IP` ให้อัตโนมัติ)
 
-## 6.5 ข้อมูลไอเทม + รูปไอเทม (หน้า "ดูไอเทม" ของตัวละคร)
+## 6.5 ข้อมูลไอเทม + มอนสเตอร์ + รูป (หน้า "ดูไอเทม" ของตัวละคร และ /database)
 
-ชื่อ คำอธิบาย และรูปไอเทม สร้างจากไฟล์เซิร์ฟเวอร์ rAthena + client RO ด้วยสคริปต์ ไม่ได้อยู่ใน git
+ชื่อ คำอธิบาย รูปไอเทม และฐานข้อมูลมอนสเตอร์ (ค่าสถานะ, % ดรอปตามเรทเซิร์ฟ, แมพที่เกิด, รูป sprite)
+สร้างจากไฟล์เซิร์ฟเวอร์ rAthena + client RO ด้วยสคริปต์ ไม่ได้อยู่ใน git
 ให้รันบนเครื่องที่มีทั้งสองโฟลเดอร์ (เช่นเครื่อง dev):
 
 ```bash
 npm run items:build -w web -- --server D:/Github/PANDORA2027_SV --client D:/RO/Game_20261112 --out ./item-assets
+npm run mobs:build -w web -- --server D:/Github/PANDORA2027_SV --client D:/RO/Game_20261112 --out ./item-assets
 ```
 
-ได้โฟลเดอร์ `apps/web/item-assets` (~65 MB: `items/`, `icon/`, `collection/`) → zip แล้วอัปโหลดไปไว้ที่
+ทั้งสองสคริปต์อ่านโหมด pre-renewal / renewal จาก `src/config/renewal.hpp` ของเซิร์ฟเอง
+(บังคับได้ด้วย `--prerenewal` หรือ `--renewal`) และ `mobs:build` คำนวณ % ดรอปจาก `conf/battle_athena.conf` + `conf/import/battle_conf.txt`
+— แก้เรทดรอปเมื่อไหร่ให้รัน `mobs:build` ใหม่
+
+ได้โฟลเดอร์ `apps/web/item-assets` (`items/`, `icon/`, `collection/`, `mobs/`, `mob/`) → zip แล้วอัปโหลดไปไว้ที่
 `/www/wwwroot/pandora-data/item-assets` และตั้งใน `apps/web/.env`:
 
 ```

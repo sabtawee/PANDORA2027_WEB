@@ -3,6 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { signIn } from "@/core/auth";
+import { safeNextPath } from "@/core/auth/next-path";
 import { routing, type Locale } from "@/core/i18n/routing";
 import { rateLimit } from "@/core/security/rate-limit";
 import { clientIp } from "@/core/security/request";
@@ -28,5 +29,6 @@ export async function loginAction(formData: FormData) {
     (await cookies()).set(FP_COOKIE, fp, { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 });
   }
 
-  await signIn(provider, { redirectTo: `/${locale}/dashboard` });
+  const next = safeNextPath(formData.get("next"));
+  await signIn(provider, { redirectTo: `/${locale}${next ?? "/dashboard"}` });
 }

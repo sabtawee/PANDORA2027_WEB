@@ -5,7 +5,7 @@ import { deviceFingerprint } from "@/core/security/fingerprint";
 import { TURNSTILE_SITE_KEY, TurnstileWidget } from "@/core/security/TurnstileWidget";
 import { loginAction } from "./actions";
 
-export function LoginForm({ locale, google, discord }: { locale: string; google: ReactNode; discord: ReactNode }) {
+export function LoginForm({ locale, next, google, discord }: { locale: string; next?: string | null; google: ReactNode; discord: ReactNode }) {
   const [fp, setFp] = useState("");
   const [verified, setVerified] = useState(!TURNSTILE_SITE_KEY);
 
@@ -16,6 +16,7 @@ export function LoginForm({ locale, google, discord }: { locale: string; google:
   return (
     <form action={loginAction} className="space-y-3">
       <input type="hidden" name="locale" value={locale} />
+      {next && <input type="hidden" name="next" value={next} />}
       <input type="hidden" name="fp" value={fp} />
       <button
         type="submit"

@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { auth } from "@/core/auth";
 import { Link, redirect } from "@/core/i18n/navigation";
 import type { Locale } from "@/core/i18n/routing";
+import { safeNextPath } from "@/core/auth/next-path";
 import { buildMetadata } from "@/core/seo";
 import { LoginForm } from "./LoginForm";
 
@@ -14,12 +15,13 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/login">)
 
 export default async function LoginPage({ params, searchParams }: PageProps<"/[locale]/login">) {
   const locale = (await params).locale as Locale;
-  const { error } = await searchParams;
+  const { error, next: nextRaw } = await searchParams;
+  const next = safeNextPath(nextRaw);
   const errorKey = error === "captcha" ? "errorCaptcha" : error === "rate" ? "errorRate" : error === "AccessDenied" ? "errorDenied" : error ? "errorGeneric" : null;
   setRequestLocale(locale);
 
   const session = await auth();
-  if (session?.user) redirect({ href: "/dashboard", locale });
+  if (session?.user) redirect({ href: next ?? "/dashboard", locale });
 
   const t = await getTranslations("login");
 
@@ -38,6 +40,7 @@ export default async function LoginPage({ params, searchParams }: PageProps<"/[l
         <div className="mt-8">
           <LoginForm
             locale={locale}
+            next={next}
             google={
               <>
                 <GoogleIcon />
