@@ -2,6 +2,7 @@ import "server-only";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { itemAssetDir, itemImageUrl } from "@/modules/items/catalog";
+import { WORLD_GROUPS, WORLD_SKIP, WORLD_TILES, worldMapNames } from "./world-layout";
 
 /**
  * Monster and item databases for /database, built offline into ITEM_ASSET_DIR:
@@ -266,4 +267,77 @@ function paginate<T>(list: T[], page = 1, perPage = 50) {
   const pages = Math.max(1, Math.ceil(list.length / perPage));
   const p = Math.min(Math.max(1, Math.floor(page) || 1), pages);
   return { total: list.length, page: p, pages, rows: list.slice((p - 1) * perPage, p * perPage) };
+}
+
+// ───────────────────────────── world map ─────────────────────────────
+
+const worldFile = cachedJson<Record<string, { name?: string; img?: string }>>(path.join("mobs", "world.json"), {});
+
+export interface WorldMob {
+  id: number;
+  name: string;
+  lv: number;
+  /** picture URL */
+  img?: string;
+  count: number;
+  delay: number;
+  mvp: boolean;
+  boss: boolean;
+}
+
+export interface WorldMap {
+  map: string;
+  name?: string;
+  /** minimap URL */
+  img?: string;
+  mobs: WorldMob[];
+  /** switched off by an admin (setting "worldmap.disabled") */
+  off?: boolean;
+}
+
+export interface WorldSections {
+  tiles: (WorldMap & { top: number; left: number })[];
+  groups: { name: string; maps: WorldMap[] }[];
+  /** spawn maps with no place in the layout */
+  others: WorldMap[];
+}
+
+/** The world map as the page shows it: board tiles, dungeon groups, then other spawn maps. */
+export async function getWorldSections(): Promise<WorldSections> {
+  const maps = await getWorldMaps();
+  const get = (map: string): WorldMap => maps[map] ?? { map, mobs: [] };
+  const placed = new Set(worldMapNames());
+  return {
+    tiles: WORLD_TILES.map(([map, top, left]) => ({ ...get(map), top, left })),
+    groups: WORLD_GROUPS.map((g) => ({ name: g.name, maps: g.maps.map(get) })),
+    others: Object.values(maps)
+      .filter((m) => !placed.has(m.map) && m.mobs.length > 0 && !WORLD_SKIP.test(m.map))
+      .sort((a, b) => a.map.localeCompare(b.map)),
+  };
+}
+
+let worldIndex: { mobs: Mob[]; world: object; maps: Record<string, WorldMap> } | null = null;
+
+/** Every map of world.json (and every spawn map) with the monsters that spawn there: MVPs first, then bosses, then by level. */
+export async function getWorldMaps(): Promise<Record<string, WorldMap>> {
+  const [{ src }, world] = await Promise.all([mobs(), worldFile()]);
+  if (worldIndex?.mobs === src && worldIndex.world === world) return worldIndex.maps;
+  const maps: Record<string, WorldMap> = {};
+  const entry = (map: string) => {
+    const w = world[map];
+    return (maps[map] ??= { map, name: w?.name, img: w?.img ? mapImageUrl(w.img) : undefined, mobs: [] });
+  };
+  for (const map of Object.keys(world)) entry(map);
+  for (const m of src) {
+    for (const s of m.spawns) {
+      const e = entry(s.map.toLowerCase());
+      e.name ??= s.mapName;
+      if (!e.img && s.img) e.img = mapImageUrl(s.img);
+      e.mobs.push({ id: m.id, name: m.name, lv: m.lv, img: m.img ? mobImageUrl(m.img) : undefined, count: s.count, delay: s.delay, mvp: m.mvp, boss: m.boss });
+    }
+  }
+  const rank = (x: WorldMob) => (x.mvp ? 0 : x.boss ? 1 : 2);
+  for (const e of Object.values(maps)) e.mobs.sort((a, b) => rank(a) - rank(b) || a.lv - b.lv || a.id - b.id);
+  worldIndex = { mobs: src, world, maps };
+  return maps;
 }

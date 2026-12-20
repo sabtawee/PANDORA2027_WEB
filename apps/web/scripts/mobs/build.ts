@@ -15,7 +15,8 @@
  *   mobs/mobs.json   every monster: stats, drops (final rates), spawns, picture key
  *   mobs/drops.json  item id → monsters that drop it
  *   mob/<key>.png    standing picture
- *   map/<key>.png    minimap of each spawn map
+ *   mobs/world.json  name + minimap key of every map on the world map (and every spawn map)
+ *   map/<key>.png    minimap of each spawn map and world-map map
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -27,6 +28,7 @@ import { Grf, GrfSet } from "../items/grf";
 import { confNum, loadConf, loadYamlDb, resolveMode } from "../lib/rathena";
 import { luaAssignments } from "./luac";
 import { parseAct, parseSpr, standingPicture } from "./sprite";
+import { worldMapNames } from "../../src/modules/database/world-layout";
 
 const { values: args } = parseArgs({
   options: {
@@ -494,6 +496,12 @@ async function main() {
     for (const d of drops) (dropsByItem[d.id] ??= []).push([m.Id, d.rate, 0]);
     for (const d of mvpDrops) (dropsByItem[d.id] ??= []).push([m.Id, d.rate, 1]);
   }
+  // World map: every map of the board and its dungeon list, plus every spawn map.
+  const world: Record<string, { name?: string; img?: string }> = {};
+  const worldMaps = new Set([...worldMapNames(), ...[...spawns.values()].flatMap((m) => [...m.keys()])].map((m) => m.toLowerCase()));
+  for (const map of worldMaps) world[map] = { name: mapNames.get(map), img: (await mapPicture(map)) ?? undefined };
+  writeFileSync(path.join(OUT, "mobs", "world.json"), JSON.stringify(world));
+
   grfs.close();
   for (const list of Object.values(dropsByItem)) list.sort((a, b) => b[1] - a[1]);
 

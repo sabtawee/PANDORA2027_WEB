@@ -641,7 +641,8 @@
     "intro": "Monster stats, drops and spawn maps, and every item in the game — taken straight from the PANDORA-RO server.",
     "tabs": {
       "monsters": "Monsters",
-      "items": "Items"
+      "items": "Items",
+      "world": "World Map"
     },
     "disabled": "The database is not available right now.",
     "search": "Search",
@@ -743,6 +744,22 @@
       "noDesc": "No description.",
       "droppedBy": "Dropped by",
       "noDroppers": "No monster drops this item."
+    },
+    "worldTitle": "World Map",
+    "world": {
+      "intro": "Hover a map to see which monsters spawn there, click it for details. Data comes straight from the server.",
+      "placeholder": "Map or monster name",
+      "showMvp": "Show MVPs",
+      "showBoss": "Show mini-bosses",
+      "matches": "{n} maps match",
+      "dungeons": "Dungeons and other areas",
+      "others": "Other maps",
+      "noMobs": "No monsters spawn on this map",
+      "pick": "Click a map to see the monsters that spawn there",
+      "more": "and {n} more",
+      "openMonster": "Open monster details",
+      "viewOnMap": "View on world map",
+      "off": "Not open yet"
     }
   }
 }

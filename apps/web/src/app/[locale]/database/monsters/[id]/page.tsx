@@ -4,9 +4,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/core/i18n/navigation";
 import type { Locale } from "@/core/i18n/routing";
 import { buildMetadata } from "@/core/seo";
+import { getSetting } from "@/core/settings";
 import { getMob, type MobDrop } from "@/modules/database/data";
 import { requireDatabaseUser } from "@/modules/database/guard";
 import { DatabaseTabs, delayText, ItemIcon, MapPicture, MobBadges, MobPicture, rateText } from "@/modules/database/ui";
+import { WORLD_SKIP } from "@/modules/database/world-layout";
 import { getItemInfos, itemImageUrl } from "@/modules/items/catalog";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +28,7 @@ export default async function MonsterPage({ params }: PageProps<"/[locale]/datab
   const enabled = await requireDatabaseUser(locale, `/database/monsters/${rawId}`);
   const t = await getTranslations("database");
   const id = parseId(rawId);
-  const mob = enabled && id !== null ? await getMob(id) : null;
+  const [mob, worldOff] = await Promise.all([enabled && id !== null ? getMob(id) : null, getSetting("worldmap.disabled").then((l) => new Set(l))]);
   if (enabled && !mob) notFound();
 
   const nf = new Intl.NumberFormat(locale === "th" ? "th-TH" : "en-US");
@@ -85,7 +87,7 @@ export default async function MonsterPage({ params }: PageProps<"/[locale]/datab
         <Link href="/database/monsters" className="text-sm text-muted hover:text-text">
           ← {t("backMonsters")}
         </Link>
-        <DatabaseTabs active="monsters" labels={{ monsters: t("tabs.monsters"), items: t("tabs.items") }} />
+        <DatabaseTabs active="monsters" labels={{ monsters: t("tabs.monsters"), items: t("tabs.items"), world: t("tabs.world") }} />
       </div>
 
       {!mob ? (
@@ -190,6 +192,11 @@ export default async function MonsterPage({ params }: PageProps<"/[locale]/datab
                       <span className="min-w-0">
                         <span className="block font-medium">{s.mapName ?? s.map}</span>
                         {s.mapName && <span className="block text-xs text-faint">{s.map}</span>}
+                        {!WORLD_SKIP.test(s.map) && !worldOff.has(s.map) && (
+                          <Link href={`/database/world?map=${encodeURIComponent(s.map)}`} className="text-xs text-gold hover:text-gold-bright">
+                            🗺 {t("world.viewOnMap")}
+                          </Link>
+                        )}
                       </span>
                     </div>
                   </td>

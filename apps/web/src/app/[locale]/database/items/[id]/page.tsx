@@ -55,7 +55,7 @@ export default async function ItemPage({ params }: PageProps<"/[locale]/database
         <Link href="/database/items" className="text-sm text-muted hover:text-text">
           ← {t("backItems")}
         </Link>
-        <DatabaseTabs active="items" labels={{ monsters: t("tabs.monsters"), items: t("tabs.items") }} />
+        <DatabaseTabs active="items" labels={{ monsters: t("tabs.monsters"), items: t("tabs.items"), world: t("tabs.world") }} />
       </div>
 
       {!item ? (

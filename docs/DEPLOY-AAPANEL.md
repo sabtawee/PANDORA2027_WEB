@@ -110,9 +110,10 @@ npm run mobs:build -w web -- --server D:/Github/PANDORA2027_SV --client D:/RO/Ga
 
 ทั้งสองสคริปต์อ่านโหมด pre-renewal / renewal จาก `src/config/renewal.hpp` ของเซิร์ฟเอง
 (บังคับได้ด้วย `--prerenewal` หรือ `--renewal`) และ `mobs:build` คำนวณ % ดรอปจาก `conf/battle_athena.conf` + `conf/import/battle_conf.txt`
-— แก้เรทดรอปเมื่อไหร่ให้รัน `mobs:build` ใหม่
+— แก้เรทดรอปหรือสคริปต์เกิดมอนเมื่อไหร่ให้รัน `mobs:build` ใหม่ (หน้าแผนที่โลก `/database/world` ใช้ข้อมูลชุดเดียวกัน
+โดยตำแหน่งช่องแมพอยู่ใน `apps/web/src/modules/database/world-layout.ts`)
 
-ได้โฟลเดอร์ `apps/web/item-assets` (`items/`, `icon/`, `collection/`, `mobs/`, `mob/`) → zip แล้วอัปโหลดไปไว้ที่
+ได้โฟลเดอร์ `apps/web/item-assets` (`items/`, `icon/`, `collection/`, `mobs/`, `mob/`, `map/`) → zip แล้วอัปโหลดไปไว้ที่
 `/www/wwwroot/pandora-data/item-assets` และตั้งใน `apps/web/.env`:
 
 ```

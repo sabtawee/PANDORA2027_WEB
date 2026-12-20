@@ -9,8 +9,10 @@ export function rateText(rate: number) {
   return `${pct.toLocaleString("en-US", { maximumFractionDigits: 2 })}%`;
 }
 
-export function DatabaseTabs({ active, labels }: { active: "monsters" | "items"; labels: { monsters: string; items: string } }) {
-  const tab = (key: "monsters" | "items") =>
+type DatabaseTab = "monsters" | "items" | "world";
+
+export function DatabaseTabs({ active, labels }: { active: DatabaseTab; labels: Record<DatabaseTab, string> }) {
+  const tab = (key: DatabaseTab) =>
     `rounded-full px-4 py-1.5 text-sm transition ${active === key ? "bg-gold/15 text-gold-bright ring-1 ring-gold/40" : "text-muted hover:text-text"}`;
   return (
     <nav className="flex gap-2">
@@ -19,6 +21,9 @@ export function DatabaseTabs({ active, labels }: { active: "monsters" | "items";
       </Link>
       <Link href="/database/items" className={tab("items")}>
         {labels.items}
+      </Link>
+      <Link href="/database/world" className={tab("world")}>
+        {labels.world}
       </Link>
     </nav>
   );

@@ -54,7 +54,7 @@ export default async function MonstersPage({ params, searchParams }: PageProps<"
           <h1 className="font-display text-3xl text-gilded">{t("title")}</h1>
           <p className="mt-2 text-sm text-muted">{t("intro")}</p>
         </div>
-        <DatabaseTabs active="monsters" labels={{ monsters: t("tabs.monsters"), items: t("tabs.items") }} />
+        <DatabaseTabs active="monsters" labels={{ monsters: t("tabs.monsters"), items: t("tabs.items"), world: t("tabs.world") }} />
       </div>
 
       {!result || !options ? (
