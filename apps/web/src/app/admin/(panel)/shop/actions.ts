@@ -96,6 +96,17 @@ export async function savePack(fd: FormData) {
   redirect(back("/admin/shop", { ok: "1" }));
 }
 
+/** One-click open / close from the pack header, so the switch can't be lost in the big form. */
+export async function togglePackActive(fd: FormData) {
+  const admin = await requireAdmin("ADMIN");
+  const id = z.string().min(1).parse(fd.get("id"));
+  const before = await prisma.shopPack.findUniqueOrThrow({ where: { id } });
+  const after = await prisma.shopPack.update({ where: { id }, data: { isActive: !before.isActive } });
+  await audit({ adminId: admin.id, op: "UPDATE", action: after.isActive ? "shop.pack.open" : "shop.pack.close", entity: "shop", target: after.key, before, after });
+  revalidateShop();
+  redirect(back("/admin/shop", { ok: "1" }));
+}
+
 export async function deletePack(fd: FormData) {
   const admin = await requireAdmin("ADMIN");
   const id = z.string().min(1).parse(fd.get("id"));

@@ -10,7 +10,7 @@ import { periodWindow } from "@/modules/shop/period";
 import { packOnSale } from "@/modules/shop/service";
 import { ConfirmSubmit } from "../ConfirmSubmit";
 import { Badge, Card, Field, Flash, fmtDate, inputCls, PageTitle, SaveButton } from "../ui";
-import { createSamplePack, deletePack, deleteTier, savePack, saveTier } from "./actions";
+import { createSamplePack, deletePack, deleteTier, savePack, saveTier, togglePackActive } from "./actions";
 
 type Localized = Record<string, string>;
 const PERIOD_LABEL = { WEEKLY: "รายสัปดาห์ (รีเซ็ตวันจันทร์ 00:00)", MONTHLY: "รายเดือน (รีเซ็ตวันที่ 1)", ONCE: "ครั้งเดียวตลอดไป" } as const;
@@ -166,6 +166,17 @@ export default async function ShopAdminPage({ searchParams }: PageProps<"/admin/
         {packs.map((p) => {
           const w = periodWindow(p.period);
           const onSale = packOnSale(p);
+          const now = new Date();
+          // Why a switched-on pack is still not shown to players
+          const why = !p.isActive
+            ? "ยังไม่ได้เปิดขาย"
+            : p.startsAt && p.startsAt > now
+              ? `ยังไม่ถึงเวลาเริ่มขาย (${fmtDate(p.startsAt)})`
+              : p.endsAt && p.endsAt <= now
+                ? `เลยเวลาหยุดขายแล้ว (${fmtDate(p.endsAt)})`
+                : !p.tiers.some((t) => t.isActive)
+                  ? "ไม่มีขั้นที่เปิดขาย"
+                  : "";
           return (
             <Card
               key={p.id}
@@ -179,15 +190,24 @@ export default async function ShopAdminPage({ searchParams }: PageProps<"/admin/
                       {w.end && <> · ถึง {fmtDate(w.end)}</>}
                     </Badge>
                   </span>
-                  <form action={deletePack}>
-                    <input type="hidden" name="id" value={p.id} />
-                    <ConfirmSubmit message="ลบแพ็กนี้และทุกขั้น?" className="text-xs text-ember hover:underline">
-                      ลบแพ็ก
-                    </ConfirmSubmit>
-                  </form>
+                  <span className="flex items-center gap-3">
+                    <form action={togglePackActive}>
+                      <input type="hidden" name="id" value={p.id} />
+                      <button type="submit" className={p.isActive ? "rounded-md border border-line-strong px-3 py-1 text-xs text-muted hover:text-text" : "btn-gold px-3 py-1 text-xs"}>
+                        {p.isActive ? "ปิดขาย" : "เปิดขายเลย"}
+                      </button>
+                    </form>
+                    <form action={deletePack}>
+                      <input type="hidden" name="id" value={p.id} />
+                      <ConfirmSubmit message="ลบแพ็กนี้และทุกขั้น?" className="text-xs text-ember hover:underline">
+                        ลบแพ็ก
+                      </ConfirmSubmit>
+                    </form>
+                  </span>
                 </span>
               }
             >
+              {why && <p className="mb-4 rounded-md border border-gold/40 bg-gold/10 px-3 py-2 text-sm text-gold-bright">ผู้เล่นยังไม่เห็นแพ็กนี้: {why}</p>}
               <PackForm p={p} />
               <div className="mt-6 space-y-4 border-t border-line pt-5">
                 <h3 className="text-sm font-medium text-muted">ขั้นของแพ็ก</h3>
