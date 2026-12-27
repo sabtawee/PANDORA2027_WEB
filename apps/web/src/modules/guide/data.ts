@@ -58,7 +58,27 @@ export function getRuneSets(locale: Locale): GuideRuneSet[] {
 /** The reward for a complete set sits in the last slot of the client window */
 export const LAST_REWARD = 7;
 
+export type GuideGrade = {
+  to: string;
+  chances: { refine: number; chance: number }[];
+  bonus: number;
+  catalyst: { item: number; max: number; chance: number };
+  normal: GuideCost & { zeny: number };
+  safe: GuideCost & { zeny: number; refineLoss: number };
+};
+export type GuideGradeGear = { type: string; level: number; grades: GuideGrade[] };
+
+export const gradeGear = raw.grade.gear as GuideGradeGear[];
+
+export type GuideGradeGroup = "sword" | "sword2" | "dagger" | "katar" | "axe" | "spear" | "mace" | "staff" | "bow" | "body" | "shield" | "garment" | "shoes" | "head";
+/** Items that can be graded. `level` is the weapon level, armor has none. */
+export const gradeItems = raw.grade.items as { group: GuideGradeGroup; list: { item: number; slots: number; level?: number }[] }[];
+
 const firstRune = raw.runes[0] as GuideRuneSet;
+
+// Chances, bonuses and ore amounts are the same for all gear, only the Zeny differs
+const grades = gradeGear[0].grades;
+const topGrade = grades[grades.length - 1];
 
 const sum = (list: { exp: number }[]) => list.reduce((n, m) => n + m.exp, 0);
 const tickets = (list: GuideReward[]) => list.filter((r) => r.item === membership.ticket).reduce((n, r) => n + r.amount, 0);
@@ -75,6 +95,15 @@ export const facts = {
   runeMaxUpgrade: Math.max(...firstRune.upgrades.map((u) => u.to)),
   runeSafeUpgrade: Math.max(...firstRune.upgrades.filter((u) => u.chance >= 100).map((u) => u.to)),
   runePerFail: firstRune.upgrades.at(-1)?.perFail ?? 0,
+  gradeRefine: grades[0].chances[0].refine,
+  gradeLoss: grades[0].safe.refineLoss,
+  gradeCrumbs: grades[0].catalyst.max,
+  gradeCrumbChance: grades[0].catalyst.chance,
+  gradeSafeCost: grades[0].safe.zeny / grades[0].normal.zeny,
+  gradeItems: gradeItems.reduce((n, g) => n + g.list.length, 0),
+  gradeRefineAtk: raw.grade.refineAtk,
+  gradeTop: topGrade.to,
+  gradeTopAtk: Math.floor((raw.grade.refineAtk * topGrade.bonus) / 100),
   minWeeks: Math.ceil(membership.totalExp / membership.weeklyExpLimit),
   basicTickets: tickets(membership.basic),
   specialTickets: tickets(membership.special),

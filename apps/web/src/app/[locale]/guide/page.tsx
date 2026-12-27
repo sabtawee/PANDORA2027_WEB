@@ -15,17 +15,18 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/guide">)
 export default async function GuidePage({ params }: PageProps<"/[locale]/guide">) {
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
-  const { hub, cards, membership, rune } = guideContent(locale);
+  const { hub, cards, membership, rune, grade } = guideContent(locale);
   const guides = [
     { href: "/guide/card-collection", icon: "/guide/ui/card.png", title: cards.title, text: hub.cards },
     { href: "/guide/kafra-membership", icon: "/guide/ui/membership.png", title: membership.title, text: hub.membership },
     { href: "/guide/rune", icon: "/guide/ui/rune.png", title: rune.title, text: hub.rune },
+    { href: "/guide/enchant-grade", icon: "/guide/ui/grade.png", title: grade.title, text: hub.grade },
   ];
   return (
     <section className="mx-auto max-w-5xl px-4 py-12">
       <h1 className="text-center font-display text-3xl text-gilded sm:text-4xl">{hub.title}</h1>
       <p className="mx-auto mt-3 max-w-xl text-center text-muted">{hub.subtitle}</p>
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid gap-6 sm:grid-cols-2">
         {guides.map((g) => (
           <Link key={g.href} href={g.href} className="panel lift group flex flex-col p-6">
             <Image src={g.icon} alt="" width={43} height={43} unoptimized className="h-20 w-20 [image-rendering:pixelated]" />

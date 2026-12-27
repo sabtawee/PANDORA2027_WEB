@@ -10,6 +10,7 @@ const PUBLIC_PATHS = [
   { path: "/guide", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/guide/card-collection", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/guide/rune", priority: 0.7, changeFrequency: "weekly" as const },
+  { path: "/guide/enchant-grade", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/guide/kafra-membership", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/leaderboard", priority: 0.5, changeFrequency: "daily" as const },
   { path: "/terms", priority: 0.2, changeFrequency: "weekly" as const },

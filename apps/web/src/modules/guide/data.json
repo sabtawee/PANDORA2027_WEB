@@ -2088,6 +2088,1421 @@
    ]
   }
  ],
+ "grade": {
+  "refineAtk": 70,
+  "gear": [
+   {
+    "type": "armor",
+    "level": 1,
+    "grades": [
+     {
+      "to": "D",
+      "chances": [
+       {
+        "refine": 7,
+        "chance": 50
+       },
+       {
+        "refine": 8,
+        "chance": 60
+       },
+       {
+        "refine": 9,
+        "chance": 70
+       },
+       {
+        "refine": 10,
+        "chance": 80
+       }
+      ],
+      "bonus": 10,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 985,
+       "amount": 3,
+       "zeny": 75000
+      },
+      "safe": {
+       "item": 985,
+       "amount": 9,
+       "zeny": 225000,
+       "refineLoss": 3
+      }
+     },
+     {
+      "to": "C",
+      "chances": [
+       {
+        "refine": 8,
+        "chance": 40
+       },
+       {
+        "refine": 9,
+        "chance": 50
+       },
+       {
+        "refine": 10,
+        "chance": 60
+       }
+      ],
+      "bonus": 15,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 985,
+       "amount": 5,
+       "zeny": 225000
+      },
+      "safe": {
+       "item": 985,
+       "amount": 15,
+       "zeny": 675000,
+       "refineLoss": 3
+      }
+     },
+     {
+      "to": "B",
+      "chances": [
+       {
+        "refine": 9,
+        "chance": 30
+       },
+       {
+        "refine": 10,
+        "chance": 40
+       }
+      ],
+      "bonus": 20,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 985,
+       "amount": 7,
+       "zeny": 525000
+      },
+      "safe": {
+       "item": 985,
+       "amount": 21,
+       "zeny": 1575000,
+       "refineLoss": 3
+      }
+     },
+     {
+      "to": "A",
+      "chances": [
+       {
+        "refine": 10,
+        "chance": 20
+       }
+      ],
+      "bonus": 25,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 985,
+       "amount": 10,
+       "zeny": 1125000
+      },
+      "safe": {
+       "item": 985,
+       "amount": 30,
+       "zeny": 3375000,
+       "refineLoss": 3
+      }
+     }
+    ]
+   },
+   {
+    "type": "weapon",
+    "level": 1,
+    "grades": [
+     {
+      "to": "D",
+      "chances": [
+       {
+        "refine": 7,
+        "chance": 50
+       },
+       {
+        "refine": 8,
+        "chance": 60
+       },
+       {
+        "refine": 9,
+        "chance": 70
+       },
+       {
+        "refine": 10,
+        "chance": 80
+       }
+      ],
+      "bonus": 10,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 984,
+       "amount": 3,
+       "zeny": 25000
+      },
+      "safe": {
+       "item": 984,
+       "amount": 9,
+       "zeny": 75000,
+       "refineLoss": 3
+      }
+     },
+     {
+      "to": "C",
+      "chances": [
+       {
+        "refine": 8,
+        "chance": 40
+       },
+       {
+        "refine": 9,
+        "chance": 50
+       },
+       {
+        "refine": 10,
+        "chance": 60
+       }
+      ],
+      "bonus": 15,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 984,
+       "amount": 5,
+       "zeny": 75000
+      },
+      "safe": {
+       "item": 984,
+       "amount": 15,
+       "zeny": 225000,
+       "refineLoss": 3
+      }
+     },
+     {
+      "to": "B",
+      "chances": [
+       {
+        "refine": 9,
+        "chance": 30
+       },
+       {
+        "refine": 10,
+        "chance": 40
+       }
+      ],
+      "bonus": 20,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 984,
+       "amount": 7,
+       "zeny": 175000
+      },
+      "safe": {
+       "item": 984,
+       "amount": 21,
+       "zeny": 525000,
+       "refineLoss": 3
+      }
+     },
+     {
+      "to": "A",
+      "chances": [
+       {
+        "refine": 10,
+        "chance": 20
+       }
+      ],
+      "bonus": 25,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 984,
+       "amount": 10,
+       "zeny": 375000
+      },
+      "safe": {
+       "item": 984,
+       "amount": 30,
+       "zeny": 1125000,
+       "refineLoss": 3
+      }
+     }
+    ]
+   },
+   {
+    "type": "weapon",
+    "level": 2,
+    "grades": [
+     {
+      "to": "D",
+      "chances": [
+       {
+        "refine": 7,
+        "chance": 50
+       },
+       {
+        "refine": 8,
+        "chance": 60
+       },
+       {
+        "refine": 9,
+        "chance": 70
+       },
+       {
+        "refine": 10,
+        "chance": 80
+       }
+      ],
+      "bonus": 10,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 984,
+       "amount": 3,
+       "zeny": 50000
+      },
+      "safe": {
+       "item": 984,
+       "amount": 9,
+       "zeny": 150000,
+       "refineLoss": 3
+      }
+     },
+     {
+      "to": "C",
+      "chances": [
+       {
+        "refine": 8,
+        "chance": 40
+       },
+       {
+        "refine": 9,
+        "chance": 50
+       },
+       {
+        "refine": 10,
+        "chance": 60
+       }
+      ],
+      "bonus": 15,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 984,
+       "amount": 5,
+       "zeny": 150000
+      },
+      "safe": {
+       "item": 984,
+       "amount": 15,
+       "zeny": 450000,
+       "refineLoss": 3
+      }
+     },
+     {
+      "to": "B",
+      "chances": [
+       {
+        "refine": 9,
+        "chance": 30
+       },
+       {
+        "refine": 10,
+        "chance": 40
+       }
+      ],
+      "bonus": 20,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 984,
+       "amount": 7,
+       "zeny": 350000
+      },
+      "safe": {
+       "item": 984,
+       "amount": 21,
+       "zeny": 1050000,
+       "refineLoss": 3
+      }
+     },
+     {
+      "to": "A",
+      "chances": [
+       {
+        "refine": 10,
+        "chance": 20
+       }
+      ],
+      "bonus": 25,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 984,
+       "amount": 10,
+       "zeny": 750000
+      },
+      "safe": {
+       "item": 984,
+       "amount": 30,
+       "zeny": 2250000,
+       "refineLoss": 3
+      }
+     }
+    ]
+   },
+   {
+    "type": "weapon",
+    "level": 3,
+    "grades": [
+     {
+      "to": "D",
+      "chances": [
+       {
+        "refine": 7,
+        "chance": 50
+       },
+       {
+        "refine": 8,
+        "chance": 60
+       },
+       {
+        "refine": 9,
+        "chance": 70
+       },
+       {
+        "refine": 10,
+        "chance": 80
+       }
+      ],
+      "bonus": 10,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 984,
+       "amount": 3,
+       "zeny": 75000
+      },
+      "safe": {
+       "item": 984,
+       "amount": 9,
+       "zeny": 225000,
+       "refineLoss": 3
+      }
+     },
+     {
+      "to": "C",
+      "chances": [
+       {
+        "refine": 8,
+        "chance": 40
+       },
+       {
+        "refine": 9,
+        "chance": 50
+       },
+       {
+        "refine": 10,
+        "chance": 60
+       }
+      ],
+      "bonus": 15,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 984,
+       "amount": 5,
+       "zeny": 225000
+      },
+      "safe": {
+       "item": 984,
+       "amount": 15,
+       "zeny": 675000,
+       "refineLoss": 3
+      }
+     },
+     {
+      "to": "B",
+      "chances": [
+       {
+        "refine": 9,
+        "chance": 30
+       },
+       {
+        "refine": 10,
+        "chance": 40
+       }
+      ],
+      "bonus": 20,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 984,
+       "amount": 7,
+       "zeny": 525000
+      },
+      "safe": {
+       "item": 984,
+       "amount": 21,
+       "zeny": 1575000,
+       "refineLoss": 3
+      }
+     },
+     {
+      "to": "A",
+      "chances": [
+       {
+        "refine": 10,
+        "chance": 20
+       }
+      ],
+      "bonus": 25,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 984,
+       "amount": 10,
+       "zeny": 1125000
+      },
+      "safe": {
+       "item": 984,
+       "amount": 30,
+       "zeny": 3375000,
+       "refineLoss": 3
+      }
+     }
+    ]
+   },
+   {
+    "type": "weapon",
+    "level": 4,
+    "grades": [
+     {
+      "to": "D",
+      "chances": [
+       {
+        "refine": 7,
+        "chance": 50
+       },
+       {
+        "refine": 8,
+        "chance": 60
+       },
+       {
+        "refine": 9,
+        "chance": 70
+       },
+       {
+        "refine": 10,
+        "chance": 80
+       }
+      ],
+      "bonus": 10,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 984,
+       "amount": 3,
+       "zeny": 100000
+      },
+      "safe": {
+       "item": 984,
+       "amount": 9,
+       "zeny": 300000,
+       "refineLoss": 3
+      }
+     },
+     {
+      "to": "C",
+      "chances": [
+       {
+        "refine": 8,
+        "chance": 40
+       },
+       {
+        "refine": 9,
+        "chance": 50
+       },
+       {
+        "refine": 10,
+        "chance": 60
+       }
+      ],
+      "bonus": 15,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 984,
+       "amount": 5,
+       "zeny": 300000
+      },
+      "safe": {
+       "item": 984,
+       "amount": 15,
+       "zeny": 900000,
+       "refineLoss": 3
+      }
+     },
+     {
+      "to": "B",
+      "chances": [
+       {
+        "refine": 9,
+        "chance": 30
+       },
+       {
+        "refine": 10,
+        "chance": 40
+       }
+      ],
+      "bonus": 20,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 984,
+       "amount": 7,
+       "zeny": 700000
+      },
+      "safe": {
+       "item": 984,
+       "amount": 21,
+       "zeny": 2100000,
+       "refineLoss": 3
+      }
+     },
+     {
+      "to": "A",
+      "chances": [
+       {
+        "refine": 10,
+        "chance": 20
+       }
+      ],
+      "bonus": 25,
+      "catalyst": {
+       "item": 1000,
+       "max": 10,
+       "chance": 1
+      },
+      "normal": {
+       "item": 984,
+       "amount": 10,
+       "zeny": 1500000
+      },
+      "safe": {
+       "item": 984,
+       "amount": 30,
+       "zeny": 4500000,
+       "refineLoss": 3
+      }
+     }
+    ]
+   }
+  ],
+  "items": [
+   {
+    "group": "sword",
+    "list": [
+     {
+      "item": 1105,
+      "slots": 4,
+      "level": 1
+     },
+     {
+      "item": 1108,
+      "slots": 4,
+      "level": 1
+     },
+     {
+      "item": 1111,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1114,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1120,
+      "slots": 2,
+      "level": 3
+     },
+     {
+      "item": 1124,
+      "slots": 0,
+      "level": 3
+     },
+     {
+      "item": 1125,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1127,
+      "slots": 3,
+      "level": 3
+     },
+     {
+      "item": 1128,
+      "slots": 2,
+      "level": 3
+     },
+     {
+      "item": 1129,
+      "slots": 0,
+      "level": 3
+     },
+     {
+      "item": 1131,
+      "slots": 0,
+      "level": 4
+     },
+     {
+      "item": 1133,
+      "slots": 0,
+      "level": 4
+     },
+     {
+      "item": 1135,
+      "slots": 0,
+      "level": 4
+     },
+     {
+      "item": 1136,
+      "slots": 0,
+      "level": 4
+     },
+     {
+      "item": 1141,
+      "slots": 0,
+      "level": 4
+     }
+    ]
+   },
+   {
+    "group": "sword2",
+    "list": [
+     {
+      "item": 1117,
+      "slots": 4,
+      "level": 1
+     },
+     {
+      "item": 1152,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1155,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1158,
+      "slots": 2,
+      "level": 3
+     },
+     {
+      "item": 1162,
+      "slots": 2,
+      "level": 3
+     },
+     {
+      "item": 1163,
+      "slots": 0,
+      "level": 3
+     },
+     {
+      "item": 1164,
+      "slots": 0,
+      "level": 4
+     },
+     {
+      "item": 1168,
+      "slots": 0,
+      "level": 4
+     },
+     {
+      "item": 1170,
+      "slots": 0,
+      "level": 4
+     }
+    ]
+   },
+   {
+    "group": "dagger",
+    "list": [
+     {
+      "item": 1202,
+      "slots": 4,
+      "level": 1
+     },
+     {
+      "item": 1205,
+      "slots": 4,
+      "level": 1
+     },
+     {
+      "item": 1208,
+      "slots": 4,
+      "level": 1
+     },
+     {
+      "item": 1211,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1214,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1217,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1220,
+      "slots": 3,
+      "level": 3
+     },
+     {
+      "item": 1223,
+      "slots": 0,
+      "level": 4
+     },
+     {
+      "item": 1226,
+      "slots": 2,
+      "level": 3
+     },
+     {
+      "item": 1231,
+      "slots": 0,
+      "level": 4
+     },
+     {
+      "item": 1232,
+      "slots": 0,
+      "level": 4
+     },
+     {
+      "item": 1234,
+      "slots": 0,
+      "level": 4
+     },
+     {
+      "item": 1236,
+      "slots": 0,
+      "level": 4
+     },
+     {
+      "item": 1237,
+      "slots": 0,
+      "level": 4
+     }
+    ]
+   },
+   {
+    "group": "katar",
+    "list": [
+     {
+      "item": 1251,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1253,
+      "slots": 2,
+      "level": 3
+     },
+     {
+      "item": 1255,
+      "slots": 1,
+      "level": 3
+     },
+     {
+      "item": 1256,
+      "slots": 0,
+      "level": 3
+     },
+     {
+      "item": 1257,
+      "slots": 0,
+      "level": 3
+     },
+     {
+      "item": 1258,
+      "slots": 0,
+      "level": 3
+     },
+     {
+      "item": 1259,
+      "slots": 0,
+      "level": 3
+     }
+    ]
+   },
+   {
+    "group": "axe",
+    "list": [
+     {
+      "item": 1302,
+      "slots": 4,
+      "level": 1
+     },
+     {
+      "item": 1304,
+      "slots": 0,
+      "level": 3
+     },
+     {
+      "item": 1352,
+      "slots": 4,
+      "level": 1
+     },
+     {
+      "item": 1355,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1358,
+      "slots": 2,
+      "level": 3
+     },
+     {
+      "item": 1361,
+      "slots": 2,
+      "level": 3
+     },
+     {
+      "item": 1363,
+      "slots": 0,
+      "level": 4
+     },
+     {
+      "item": 1364,
+      "slots": 0,
+      "level": 4
+     },
+     {
+      "item": 1366,
+      "slots": 0,
+      "level": 4
+     }
+    ]
+   },
+   {
+    "group": "spear",
+    "list": [
+     {
+      "item": 1402,
+      "slots": 4,
+      "level": 1
+     },
+     {
+      "item": 1405,
+      "slots": 4,
+      "level": 1
+     },
+     {
+      "item": 1408,
+      "slots": 4,
+      "level": 1
+     },
+     {
+      "item": 1410,
+      "slots": 0,
+      "level": 3
+     },
+     {
+      "item": 1413,
+      "slots": 0,
+      "level": 4
+     },
+     {
+      "item": 1452,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1455,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1458,
+      "slots": 2,
+      "level": 2
+     },
+     {
+      "item": 1461,
+      "slots": 3,
+      "level": 3
+     },
+     {
+      "item": 1464,
+      "slots": 2,
+      "level": 3
+     },
+     {
+      "item": 1466,
+      "slots": 0,
+      "level": 4
+     },
+     {
+      "item": 1468,
+      "slots": 0,
+      "level": 4
+     }
+    ]
+   },
+   {
+    "group": "mace",
+    "list": [
+     {
+      "item": 1502,
+      "slots": 4,
+      "level": 1
+     },
+     {
+      "item": 1505,
+      "slots": 4,
+      "level": 1
+     },
+     {
+      "item": 1508,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1511,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1513,
+      "slots": 1,
+      "level": 3
+     },
+     {
+      "item": 1517,
+      "slots": 1,
+      "level": 3
+     },
+     {
+      "item": 1520,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1522,
+      "slots": 0,
+      "level": 3
+     },
+     {
+      "item": 1524,
+      "slots": 1,
+      "level": 4
+     },
+     {
+      "item": 1525,
+      "slots": 0,
+      "level": 4
+     },
+     {
+      "item": 1551,
+      "slots": 2,
+      "level": 3
+     },
+     {
+      "item": 1552,
+      "slots": 1,
+      "level": 3
+     }
+    ]
+   },
+   {
+    "group": "staff",
+    "list": [
+     {
+      "item": 1602,
+      "slots": 4,
+      "level": 1
+     },
+     {
+      "item": 1605,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1608,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1611,
+      "slots": 2,
+      "level": 3
+     },
+     {
+      "item": 1613,
+      "slots": 0,
+      "level": 3
+     },
+     {
+      "item": 1614,
+      "slots": 0,
+      "level": 3
+     },
+     {
+      "item": 1615,
+      "slots": 0,
+      "level": 3
+     }
+    ]
+   },
+   {
+    "group": "bow",
+    "list": [
+     {
+      "item": 1702,
+      "slots": 4,
+      "level": 1
+     },
+     {
+      "item": 1705,
+      "slots": 4,
+      "level": 1
+     },
+     {
+      "item": 1708,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1711,
+      "slots": 3,
+      "level": 2
+     },
+     {
+      "item": 1715,
+      "slots": 2,
+      "level": 3
+     },
+     {
+      "item": 1716,
+      "slots": 2,
+      "level": 3
+     },
+     {
+      "item": 1718,
+      "slots": 0,
+      "level": 3
+     }
+    ]
+   },
+   {
+    "group": "shield",
+    "list": [
+     {
+      "item": 2102,
+      "slots": 1
+     },
+     {
+      "item": 2104,
+      "slots": 1
+     },
+     {
+      "item": 2106,
+      "slots": 1
+     },
+     {
+      "item": 2108,
+      "slots": 1
+     }
+    ]
+   },
+   {
+    "group": "body",
+    "list": [
+     {
+      "item": 2302,
+      "slots": 1
+     },
+     {
+      "item": 2304,
+      "slots": 1
+     },
+     {
+      "item": 2306,
+      "slots": 1
+     },
+     {
+      "item": 2308,
+      "slots": 1
+     },
+     {
+      "item": 2310,
+      "slots": 1
+     },
+     {
+      "item": 2311,
+      "slots": 1
+     },
+     {
+      "item": 2313,
+      "slots": 1
+     },
+     {
+      "item": 2315,
+      "slots": 1
+     },
+     {
+      "item": 2317,
+      "slots": 1
+     },
+     {
+      "item": 2320,
+      "slots": 1
+     },
+     {
+      "item": 2322,
+      "slots": 1
+     },
+     {
+      "item": 2324,
+      "slots": 1
+     },
+     {
+      "item": 2326,
+      "slots": 1
+     },
+     {
+      "item": 2327,
+      "slots": 0
+     },
+     {
+      "item": 2329,
+      "slots": 1
+     },
+     {
+      "item": 2331,
+      "slots": 1
+     },
+     {
+      "item": 2333,
+      "slots": 1
+     },
+     {
+      "item": 2334,
+      "slots": 0
+     },
+     {
+      "item": 2336,
+      "slots": 1
+     },
+     {
+      "item": 2337,
+      "slots": 0
+     }
+    ]
+   },
+   {
+    "group": "garment",
+    "list": [
+     {
+      "item": 2502,
+      "slots": 1
+     },
+     {
+      "item": 2504,
+      "slots": 1
+     },
+     {
+      "item": 2506,
+      "slots": 1
+     },
+     {
+      "item": 2507,
+      "slots": 0
+     }
+    ]
+   },
+   {
+    "group": "shoes",
+    "list": [
+     {
+      "item": 2402,
+      "slots": 1
+     },
+     {
+      "item": 2404,
+      "slots": 1
+     },
+     {
+      "item": 2406,
+      "slots": 1
+     }
+    ]
+   },
+   {
+    "group": "head",
+    "list": [
+     {
+      "item": 2209,
+      "slots": 1
+     },
+     {
+      "item": 2217,
+      "slots": 1
+     },
+     {
+      "item": 2221,
+      "slots": 1
+     },
+     {
+      "item": 2225,
+      "slots": 1
+     },
+     {
+      "item": 2227,
+      "slots": 1
+     },
+     {
+      "item": 2229,
+      "slots": 1
+     },
+     {
+      "item": 2233,
+      "slots": 1
+     },
+     {
+      "item": 2234,
+      "slots": 0
+     },
+     {
+      "item": 2235,
+      "slots": 0
+     },
+     {
+      "item": 2246,
+      "slots": 0
+     },
+     {
+      "item": 2249,
+      "slots": 0
+     },
+     {
+      "item": 2251,
+      "slots": 0
+     },
+     {
+      "item": 2252,
+      "slots": 0
+     },
+     {
+      "item": 2256,
+      "slots": 0
+     },
+     {
+      "item": 2258,
+      "slots": 0
+     },
+     {
+      "item": 2299,
+      "slots": 0
+     },
+     {
+      "item": 5002,
+      "slots": 0
+     },
+     {
+      "item": 5007,
+      "slots": 0
+     },
+     {
+      "item": 5017,
+      "slots": 0
+     },
+     {
+      "item": 5019,
+      "slots": 0
+     },
+     {
+      "item": 5045,
+      "slots": 0
+     }
+    ]
+   }
+  ]
+ },
  "items": {
   "601": {
    "name": "Fly Wing",
@@ -2181,6 +3596,10 @@
    "name": "Elunium",
    "image": "985.png"
   },
+  "1000": {
+   "name": "Star Crumb",
+   "image": "1000.png"
+  },
   "1010": {
    "name": "Phracon",
    "image": "1010.png"
@@ -2205,9 +3624,565 @@
    "name": "Fabric",
    "image": "1059.png"
   },
+  "1105": {
+   "name": "Falchion",
+   "image": "1105.png"
+  },
+  "1108": {
+   "name": "Blade",
+   "image": "1108.png"
+  },
+  "1111": {
+   "name": "Rapier",
+   "image": "1111.png"
+  },
+  "1114": {
+   "name": "Scimitar",
+   "image": "1114.png"
+  },
+  "1117": {
+   "name": "Katana",
+   "image": "1117.png"
+  },
+  "1120": {
+   "name": "Tsurugi",
+   "image": "1120.png"
+  },
+  "1124": {
+   "name": "Orcish Sword",
+   "image": "1124.png"
+  },
+  "1125": {
+   "name": "Ring Pommel Saber",
+   "image": "1125.png"
+  },
+  "1127": {
+   "name": "Saber",
+   "image": "1127.png"
+  },
+  "1128": {
+   "name": "Haedong Gum",
+   "image": "1128.png"
+  },
+  "1129": {
+   "name": "Flamberge",
+   "image": "1129.png"
+  },
+  "1131": {
+   "name": "Ice Falchion",
+   "image": "1131.png"
+  },
+  "1133": {
+   "name": "Fire Brand",
+   "image": "1133.png"
+  },
+  "1135": {
+   "name": "Cutlus",
+   "image": "1135.png"
+  },
+  "1136": {
+   "name": "Solar Sword",
+   "image": "1136.png"
+  },
+  "1141": {
+   "name": "Immaterial Sword",
+   "image": "1141.png"
+  },
+  "1152": {
+   "name": "Slayer",
+   "image": "1152.png"
+  },
+  "1155": {
+   "name": "Bastard Sword",
+   "image": "1155.png"
+  },
+  "1158": {
+   "name": "Two-Handed Sword",
+   "image": "1158.png"
+  },
+  "1162": {
+   "name": "Broad Sword",
+   "image": "1162.png"
+  },
+  "1163": {
+   "name": "Claymore",
+   "image": "1163.png"
+  },
+  "1164": {
+   "name": "Muramasa",
+   "image": "1164.png"
+  },
+  "1168": {
+   "name": "Zweihander",
+   "image": "1168.png"
+  },
+  "1170": {
+   "name": "Katzbalger",
+   "image": "1170.png"
+  },
+  "1202": {
+   "name": "Knife",
+   "image": "1202.png"
+  },
+  "1205": {
+   "name": "Cutter",
+   "image": "1205.png"
+  },
+  "1208": {
+   "name": "Main Gauche",
+   "image": "1208.png"
+  },
+  "1211": {
+   "name": "Dirk",
+   "image": "1211.png"
+  },
+  "1214": {
+   "name": "Dagger",
+   "image": "1214.png"
+  },
+  "1217": {
+   "name": "Stiletto",
+   "image": "1217.png"
+  },
+  "1220": {
+   "name": "Gladius",
+   "image": "1220.png"
+  },
+  "1223": {
+   "name": "Fortune Sword",
+   "image": "1223.png"
+  },
+  "1226": {
+   "name": "Damascus",
+   "image": "1226.png"
+  },
+  "1231": {
+   "name": "Bazerald",
+   "image": "1231.png"
+  },
+  "1232": {
+   "name": "Assassin Dagger",
+   "image": "1232.png"
+  },
+  "1234": {
+   "name": "Moonlight Sword",
+   "image": "1234.png"
+  },
+  "1236": {
+   "name": "Sucsamad",
+   "image": "1236.png"
+  },
+  "1237": {
+   "name": "Grimtooth",
+   "image": "1237.png"
+  },
+  "1251": {
+   "name": "Jur",
+   "image": "1251.png"
+  },
+  "1253": {
+   "name": "Katar",
+   "image": "1253.png"
+  },
+  "1255": {
+   "name": "Jamadhar",
+   "image": "1255.png"
+  },
+  "1256": {
+   "name": "Katar of Cold Icicle",
+   "image": "1256.png"
+  },
+  "1257": {
+   "name": "Katar of Dusty Thornbush",
+   "image": "1257.png"
+  },
+  "1258": {
+   "name": "Katar of Raging Blaze",
+   "image": "1258.png"
+  },
+  "1259": {
+   "name": "Katar of Piercing Wind",
+   "image": "1259.png"
+  },
+  "1302": {
+   "name": "Axe",
+   "image": "1302.png"
+  },
+  "1304": {
+   "name": "Orcish Axe",
+   "image": "1304.png"
+  },
+  "1352": {
+   "name": "Battle Axe",
+   "image": "1352.png"
+  },
+  "1355": {
+   "name": "Hammer",
+   "image": "1355.png"
+  },
+  "1358": {
+   "name": "Buster",
+   "image": "1358.png"
+  },
+  "1361": {
+   "name": "Two-Handed Axe",
+   "image": "1361.png"
+  },
+  "1363": {
+   "name": "Bloody Axe",
+   "image": "1363.png"
+  },
+  "1364": {
+   "name": "Great Axe",
+   "image": "1364.png"
+  },
+  "1366": {
+   "name": "Light Epsilon",
+   "image": "1366.png"
+  },
+  "1402": {
+   "name": "Javelin",
+   "image": "1402.png"
+  },
+  "1405": {
+   "name": "Spear",
+   "image": "1405.png"
+  },
+  "1408": {
+   "name": "Pike",
+   "image": "1408.png"
+  },
+  "1410": {
+   "name": "Lance",
+   "image": "1410.png"
+  },
+  "1413": {
+   "name": "Gungnir",
+   "image": "1413.png"
+  },
+  "1452": {
+   "name": "Guisarme",
+   "image": "1452.png"
+  },
+  "1455": {
+   "name": "Glaive",
+   "image": "1455.png"
+  },
+  "1458": {
+   "name": "Partizan",
+   "image": "1458.png"
+  },
+  "1461": {
+   "name": "Trident",
+   "image": "1461.png"
+  },
+  "1464": {
+   "name": "Hallberd",
+   "image": "1464.png"
+  },
+  "1466": {
+   "name": "Crescent Scythe",
+   "image": "1466.png"
+  },
+  "1468": {
+   "name": "Zephyrus",
+   "image": "1468.png"
+  },
+  "1502": {
+   "name": "Club",
+   "image": "1502.png"
+  },
+  "1505": {
+   "name": "Mace",
+   "image": "1505.png"
+  },
+  "1508": {
+   "name": "Smasher",
+   "image": "1508.png"
+  },
+  "1511": {
+   "name": "Flail",
+   "image": "1511.png"
+  },
+  "1513": {
+   "name": "Morning Star",
+   "image": "1513.png"
+  },
+  "1517": {
+   "name": "Sword Mace",
+   "image": "1517.png"
+  },
+  "1520": {
+   "name": "Chain",
+   "image": "1520.png"
+  },
+  "1522": {
+   "name": "Stunner",
+   "image": "1522.png"
+  },
+  "1524": {
+   "name": "Golden Mace",
+   "image": "1524.png"
+  },
+  "1525": {
+   "name": "Long Mace",
+   "image": "1525.png"
+  },
+  "1551": {
+   "name": "Bible",
+   "image": "1551.png"
+  },
+  "1552": {
+   "name": "Tablet",
+   "image": "1552.png"
+  },
+  "1602": {
+   "name": "Rod",
+   "image": "1602.png"
+  },
+  "1605": {
+   "name": "Wand",
+   "image": "1605.png"
+  },
+  "1608": {
+   "name": "Staff",
+   "image": "1608.png"
+  },
+  "1611": {
+   "name": "Arc Wand",
+   "image": "1611.png"
+  },
+  "1613": {
+   "name": "Mighty Staff",
+   "image": "1613.png"
+  },
+  "1614": {
+   "name": "Wand of Occult",
+   "image": "1614.png"
+  },
+  "1615": {
+   "name": "Evil Bone Wand",
+   "image": "1615.png"
+  },
+  "1702": {
+   "name": "Bow",
+   "image": "1702.png"
+  },
+  "1705": {
+   "name": "Composite Bow",
+   "image": "1705.png"
+  },
+  "1708": {
+   "name": "Great Bow",
+   "image": "1708.png"
+  },
+  "1711": {
+   "name": "Cross Bow",
+   "image": "1711.png"
+  },
+  "1715": {
+   "name": "Arbalest",
+   "image": "1715.png"
+  },
+  "1716": {
+   "name": "Gakkung",
+   "image": "1716.png"
+  },
+  "1718": {
+   "name": "Hunter Bow",
+   "image": "1718.png"
+  },
   "1765": {
    "name": "Oridecon Arrow",
    "image": "1765.png"
+  },
+  "2102": {
+   "name": "Guard",
+   "image": "2102.png"
+  },
+  "2104": {
+   "name": "Buckler",
+   "image": "2104.png"
+  },
+  "2106": {
+   "name": "Shield",
+   "image": "2106.png"
+  },
+  "2108": {
+   "name": "Mirror Shield",
+   "image": "2108.png"
+  },
+  "2209": {
+   "name": "Ribbon",
+   "image": "2209.png"
+  },
+  "2217": {
+   "name": "Biretta",
+   "image": "2217.png"
+  },
+  "2221": {
+   "name": "Hat",
+   "image": "2221.png"
+  },
+  "2225": {
+   "name": "Goggles",
+   "image": "2225.png"
+  },
+  "2227": {
+   "name": "Cap",
+   "image": "2227.png"
+  },
+  "2229": {
+   "name": "Helm",
+   "image": "2229.png"
+  },
+  "2233": {
+   "name": "Circlet",
+   "image": "2233.png"
+  },
+  "2234": {
+   "name": "Tiara",
+   "image": "2234.png"
+  },
+  "2235": {
+   "name": "Crown",
+   "image": "2235.png"
+  },
+  "2246": {
+   "name": "Golden Gear",
+   "image": "2246.png"
+  },
+  "2249": {
+   "name": "Coronet",
+   "image": "2249.png"
+  },
+  "2251": {
+   "name": "Monk Hat",
+   "image": "2251.png"
+  },
+  "2252": {
+   "name": "Wizard Hat",
+   "image": "2252.png"
+  },
+  "2256": {
+   "name": "Majestic Goat",
+   "image": "2256.png"
+  },
+  "2258": {
+   "name": "Spiky Band",
+   "image": "2258.png"
+  },
+  "2299": {
+   "name": "Orc Helm",
+   "image": "2299.png"
+  },
+  "2302": {
+   "name": "Cotton Shirt",
+   "image": "2302.png"
+  },
+  "2304": {
+   "name": "Jacket",
+   "image": "2304.png"
+  },
+  "2306": {
+   "name": "Adventurer's Suit",
+   "image": "2306.png"
+  },
+  "2308": {
+   "name": "Mantle",
+   "image": "2308.png"
+  },
+  "2310": {
+   "name": "Coat",
+   "image": "2310.png"
+  },
+  "2311": {
+   "name": "Mink Coat",
+   "image": "2311.png"
+  },
+  "2313": {
+   "name": "Padded Armor",
+   "image": "2313.png"
+  },
+  "2315": {
+   "name": "Chain Mail",
+   "image": "2315.png"
+  },
+  "2317": {
+   "name": "Full Plate",
+   "image": "2317.png"
+  },
+  "2320": {
+   "name": "Formal Suit",
+   "image": "2320.png"
+  },
+  "2322": {
+   "name": "Silk Robe",
+   "image": "2322.png"
+  },
+  "2324": {
+   "name": "Scapulare",
+   "image": "2324.png"
+  },
+  "2326": {
+   "name": "Saint's Robe",
+   "image": "2326.png"
+  },
+  "2327": {
+   "name": "Holy Robe",
+   "image": "2327.png"
+  },
+  "2329": {
+   "name": "Wooden Mail",
+   "image": "2329.png"
+  },
+  "2331": {
+   "name": "Tights",
+   "image": "2331.png"
+  },
+  "2333": {
+   "name": "Silver Robe",
+   "image": "2333.png"
+  },
+  "2334": {
+   "name": "Magician Coat",
+   "image": "2334.png"
+  },
+  "2336": {
+   "name": "Thief Clothes",
+   "image": "2336.png"
+  },
+  "2337": {
+   "name": "Ninja Suit",
+   "image": "2337.png"
+  },
+  "2402": {
+   "name": "Sandals",
+   "image": "2402.png"
+  },
+  "2404": {
+   "name": "Shoes",
+   "image": "2404.png"
+  },
+  "2406": {
+   "name": "Boots",
+   "image": "2406.png"
+  },
+  "2502": {
+   "name": "Hood",
+   "image": "2502.png"
+  },
+  "2504": {
+   "name": "Muffler",
+   "image": "2504.png"
+  },
+  "2506": {
+   "name": "Manteau",
+   "image": "2506.png"
+  },
+  "2507": {
+   "name": "Cape of Ancient Lord",
+   "image": "2507.png"
   },
   "4069": {
    "name": "Drainliar Card",
@@ -2232,6 +4207,26 @@
   "4297": {
    "name": "Cruiser Card",
    "image": "4297.png"
+  },
+  "5002": {
+   "name": "Jewel Crown",
+   "image": "5002.png"
+  },
+  "5007": {
+   "name": "Grand Circlet",
+   "image": "5007.png"
+  },
+  "5017": {
+   "name": "Bone Helm",
+   "image": "5017.png"
+  },
+  "5019": {
+   "name": "Corsair",
+   "image": "5019.png"
+  },
+  "5045": {
+   "name": "Magician Hat",
+   "image": "5045.png"
   },
   "5909": {
    "name": "Costume Valkyrie Circlet",

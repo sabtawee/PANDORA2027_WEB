@@ -7,6 +7,7 @@
  *   - Kafra Membership: <server>/client_patch/client_20261216/tools/km_data.js
  *   - Set Card Collection: the running web-server of the game (what the window in the game shows right now)
  *   - Runes: <server>/db/pre-re/rune_db.yml + runebook_db.yml, names and bonus texts from <client>/System/Rune/*.lub
+ *   - Enchant Grade: <server>/db/pre-re/enchantgrade.yml + item_grade.yml + refine.yml
  *   - pictures: <server>/web_ui/cardcol/img and the GRF files of the client (named in DATA.INI)
  * Writes src/modules/guide/data.json and public/guide/** (commit both).
  */
@@ -187,8 +188,51 @@ for (const s of runeSets) {
 }
 await sharp(path.join(pub, "runes", `${runes[0].id}.webp`)).trim().resize(86, 86, { fit: "contain", background: "#0000" }).png().toFile(path.join(pub, "ui", "rune.png"));
 
+// Enchant Grade: "None" in the file is the step from no grade to D
+const serverDb = (f) => yaml.load(readFileSync(path.join(args.server, "db/pre-re", f), "latin1")).Body;
+const itemId = (name) => {
+  const id = { Oridecon: 984, Elunium: 985, Star_Crumb: 1000 }[name];
+  if (!id) throw new Error(`enchant grade material ${name} is not known here`);
+  return id;
+};
+const refineAtk = serverDb("refine.yml").find((g) => g.Group === "Weapon").Levels.find((l) => l.Level === 4).RefineLevels.find((r) => r.Level === 10).Bonus / 100;
+const gradeGear = serverDb("enchantgrade.yml").flatMap((t) =>
+  t.Levels.map((l) => ({
+    type: t.Type.toLowerCase(),
+    level: l.Level,
+    grades: l.Grades.map((g) => {
+      const [normal, safe] = g.Options;
+      return {
+        to: { None: "D", D: "C", C: "B", B: "A" }[g.Grade],
+        chances: g.Chances.map((c) => ({ refine: c.Refine, chance: c.Chance / 100 })),
+        bonus: g.Bonus,
+        catalyst: { item: itemId(g.Catalyst.Item), max: g.Catalyst.MaximumSteps, chance: g.Catalyst.ChanceIncrease / 100 },
+        normal: { item: itemId(normal.Item), amount: normal.Amount, zeny: normal.Zeny },
+        safe: { item: itemId(safe.Item), amount: safe.Amount, zeny: safe.Zeny, refineLoss: safe.DowngradeAmount },
+      };
+    }),
+  })),
+);
+
+// Items that can be graded, grouped as players look for them
+const equip = new Map(serverDb("item_db_equip.yml").map((x) => [x.Id, x]));
+const WEAPON_GROUPS = { "1hSword": "sword", "2hSword": "sword2", Dagger: "dagger", Katar: "katar", "1hAxe": "axe", "2hAxe": "axe", "1hSpear": "spear", "2hSpear": "spear", Mace: "mace", Book: "mace", Staff: "staff", "2hStaff": "staff", Bow: "bow" };
+const ARMOR_GROUPS = { Armor: "body", Left_Hand: "shield", Garment: "garment", Shoes: "shoes", Head_Top: "head" };
+const gradeItems = {};
+for (const { Id, Gradable } of serverDb("item_grade.yml")) {
+  if (!Gradable) continue;
+  const x = equip.get(Id);
+  const group = x && (x.Type === "Weapon" ? WEAPON_GROUPS[x.SubType] : ARMOR_GROUPS[Object.keys(ARMOR_GROUPS).find((l) => x.Locations?.[l])]);
+  if (!group || !x.Refineable) throw new Error(`grade item ${Id} is not refineable gear of a known kind`);
+  const list = (gradeItems[group] ??= []), slots = x.Slots ?? 0;
+  // Two items can look the same to players (Lance 1410 and 1411), show them once
+  if (list.some((y) => y.slots === slots && clientItem(y.item)?.name === clientItem(Id)?.name)) continue;
+  list.push({ item: Id, slots, ...(x.Type === "Weapon" && { level: x.WeaponLevel }) });
+}
+const grade = { refineAtk, gear: gradeGear, items: Object.entries(gradeItems).map(([group, list]) => ({ group, list })) };
+
 const wanted = new Set([...membership.basic, ...membership.special, ...membership.shop].map((r) => r.item));
-for (const id of [membership.key, ...Object.values(boxes), ...Object.values(ids)]) wanted.add(id);
+for (const id of [984, 985, 1000, membership.key, ...Object.values(boxes), ...Object.values(ids), ...grade.items.flatMap((g) => g.list.map((x) => x.item))]) wanted.add(id);
 for (const id of [...wanted].sort((a, b) => a - b)) {
   const it = clientItem(id);
   let image = null;
@@ -209,11 +253,16 @@ for (const [file, name] of [["membership", "nc_kaframembership"], ["card", "nc_c
   await savePicture(bmp, path.join(pub, "ui", `${file}.png`));
 }
 
+// The small item icon has a see-through background, the big picture does not
+const gradeIcon = path.join(pub, "ui", "grade.png");
+await savePicture(fromClient(`${UI}item\\${clientItem(984).res}.bmp`), gradeIcon);
+writeFileSync(gradeIcon, await sharp(gradeIcon).trim().resize(86, 86, { fit: "contain", background: "#0000", kernel: "nearest" }).png().toBuffer());
+
 const sets = live.sets;
 for (const s of sets) for (const c of s.cards) {
   const from = path.join(args.server, "web_ui/cardcol/img", `${c.id}.jpg`);
   if (statSync(from, { throwIfNoEntry: false })) copyFileSync(from, path.join(pub, "cards", `${c.id}.jpg`));
   else console.warn(`card ${c.id}: no picture`);
 }
-writeFileSync(path.join(web, "src/modules/guide/data.json"), JSON.stringify({ sets, membership, runes, items }, null, 1) + "\n");
+writeFileSync(path.join(web, "src/modules/guide/data.json"), JSON.stringify({ sets, membership, runes, grade, items }, null, 1) + "\n");
 console.log(`guide: ${sets.length} card sets, ${Object.values(membership.missions).flat().length} missions, ${runes.length} rune sets, ${Object.keys(items).length} items`);
