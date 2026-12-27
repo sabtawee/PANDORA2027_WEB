@@ -8,6 +8,9 @@
  *   - Set Card Collection: the running web-server of the game (what the window in the game shows right now)
  *   - Runes: <server>/db/pre-re/rune_db.yml + runebook_db.yml, names and bonus texts from <client>/System/Rune/*.lub
  *   - Enchant Grade: <server>/db/pre-re/enchantgrade.yml + item_grade.yml + refine.yml
+ *   - Laphine Upgrade: <server>/client_patch/client_20261216/tools/laphine_data.js (items: same list as Enchant Grade)
+ *   - Item Reform: <server>/client_patch/client_20261216/tools/reform_data.js (through gen_reform.js)
+ *   - Party Bonus: <server>/conf/battle/party.conf + inter_athena.conf, icon from the client
  *   - pictures: <server>/web_ui/cardcol/img and the GRF files of the client (named in DATA.INI)
  * Writes src/modules/guide/data.json and public/guide/** (commit both).
  */
@@ -231,8 +234,63 @@ for (const { Id, Gradable } of serverDb("item_grade.yml")) {
 }
 const grade = { refineAtk, gear: gradeGear, items: Object.entries(gradeItems).map(([group, list]) => ({ group, list })) };
 
+// Laphine Upgrade: every stone takes a part of the grade list
+const lap = createRequire(import.meta.url)(path.resolve(args.server, "client_patch/client_20261216/tools/laphine_data.js"));
+const laphine = {
+  refine: lap.minRefine,
+  stones: lap.stones.map((s) => {
+    const total = s.options.reduce((n, o) => n + o[3], 0);
+    return {
+      item: s.id,
+      zeny: s.zeny,
+      cost: s.cost.map(([item, amount]) => ({ item, amount })),
+      groups: grade.items.filter((g) => s.target(equip.get(g.list[0].item))).map((g) => g.group),
+      options: s.options.map(([key, min, max, weight, text]) => ({ key, min, max, chance: Math.round((1000 * weight) / total) / 10, text })),
+    };
+  }),
+};
+
+// Item Reform: items of the grade list that also exist with one slot less
+const ref = createRequire(import.meta.url)(path.resolve(args.server, "client_patch/client_20261216/tools/gen_reform.js"));
+const amounts = (list) => list.map(([item, amount]) => ({ item, amount }));
+const reform = {
+  hammers: ref.hammers.map((h) => ({
+    item: h.id,
+    zeny: h.zeny,
+    cost: amounts([h.cost]),
+    weapon: amounts(h.weapon),
+    armor: amounts(h.armor),
+    groups: grade.items
+      .map(({ group, list }) => ({ group, list: list.flatMap((x) => h.pairs.filter((p) => p.to.Id === x.item).map((p) => ({ item: x.item, from: p.from.Slots, to: p.to.Slots }))) }))
+      .filter((g) => g.list.length),
+  })),
+};
+if (reform.hammers.flatMap((h) => h.groups.flatMap((g) => g.list)).length !== ref.pairs.length) throw new Error("item reform: an item is missing in the grade list");
+
+// Party Bonus: the same settings the map-server reads
+const conf = (file, key) => {
+  const m = new RegExp(`^${key}: *(\\d+)`, "m").exec(readFileSync(path.join(args.server, "conf", file), "latin1"));
+  if (!m) throw new Error(`${key} not found in ${file}`);
+  return Number(m[1]);
+};
+const party = {
+  levelRange: conf("inter_athena.conf", "party_share_level"),
+  jobs: conf("battle/party.conf", "party_bonus_jobs"),
+  idleSeconds: conf("battle/party.conf", "idle_no_share"),
+  tiers: [1, 2, 3, 4].map((i) => ({ members: conf("battle/party.conf", `party_bonus_members_${i}`), exp: conf("battle/party.conf", `party_bonus_exp_${i}`), drop: conf("battle/party.conf", `party_bonus_drop_${i}`) })),
+};
+{
+  // Status icon: 32x32 TGA, 32 bit BGRA, bottom row first
+  const tga = fromClient("data\\texture\\effect\\efst_contents_44.tga"), rgba = Buffer.alloc(32 * 32 * 4);
+  for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+    const from = 18 + ((31 - y) * 32 + x) * 4, to = (y * 32 + x) * 4;
+    rgba.set([tga[from + 2], tga[from + 1], tga[from], tga[from + 3]], to);
+  }
+  await sharp(rgba, { raw: { width: 32, height: 32, channels: 4 } }).png().toFile(path.join(pub, "ui", "party.png"));
+}
+
 const wanted = new Set([...membership.basic, ...membership.special, ...membership.shop].map((r) => r.item));
-for (const id of [984, 985, 1000, membership.key, ...Object.values(boxes), ...Object.values(ids), ...grade.items.flatMap((g) => g.list.map((x) => x.item))]) wanted.add(id);
+for (const id of [984, 985, 1000, ...laphine.stones.flatMap((s) => [s.item, ...s.cost.map((c) => c.item)]), ...reform.hammers.flatMap((h) => [h.item, ...[...h.cost, ...h.weapon, ...h.armor].map((c) => c.item)]), membership.key, ...Object.values(boxes), ...Object.values(ids), ...grade.items.flatMap((g) => g.list.map((x) => x.item))]) wanted.add(id);
 for (const id of [...wanted].sort((a, b) => a - b)) {
   const it = clientItem(id);
   let image = null;
@@ -258,11 +316,17 @@ const gradeIcon = path.join(pub, "ui", "grade.png");
 await savePicture(fromClient(`${UI}item\\${clientItem(984).res}.bmp`), gradeIcon);
 writeFileSync(gradeIcon, await sharp(gradeIcon).trim().resize(86, 86, { fit: "contain", background: "#0000", kernel: "nearest" }).png().toBuffer());
 
+for (const [name, id] of [["laphine", laphine.stones[0].item], ["reform", reform.hammers[0].item]]) {
+  const icon = path.join(pub, "ui", `${name}.png`);
+  await savePicture(fromClient(`${UI}item\\${clientItem(id).res}.bmp`), icon);
+  writeFileSync(icon, await sharp(icon).trim().resize(86, 86, { fit: "contain", background: "#0000", kernel: "nearest" }).png().toBuffer());
+}
+
 const sets = live.sets;
 for (const s of sets) for (const c of s.cards) {
   const from = path.join(args.server, "web_ui/cardcol/img", `${c.id}.jpg`);
   if (statSync(from, { throwIfNoEntry: false })) copyFileSync(from, path.join(pub, "cards", `${c.id}.jpg`));
   else console.warn(`card ${c.id}: no picture`);
 }
-writeFileSync(path.join(web, "src/modules/guide/data.json"), JSON.stringify({ sets, membership, runes, grade, items }, null, 1) + "\n");
+writeFileSync(path.join(web, "src/modules/guide/data.json"), JSON.stringify({ sets, membership, runes, grade, laphine, reform, party, items }, null, 1) + "\n");
 console.log(`guide: ${sets.length} card sets, ${Object.values(membership.missions).flat().length} missions, ${runes.length} rune sets, ${Object.keys(items).length} items`);

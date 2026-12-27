@@ -3503,6 +3503,1060 @@
    }
   ]
  },
+ "laphine": {
+  "refine": 4,
+  "stones": [
+   {
+    "item": 41016,
+    "zeny": 50000,
+    "cost": [
+     {
+      "item": 984,
+      "amount": 2
+     },
+     {
+      "item": 990,
+      "amount": 2
+     }
+    ],
+    "groups": [
+     "sword",
+     "sword2",
+     "dagger",
+     "katar",
+     "axe",
+     "spear",
+     "mace",
+     "bow"
+    ],
+    "options": [
+     {
+      "key": "VAR_ATTPOWER",
+      "min": 3,
+      "max": 8,
+      "chance": 13.3,
+      "text": "ATK +%d"
+     },
+     {
+      "key": "VAR_HITSUCCESSVALUE",
+      "min": 3,
+      "max": 8,
+      "chance": 13.3,
+      "text": "HIT +%d"
+     },
+     {
+      "key": "VAR_CRITICALSUCCESSVALUE",
+      "min": 1,
+      "max": 3,
+      "chance": 13.3,
+      "text": "CRIT +%d"
+     },
+     {
+      "key": "VAR_STRAMOUNT",
+      "min": 1,
+      "max": 2,
+      "chance": 6.7,
+      "text": "STR +%d"
+     },
+     {
+      "key": "VAR_AGIAMOUNT",
+      "min": 1,
+      "max": 2,
+      "chance": 6.7,
+      "text": "AGI +%d"
+     },
+     {
+      "key": "VAR_DEXAMOUNT",
+      "min": 1,
+      "max": 2,
+      "chance": 6.7,
+      "text": "DEX +%d"
+     },
+     {
+      "key": "VAR_LUKAMOUNT",
+      "min": 1,
+      "max": 2,
+      "chance": 6.7,
+      "text": "LUK +%d"
+     },
+     {
+      "key": "RACE_DAMAGE_ANIMAL",
+      "min": 2,
+      "max": 5,
+      "chance": 6.7,
+      "text": "Damage to Brute +%d%"
+     },
+     {
+      "key": "RACE_DAMAGE_PLANT",
+      "min": 2,
+      "max": 5,
+      "chance": 6.7,
+      "text": "Damage to Plant +%d%"
+     },
+     {
+      "key": "RACE_DAMAGE_INSECT",
+      "min": 2,
+      "max": 5,
+      "chance": 6.7,
+      "text": "Damage to Insect +%d%"
+     },
+     {
+      "key": "RACE_DAMAGE_UNDEAD",
+      "min": 2,
+      "max": 5,
+      "chance": 6.7,
+      "text": "Damage to Undead +%d%"
+     },
+     {
+      "key": "RACE_DAMAGE_DEVIL",
+      "min": 2,
+      "max": 5,
+      "chance": 6.7,
+      "text": "Damage to Demon +%d%"
+     }
+    ]
+   },
+   {
+    "item": 41017,
+    "zeny": 50000,
+    "cost": [
+     {
+      "item": 984,
+      "amount": 2
+     },
+     {
+      "item": 991,
+      "amount": 2
+     }
+    ],
+    "groups": [
+     "staff"
+    ],
+    "options": [
+     {
+      "key": "VAR_MAXSPAMOUNT",
+      "min": 20,
+      "max": 60,
+      "chance": 20,
+      "text": "MaxSP +%d"
+     },
+     {
+      "key": "VAR_SPACCELERATION",
+      "min": 3,
+      "max": 8,
+      "chance": 20,
+      "text": "SP Recovery +%d%"
+     },
+     {
+      "key": "VAR_MDEFPOWER",
+      "min": 1,
+      "max": 3,
+      "chance": 20,
+      "text": "MDEF +%d"
+     },
+     {
+      "key": "VAR_INTAMOUNT",
+      "min": 1,
+      "max": 2,
+      "chance": 10,
+      "text": "INT +%d"
+     },
+     {
+      "key": "VAR_DEXAMOUNT",
+      "min": 1,
+      "max": 2,
+      "chance": 10,
+      "text": "DEX +%d"
+     },
+     {
+      "key": "VAR_VITAMOUNT",
+      "min": 1,
+      "max": 2,
+      "chance": 10,
+      "text": "VIT +%d"
+     },
+     {
+      "key": "VAR_MAGICATKPERCENT",
+      "min": 1,
+      "max": 2,
+      "chance": 10,
+      "text": "MATK +%d%"
+     }
+    ]
+   },
+   {
+    "item": 41018,
+    "zeny": 40000,
+    "cost": [
+     {
+      "item": 985,
+      "amount": 2
+     },
+     {
+      "item": 993,
+      "amount": 2
+     }
+    ],
+    "groups": [
+     "shield",
+     "body",
+     "garment",
+     "shoes",
+     "head"
+    ],
+    "options": [
+     {
+      "key": "VAR_MAXHPAMOUNT",
+      "min": 30,
+      "max": 100,
+      "chance": 11.8,
+      "text": "MaxHP +%d"
+     },
+     {
+      "key": "VAR_MAXSPAMOUNT",
+      "min": 10,
+      "max": 30,
+      "chance": 11.8,
+      "text": "MaxSP +%d"
+     },
+     {
+      "key": "VAR_AVOIDSUCCESSVALUE",
+      "min": 1,
+      "max": 4,
+      "chance": 11.8,
+      "text": "FLEE +%d"
+     },
+     {
+      "key": "VAR_HPACCELERATION",
+      "min": 3,
+      "max": 8,
+      "chance": 11.8,
+      "text": "HP Recovery +%d%"
+     },
+     {
+      "key": "VAR_MDEFPOWER",
+      "min": 1,
+      "max": 2,
+      "chance": 11.8,
+      "text": "MDEF +%d"
+     },
+     {
+      "key": "VAR_ITEMDEFPOWER",
+      "min": 1,
+      "max": 1,
+      "chance": 5.9,
+      "text": "DEF +%d"
+     },
+     {
+      "key": "VAR_AGIAMOUNT",
+      "min": 1,
+      "max": 2,
+      "chance": 5.9,
+      "text": "AGI +%d"
+     },
+     {
+      "key": "VAR_VITAMOUNT",
+      "min": 1,
+      "max": 2,
+      "chance": 5.9,
+      "text": "VIT +%d"
+     },
+     {
+      "key": "ATTR_TOLERACE_WATER",
+      "min": 1,
+      "max": 3,
+      "chance": 5.9,
+      "text": "Water resistance +%d%"
+     },
+     {
+      "key": "ATTR_TOLERACE_GROUND",
+      "min": 1,
+      "max": 3,
+      "chance": 5.9,
+      "text": "Earth resistance +%d%"
+     },
+     {
+      "key": "ATTR_TOLERACE_FIRE",
+      "min": 1,
+      "max": 3,
+      "chance": 5.9,
+      "text": "Fire resistance +%d%"
+     },
+     {
+      "key": "ATTR_TOLERACE_WIND",
+      "min": 1,
+      "max": 3,
+      "chance": 5.9,
+      "text": "Wind resistance +%d%"
+     }
+    ]
+   }
+  ]
+ },
+ "reform": {
+  "hammers": [
+   {
+    "item": 41019,
+    "zeny": 10000,
+    "cost": [
+     {
+      "item": 998,
+      "amount": 10
+     }
+    ],
+    "weapon": [
+     {
+      "item": 1010,
+      "amount": 5
+     },
+     {
+      "item": 910,
+      "amount": 20
+     }
+    ],
+    "armor": [
+     {
+      "item": 985,
+      "amount": 1
+     },
+     {
+      "item": 1059,
+      "amount": 5
+     },
+     {
+      "item": 910,
+      "amount": 20
+     }
+    ],
+    "groups": [
+     {
+      "group": "sword",
+      "list": [
+       {
+        "item": 1105,
+        "from": 3,
+        "to": 4
+       },
+       {
+        "item": 1108,
+        "from": 3,
+        "to": 4
+       }
+      ]
+     },
+     {
+      "group": "sword2",
+      "list": [
+       {
+        "item": 1117,
+        "from": 3,
+        "to": 4
+       }
+      ]
+     },
+     {
+      "group": "dagger",
+      "list": [
+       {
+        "item": 1202,
+        "from": 3,
+        "to": 4
+       },
+       {
+        "item": 1205,
+        "from": 3,
+        "to": 4
+       },
+       {
+        "item": 1208,
+        "from": 3,
+        "to": 4
+       }
+      ]
+     },
+     {
+      "group": "axe",
+      "list": [
+       {
+        "item": 1302,
+        "from": 3,
+        "to": 4
+       },
+       {
+        "item": 1352,
+        "from": 3,
+        "to": 4
+       }
+      ]
+     },
+     {
+      "group": "spear",
+      "list": [
+       {
+        "item": 1402,
+        "from": 3,
+        "to": 4
+       },
+       {
+        "item": 1405,
+        "from": 3,
+        "to": 4
+       },
+       {
+        "item": 1408,
+        "from": 3,
+        "to": 4
+       }
+      ]
+     },
+     {
+      "group": "mace",
+      "list": [
+       {
+        "item": 1502,
+        "from": 3,
+        "to": 4
+       },
+       {
+        "item": 1505,
+        "from": 3,
+        "to": 4
+       }
+      ]
+     },
+     {
+      "group": "staff",
+      "list": [
+       {
+        "item": 1602,
+        "from": 3,
+        "to": 4
+       }
+      ]
+     },
+     {
+      "group": "bow",
+      "list": [
+       {
+        "item": 1702,
+        "from": 3,
+        "to": 4
+       },
+       {
+        "item": 1705,
+        "from": 3,
+        "to": 4
+       }
+      ]
+     },
+     {
+      "group": "body",
+      "list": [
+       {
+        "item": 2302,
+        "from": 0,
+        "to": 1
+       },
+       {
+        "item": 2304,
+        "from": 0,
+        "to": 1
+       },
+       {
+        "item": 2306,
+        "from": 0,
+        "to": 1
+       },
+       {
+        "item": 2329,
+        "from": 0,
+        "to": 1
+       }
+      ]
+     },
+     {
+      "group": "garment",
+      "list": [
+       {
+        "item": 2502,
+        "from": 0,
+        "to": 1
+       }
+      ]
+     },
+     {
+      "group": "shoes",
+      "list": [
+       {
+        "item": 2402,
+        "from": 0,
+        "to": 1
+       }
+      ]
+     },
+     {
+      "group": "head",
+      "list": [
+       {
+        "item": 2209,
+        "from": 0,
+        "to": 1
+       },
+       {
+        "item": 2221,
+        "from": 0,
+        "to": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "item": 41020,
+    "zeny": 50000,
+    "cost": [
+     {
+      "item": 999,
+      "amount": 5
+     }
+    ],
+    "weapon": [
+     {
+      "item": 1011,
+      "amount": 5
+     },
+     {
+      "item": 911,
+      "amount": 20
+     }
+    ],
+    "armor": [
+     {
+      "item": 985,
+      "amount": 3
+     },
+     {
+      "item": 1059,
+      "amount": 10
+     },
+     {
+      "item": 911,
+      "amount": 20
+     }
+    ],
+    "groups": [
+     {
+      "group": "sword",
+      "list": [
+       {
+        "item": 1111,
+        "from": 2,
+        "to": 3
+       },
+       {
+        "item": 1114,
+        "from": 2,
+        "to": 3
+       },
+       {
+        "item": 1125,
+        "from": 2,
+        "to": 3
+       }
+      ]
+     },
+     {
+      "group": "sword2",
+      "list": [
+       {
+        "item": 1152,
+        "from": 2,
+        "to": 3
+       },
+       {
+        "item": 1155,
+        "from": 2,
+        "to": 3
+       }
+      ]
+     },
+     {
+      "group": "dagger",
+      "list": [
+       {
+        "item": 1211,
+        "from": 2,
+        "to": 3
+       },
+       {
+        "item": 1214,
+        "from": 2,
+        "to": 3
+       },
+       {
+        "item": 1217,
+        "from": 2,
+        "to": 3
+       }
+      ]
+     },
+     {
+      "group": "katar",
+      "list": [
+       {
+        "item": 1251,
+        "from": 2,
+        "to": 3
+       }
+      ]
+     },
+     {
+      "group": "axe",
+      "list": [
+       {
+        "item": 1355,
+        "from": 2,
+        "to": 3
+       }
+      ]
+     },
+     {
+      "group": "spear",
+      "list": [
+       {
+        "item": 1452,
+        "from": 2,
+        "to": 3
+       },
+       {
+        "item": 1455,
+        "from": 2,
+        "to": 3
+       },
+       {
+        "item": 1458,
+        "from": 1,
+        "to": 2
+       }
+      ]
+     },
+     {
+      "group": "mace",
+      "list": [
+       {
+        "item": 1508,
+        "from": 2,
+        "to": 3
+       },
+       {
+        "item": 1511,
+        "from": 2,
+        "to": 3
+       },
+       {
+        "item": 1520,
+        "from": 2,
+        "to": 3
+       }
+      ]
+     },
+     {
+      "group": "staff",
+      "list": [
+       {
+        "item": 1605,
+        "from": 2,
+        "to": 3
+       },
+       {
+        "item": 1608,
+        "from": 2,
+        "to": 3
+       }
+      ]
+     },
+     {
+      "group": "bow",
+      "list": [
+       {
+        "item": 1708,
+        "from": 2,
+        "to": 3
+       },
+       {
+        "item": 1711,
+        "from": 2,
+        "to": 3
+       }
+      ]
+     },
+     {
+      "group": "shield",
+      "list": [
+       {
+        "item": 2102,
+        "from": 0,
+        "to": 1
+       }
+      ]
+     },
+     {
+      "group": "body",
+      "list": [
+       {
+        "item": 2308,
+        "from": 0,
+        "to": 1
+       },
+       {
+        "item": 2310,
+        "from": 0,
+        "to": 1
+       },
+       {
+        "item": 2322,
+        "from": 0,
+        "to": 1
+       },
+       {
+        "item": 2324,
+        "from": 0,
+        "to": 1
+       },
+       {
+        "item": 2333,
+        "from": 0,
+        "to": 1
+       }
+      ]
+     },
+     {
+      "group": "garment",
+      "list": [
+       {
+        "item": 2504,
+        "from": 0,
+        "to": 1
+       }
+      ]
+     },
+     {
+      "group": "shoes",
+      "list": [
+       {
+        "item": 2404,
+        "from": 0,
+        "to": 1
+       }
+      ]
+     },
+     {
+      "group": "head",
+      "list": [
+       {
+        "item": 2217,
+        "from": 0,
+        "to": 1
+       },
+       {
+        "item": 2225,
+        "from": 0,
+        "to": 1
+       },
+       {
+        "item": 2227,
+        "from": 0,
+        "to": 1
+       },
+       {
+        "item": 2233,
+        "from": 0,
+        "to": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "item": 41021,
+    "zeny": 150000,
+    "cost": [
+     {
+      "item": 999,
+      "amount": 10
+     }
+    ],
+    "weapon": [
+     {
+      "item": 984,
+      "amount": 5
+     },
+     {
+      "item": 912,
+      "amount": 20
+     }
+    ],
+    "armor": [
+     {
+      "item": 985,
+      "amount": 5
+     },
+     {
+      "item": 1059,
+      "amount": 15
+     },
+     {
+      "item": 912,
+      "amount": 20
+     }
+    ],
+    "groups": [
+     {
+      "group": "sword",
+      "list": [
+       {
+        "item": 1120,
+        "from": 1,
+        "to": 2
+       },
+       {
+        "item": 1127,
+        "from": 2,
+        "to": 3
+       },
+       {
+        "item": 1128,
+        "from": 1,
+        "to": 2
+       }
+      ]
+     },
+     {
+      "group": "sword2",
+      "list": [
+       {
+        "item": 1158,
+        "from": 1,
+        "to": 2
+       },
+       {
+        "item": 1162,
+        "from": 1,
+        "to": 2
+       }
+      ]
+     },
+     {
+      "group": "dagger",
+      "list": [
+       {
+        "item": 1220,
+        "from": 2,
+        "to": 3
+       },
+       {
+        "item": 1226,
+        "from": 1,
+        "to": 2
+       }
+      ]
+     },
+     {
+      "group": "katar",
+      "list": [
+       {
+        "item": 1253,
+        "from": 1,
+        "to": 2
+       },
+       {
+        "item": 1255,
+        "from": 0,
+        "to": 1
+       }
+      ]
+     },
+     {
+      "group": "axe",
+      "list": [
+       {
+        "item": 1358,
+        "from": 1,
+        "to": 2
+       },
+       {
+        "item": 1361,
+        "from": 1,
+        "to": 2
+       }
+      ]
+     },
+     {
+      "group": "spear",
+      "list": [
+       {
+        "item": 1461,
+        "from": 2,
+        "to": 3
+       },
+       {
+        "item": 1464,
+        "from": 1,
+        "to": 2
+       }
+      ]
+     },
+     {
+      "group": "mace",
+      "list": [
+       {
+        "item": 1517,
+        "from": 0,
+        "to": 1
+       }
+      ]
+     },
+     {
+      "group": "staff",
+      "list": [
+       {
+        "item": 1611,
+        "from": 1,
+        "to": 2
+       }
+      ]
+     },
+     {
+      "group": "bow",
+      "list": [
+       {
+        "item": 1715,
+        "from": 1,
+        "to": 2
+       },
+       {
+        "item": 1716,
+        "from": 1,
+        "to": 2
+       }
+      ]
+     },
+     {
+      "group": "shield",
+      "list": [
+       {
+        "item": 2104,
+        "from": 0,
+        "to": 1
+       },
+       {
+        "item": 2106,
+        "from": 0,
+        "to": 1
+       },
+       {
+        "item": 2108,
+        "from": 0,
+        "to": 1
+       }
+      ]
+     },
+     {
+      "group": "body",
+      "list": [
+       {
+        "item": 2313,
+        "from": 0,
+        "to": 1
+       },
+       {
+        "item": 2315,
+        "from": 0,
+        "to": 1
+       },
+       {
+        "item": 2317,
+        "from": 0,
+        "to": 1
+       },
+       {
+        "item": 2326,
+        "from": 0,
+        "to": 1
+       },
+       {
+        "item": 2331,
+        "from": 0,
+        "to": 1
+       },
+       {
+        "item": 2336,
+        "from": 0,
+        "to": 1
+       }
+      ]
+     },
+     {
+      "group": "garment",
+      "list": [
+       {
+        "item": 2506,
+        "from": 0,
+        "to": 1
+       }
+      ]
+     },
+     {
+      "group": "shoes",
+      "list": [
+       {
+        "item": 2406,
+        "from": 0,
+        "to": 1
+       }
+      ]
+     },
+     {
+      "group": "head",
+      "list": [
+       {
+        "item": 2229,
+        "from": 0,
+        "to": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "party": {
+  "levelRange": 15,
+  "jobs": 6,
+  "idleSeconds": 300,
+  "tiers": [
+   {
+    "members": 6,
+    "exp": 10,
+    "drop": 5
+   },
+   {
+    "members": 8,
+    "exp": 15,
+    "drop": 8
+   },
+   {
+    "members": 10,
+    "exp": 20,
+    "drop": 10
+   },
+   {
+    "members": 12,
+    "exp": 25,
+    "drop": 12
+   }
+  ]
+ },
  "items": {
   "601": {
    "name": "Fly Wing",
@@ -3536,9 +4590,17 @@
    "name": "Spawn",
    "image": "908.png"
   },
+  "910": {
+   "name": "Garlet",
+   "image": "910.png"
+  },
   "911": {
    "name": "Scell",
    "image": "911.png"
+  },
+  "912": {
+   "name": "Zargon",
+   "image": "912.png"
   },
   "914": {
    "name": "Fluff",
@@ -3595,6 +4657,26 @@
   "985": {
    "name": "Elunium",
    "image": "985.png"
+  },
+  "990": {
+   "name": "Red Blood",
+   "image": "990.png"
+  },
+  "991": {
+   "name": "Crystal Blue",
+   "image": "991.png"
+  },
+  "993": {
+   "name": "Green Live",
+   "image": "993.png"
+  },
+  "998": {
+   "name": "Iron",
+   "image": "998.png"
+  },
+  "999": {
+   "name": "Steel",
+   "image": "999.png"
   },
   "1000": {
    "name": "Star Crumb",
@@ -4291,6 +5373,30 @@
   "31690": {
    "name": "Costume Flame Bird",
    "image": "31690.png"
+  },
+  "41016": {
+   "name": "Laphine Weapon Stone",
+   "image": "41016.png"
+  },
+  "41017": {
+   "name": "Laphine Magic Stone",
+   "image": "41017.png"
+  },
+  "41018": {
+   "name": "Laphine Armor Stone",
+   "image": "41018.png"
+  },
+  "41019": {
+   "name": "Basic Reform Hammer",
+   "image": "41019.png"
+  },
+  "41020": {
+   "name": "Advanced Reform Hammer",
+   "image": "41020.png"
+  },
+  "41021": {
+   "name": "Master Reform Hammer",
+   "image": "41021.png"
   },
   "107691": {
    "name": "Basic Membership Reward Box",

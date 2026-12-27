@@ -74,6 +74,18 @@ export type GuideGradeGroup = "sword" | "sword2" | "dagger" | "katar" | "axe" | 
 /** Items that can be graded. `level` is the weapon level, armor has none. */
 export const gradeItems = raw.grade.items as { group: GuideGradeGroup; list: { item: number; slots: number; level?: number }[] }[];
 
+export type GuideStone = { item: number; zeny: number; cost: GuideCost[]; groups: GuideGradeGroup[]; options: { key: string; min: number; max: number; chance: number; text: string }[] };
+/** Laphine stones: `groups` are the groups of gradeItems the stone works on */
+export const laphineStones = raw.laphine.stones as GuideStone[];
+
+export type GuideHammer = { item: number; zeny: number; cost: GuideCost[]; weapon: GuideCost[]; armor: GuideCost[]; groups: { group: GuideGradeGroup; list: { item: number; from: number; to: number }[] }[] };
+/** Item Reform hammers. `from` and `to` are slots, `item` is the finished item */
+export const reformHammers = raw.reform.hammers as GuideHammer[];
+
+export type GuidePartyTier = { members: number; exp: number; drop: number };
+/** Party Bonus steps, from the smallest party to the biggest */
+export const partyTiers = raw.party.tiers as GuidePartyTier[];
+
 const firstRune = raw.runes[0] as GuideRuneSet;
 
 // Chances, bonuses and ore amounts are the same for all gear, only the Zeny differs
@@ -104,6 +116,14 @@ export const facts = {
   gradeRefineAtk: raw.grade.refineAtk,
   gradeTop: topGrade.to,
   gradeTopAtk: Math.floor((raw.grade.refineAtk * topGrade.bonus) / 100),
+  laphineRefine: raw.laphine.refine,
+  reformItems: reformHammers.reduce((n, h) => n + h.groups.reduce((k, g) => k + g.list.length, 0), 0),
+  partyMin: partyTiers[0].members,
+  partyTopExp: partyTiers[partyTiers.length - 1].exp,
+  partyTopDrop: partyTiers[partyTiers.length - 1].drop,
+  partyJobs: raw.party.jobs,
+  partyLevels: raw.party.levelRange,
+  partyIdle: raw.party.idleSeconds / 60,
   minWeeks: Math.ceil(membership.totalExp / membership.weeklyExpLimit),
   basicTickets: tickets(membership.basic),
   specialTickets: tickets(membership.special),
