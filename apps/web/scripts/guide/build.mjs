@@ -11,6 +11,7 @@
  *   - Laphine Upgrade: <server>/client_patch/client_20261216/tools/laphine_data.js (items: same list as Enchant Grade)
  *   - Item Reform: <server>/client_patch/client_20261216/tools/reform_data.js (through gen_reform.js)
  *   - Party Bonus: <server>/conf/battle/party.conf + inter_athena.conf, icon from the client
+ *   - Party PvP: <server>/npc/addon/systems/party_pvp3.txt (settings in OnInit) + conf/battle/party.conf, icon from the client
  *   - pictures: <server>/web_ui/cardcol/img and the GRF files of the client (named in DATA.INI)
  * Writes src/modules/guide/data.json and public/guide/** (commit both).
  */
@@ -279,14 +280,26 @@ const party = {
   idleSeconds: conf("battle/party.conf", "idle_no_share"),
   tiers: [1, 2, 3, 4].map((i) => ({ members: conf("battle/party.conf", `party_bonus_members_${i}`), exp: conf("battle/party.conf", `party_bonus_exp_${i}`), drop: conf("battle/party.conf", `party_bonus_drop_${i}`) })),
 };
-{
+// Party PvP 3v3: the settings at the top of the event script
+const pvpScript = readFileSync(path.join(args.server, "npc/addon/systems/party_pvp3.txt"), "latin1");
+const pvpSet = (key) => {
+  const m = new RegExp(`^\\t\\.${key} = (\\d+);`, "m").exec(pvpScript);
+  if (!m) throw new Error(`.${key} not found in party_pvp3.txt`);
+  return Number(m[1]);
+};
+const pvp = {
+  minLevel: pvpSet("MinLevel"), maxGap: pvpSet("MaxGap"), cooldown: pvpSet("Cooldown") / 60, buff: pvpSet("BuffTime") / 60, buffMax: pvpSet("BuffMax"),
+  count: pvpSet("Count"), prep: pvpSet("Prep"), close: pvpSet("Close"), fight: pvpSet("Fight") / 60, drain: pvpSet("Drain"),
+  exp: conf("battle/party.conf", "pvp3_win_exp"), drop: conf("battle/party.conf", "pvp3_win_drop"),
+};
+for (const [file, n] of [["party", 44], ["pvp", 50]]) {
   // Status icon: 32x32 TGA, 32 bit BGRA, bottom row first
-  const tga = fromClient("data\\texture\\effect\\efst_contents_44.tga"), rgba = Buffer.alloc(32 * 32 * 4);
+  const tga = fromClient(`data\\texture\\effect\\efst_contents_${n}.tga`), rgba = Buffer.alloc(32 * 32 * 4);
   for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
     const from = 18 + ((31 - y) * 32 + x) * 4, to = (y * 32 + x) * 4;
     rgba.set([tga[from + 2], tga[from + 1], tga[from], tga[from + 3]], to);
   }
-  await sharp(rgba, { raw: { width: 32, height: 32, channels: 4 } }).png().toFile(path.join(pub, "ui", "party.png"));
+  await sharp(rgba, { raw: { width: 32, height: 32, channels: 4 } }).png().toFile(path.join(pub, "ui", `${file}.png`));
 }
 
 const wanted = new Set([...membership.basic, ...membership.special, ...membership.shop].map((r) => r.item));
@@ -328,5 +341,5 @@ for (const s of sets) for (const c of s.cards) {
   if (statSync(from, { throwIfNoEntry: false })) copyFileSync(from, path.join(pub, "cards", `${c.id}.jpg`));
   else console.warn(`card ${c.id}: no picture`);
 }
-writeFileSync(path.join(web, "src/modules/guide/data.json"), JSON.stringify({ sets, membership, runes, grade, laphine, reform, party, items }, null, 1) + "\n");
+writeFileSync(path.join(web, "src/modules/guide/data.json"), JSON.stringify({ sets, membership, runes, grade, laphine, reform, party, pvp, items }, null, 1) + "\n");
 console.log(`guide: ${sets.length} card sets, ${Object.values(membership.missions).flat().length} missions, ${runes.length} rune sets, ${Object.keys(items).length} items`);

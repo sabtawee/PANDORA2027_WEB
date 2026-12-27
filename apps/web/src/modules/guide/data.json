@@ -4557,6 +4557,20 @@
    }
   ]
  },
+ "pvp": {
+  "minLevel": 60,
+  "maxGap": 15,
+  "cooldown": 60,
+  "buff": 30,
+  "buffMax": 3,
+  "count": 10,
+  "prep": 20,
+  "close": 10,
+  "fight": 5,
+  "drain": 60,
+  "exp": 20,
+  "drop": 10
+ },
  "items": {
   "601": {
    "name": "Fly Wing",

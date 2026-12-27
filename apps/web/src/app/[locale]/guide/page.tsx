@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/guide">)
 export default async function GuidePage({ params }: PageProps<"/[locale]/guide">) {
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
-  const { hub, cards, membership, rune, grade, laphine, reform, party } = guideContent(locale);
+  const { hub, cards, membership, rune, grade, laphine, reform, party, pvp } = guideContent(locale);
   const guides = [
     { href: "/guide/card-collection", icon: "/guide/ui/card.png", title: cards.title, text: hub.cards },
     { href: "/guide/kafra-membership", icon: "/guide/ui/membership.png", title: membership.title, text: hub.membership },
@@ -24,6 +24,7 @@ export default async function GuidePage({ params }: PageProps<"/[locale]/guide">
     { href: "/guide/laphine-upgrade", icon: "/guide/ui/laphine.png", title: laphine.title, text: hub.laphine },
     { href: "/guide/item-reform", icon: "/guide/ui/reform.png", title: reform.title, text: hub.reform },
     { href: "/guide/party-bonus", icon: "/guide/ui/party.png", title: party.title, text: hub.party },
+    { href: "/guide/party-pvp", icon: "/guide/ui/pvp.png", title: pvp.title, text: hub.pvp },
   ];
   return (
     <section className="mx-auto max-w-5xl px-4 py-12">

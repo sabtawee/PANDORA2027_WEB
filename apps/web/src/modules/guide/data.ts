@@ -86,6 +86,9 @@ export type GuidePartyTier = { members: number; exp: number; drop: number };
 /** Party Bonus steps, from the smallest party to the biggest */
 export const partyTiers = raw.party.tiers as GuidePartyTier[];
 
+/** Party PvP 3v3: times in seconds, cooldown, buff and fight in minutes, exp and drop in % */
+export const pvp = raw.pvp;
+
 const firstRune = raw.runes[0] as GuideRuneSet;
 
 // Chances, bonuses and ore amounts are the same for all gear, only the Zeny differs

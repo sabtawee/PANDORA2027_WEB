@@ -173,6 +173,21 @@
     "empty": "No one on the board yet — be the first",
     "cta": "Get my invite link"
   },
+  "pvp": {
+    "title": "Party PvP 3v3 ranking",
+    "subtitle": "Weekly top 20, points count per character",
+    "weeks": "Choose a week",
+    "thisWeek": "This week",
+    "matches": "{count, number} {count, plural, one {fight} other {fights}}",
+    "empty": "No fights in this week yet",
+    "rank": "#",
+    "character": "Character",
+    "points": "Points",
+    "record": "Won / drawn / lost",
+    "rate": "Win rate",
+    "hint": "3 points for a win, 1 for a draw. Resets every Monday 00:00 (Thailand time)",
+    "guide": "How to take part"
+  },
   "news": {
     "title": "News",
     "subtitle": "News, patch notes, guides and events from PANDORA-RO",

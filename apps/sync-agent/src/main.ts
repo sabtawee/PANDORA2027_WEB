@@ -11,6 +11,7 @@ import { handlers, supportedTypes } from "./handlers/index.ts";
 import { syncGameData } from "./game-data.ts";
 import { ensureSyncLog } from "./handlers/sync-log.ts";
 import { ensureWebFile } from "./item-db.ts";
+import { syncPvp } from "./pvp.ts";
 import { webClient } from "./web-client.ts";
 
 const BATCH = 10;
@@ -30,6 +31,12 @@ async function maybeSyncGameData() {
     if (n) log(`game data: sent ${n} changed account(s)`);
   } catch (err) {
     log("game data sync failed:", (err as Error).message);
+  }
+  try {
+    const n = await syncPvp((weeks) => web.pushPvp(weeks));
+    if (n) log(`party pvp ranking: sent ${n} week(s)`);
+  } catch (err) {
+    log("party pvp sync failed:", (err as Error).message);
   }
 }
 

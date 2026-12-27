@@ -480,6 +480,17 @@ model NewsPost {
 }
 
 /// Key/value site settings edited from admin (countdown, feature flags, links, point rules …)
+/// Weekly Party PvP 3v3 ranking (top 20), pushed by the sync agent.
+model PvpWeek {
+  /// Monday of the week in Thai time, "2026-12-21"
+  week      String   @id @db.VarChar(10)
+  /// Fights that gave points
+  matches   Int
+  /// PvpRankRow[] of @pandora/shared, best first
+  rows      Json
+  updatedAt DateTime @updatedAt
+}
+
 model Setting {
   key       String   @id @db.VarChar(80)
   value     Json

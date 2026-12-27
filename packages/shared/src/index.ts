@@ -208,6 +208,8 @@ export const SYNC_API = {
   gameData: "/api/sync/game-data",
   /** Agent → web: base item_db upload in chunks (POST ItemDbPush) */
   itemDb: "/api/sync/item-db",
+  /** Agent → web: weekly Party PvP ranking (POST PvpPush) */
+  pvp: "/api/sync/pvp",
 } as const;
 
 // ───────────────────────────── Game → Web snapshots ─────────────────────────────
@@ -283,3 +285,28 @@ export interface GameAccountSnapshot {
 export interface GameDataPush {
   accounts: GameAccountSnapshot[];
 }
+
+/** One character in the weekly Party PvP ranking, best first. Public: no account ids or addresses. */
+export interface PvpRankRow {
+  name: string;
+  jobId: number;
+  level: number;
+  points: number;
+  wins: number;
+  draws: number;
+  losses: number;
+}
+
+export interface PvpWeekSnapshot {
+  /** Monday of the week in Thai time, "2026-12-21" */
+  week: string;
+  /** Fights that gave points */
+  matches: number;
+  rows: PvpRankRow[];
+}
+
+export interface PvpPush {
+  weeks: PvpWeekSnapshot[];
+}
+
+export const PVP_TOP = 20;
