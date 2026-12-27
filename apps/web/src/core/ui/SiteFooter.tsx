@@ -24,6 +24,7 @@ export async function SiteFooter() {
           </nav>
         )}
         <nav aria-label={t("terms")} className="mb-3 flex justify-center gap-4">
+          <Link href="/guide" className="hover:text-gold">{t("guide")}</Link>
           <Link href="/terms" className="hover:text-gold">{t("terms")}</Link>
           <Link href="/privacy" className="hover:text-gold">{t("privacy")}</Link>
         </nav>

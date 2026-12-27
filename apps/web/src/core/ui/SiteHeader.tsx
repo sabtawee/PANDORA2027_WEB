@@ -30,6 +30,9 @@ export async function SiteHeader() {
               {t("database")}
             </Link>
           )}
+          <Link href="/guide" className="hidden text-sm text-muted hover:text-text sm:inline">
+            {t("guide")}
+          </Link>
           <Link href="/leaderboard" className="hidden text-sm text-muted hover:text-text sm:inline">
             {t("leaderboard")}
           </Link>

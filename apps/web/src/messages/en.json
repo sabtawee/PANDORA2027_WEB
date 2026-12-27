@@ -5,6 +5,7 @@
     "description": "A low rate Ragnarok Classic server, Episode 1.0-4.0. Pre-register now, earn points, break the chains of Pandora's Box and claim rewards on launch day."
   },
   "nav": {
+    "guide": "Guides",
     "home": "Home",
     "news": "News",
     "roadmap": "Roadmap",
@@ -90,6 +91,7 @@
     }
   },
   "footer": {
+    "guide": "Guides",
     "disclaimer": "PANDORA-RO is an independent server and is not affiliated with Gravity Co., Ltd.",
     "rights": "© {year} PANDORA-RO",
     "follow": "Follow us",

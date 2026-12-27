@@ -5,6 +5,7 @@
     "description": "เซิร์ฟ Ragnarok Classic Episode 1.0-4.0 แบบ Low Rate ลงทะเบียนล่วงหน้า สะสมแต้ม ปลดล็อกกล่องแพนโดร่า รับของรางวัลวันเปิดเซิร์ฟ"
   },
   "nav": {
+    "guide": "คู่มือ",
     "home": "หน้าแรก",
     "news": "ข่าวสาร",
     "roadmap": "Roadmap",
@@ -90,6 +91,7 @@
     }
   },
   "footer": {
+    "guide": "คู่มือ",
     "disclaimer": "PANDORA-RO เป็นเซิร์ฟเวอร์อิสระ ไม่มีส่วนเกี่ยวข้องกับ Gravity Co., Ltd.",
     "rights": "© {year} PANDORA-RO",
     "follow": "ติดตามเรา",

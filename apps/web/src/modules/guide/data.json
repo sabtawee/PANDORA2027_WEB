@@ -1,0 +1,1361 @@
+{
+ "sets": [
+  {
+   "id": 1,
+   "title": "นักผจญภัยหน้าใหม่",
+   "desc": "ชุดแรกสำหรับผู้เริ่มต้นสะสมการ์ด",
+   "cards": [
+    {
+     "id": 4001,
+     "name": "Poring Card"
+    },
+    {
+     "id": 4002,
+     "name": "Fabre Card"
+    },
+    {
+     "id": 4003,
+     "name": "Pupa Card"
+    },
+    {
+     "id": 4004,
+     "name": "Drops Card"
+    },
+    {
+     "id": 4196,
+     "name": "Marin Card"
+    }
+   ],
+   "rewards": [
+    "HP สูงสุด +50"
+   ]
+  },
+  {
+   "id": 2,
+   "title": "นักล่าทุ่งหญ้า",
+   "desc": "มอนสเตอร์รอบเมืองที่ฝึกให้คุณอึดขึ้น",
+   "cards": [
+    {
+     "id": 4013,
+     "name": "Andre Egg Card"
+    },
+    {
+     "id": 4014,
+     "name": "Roda Frog Card"
+    },
+    {
+     "id": 4015,
+     "name": "Condor Card"
+    },
+    {
+     "id": 4016,
+     "name": "Thief Bug Card"
+    },
+    {
+     "id": 4017,
+     "name": "Savage Babe Card"
+    }
+   ],
+   "rewards": [
+    "HP สูงสุด +1%"
+   ]
+  },
+  {
+   "id": 3,
+   "title": "เพื่อนตัวน้อยรอบเมือง",
+   "desc": "ตัวเล็กน่ารักที่พาโชคดีมาให้",
+   "cards": [
+    {
+     "id": 4006,
+     "name": "Lunatic Card"
+    },
+    {
+     "id": 4008,
+     "name": "Picky Card"
+    },
+    {
+     "id": 4009,
+     "name": "Chonchon Card"
+    },
+    {
+     "id": 4010,
+     "name": "Willow Card"
+    },
+    {
+     "id": 4019,
+     "name": "Hornet Card"
+    }
+   ],
+   "rewards": [
+    "LUK +1"
+   ]
+  },
+  {
+   "id": 4,
+   "title": "ปริศนารังไข่",
+   "desc": "ไข่และเจ้าของรังจากทั่วทุ่ง",
+   "cards": [
+    {
+     "id": 4007,
+     "name": "Peco Peco Egg Card"
+    },
+    {
+     "id": 4011,
+     "name": "Picky Egg Card"
+    },
+    {
+     "id": 4012,
+     "name": "Thief Bug Egg Card"
+    },
+    {
+     "id": 4031,
+     "name": "Peco Peco Card"
+    },
+    {
+     "id": 4070,
+     "name": "Eggyra Card"
+    }
+   ],
+   "rewards": [
+    "SP สูงสุด +20"
+   ]
+  },
+  {
+   "id": 5,
+   "title": "ผู้พิทักษ์ท่อระบายน้ำ",
+   "desc": "เหล่าสัตว์ใต้เมือง Prontera",
+   "cards": [
+    {
+     "id": 4020,
+     "name": "Familiar Card"
+    },
+    {
+     "id": 4024,
+     "name": "Plankton Card"
+    },
+    {
+     "id": 4026,
+     "name": "Female Thief Bug Card"
+    },
+    {
+     "id": 4028,
+     "name": "Tarou Card"
+    },
+    {
+     "id": 4050,
+     "name": "Male Thief Bug Card"
+    }
+   ],
+   "rewards": [
+    "FLEE +2"
+   ]
+  },
+  {
+   "id": 6,
+   "title": "นักเดินทางแห่งทะเลทราย",
+   "desc": "ผู้รอดชีวิตกลางผืนทราย Morroc",
+   "cards": [
+    {
+     "id": 4023,
+     "name": "Baby Desert Wolf Card"
+    },
+    {
+     "id": 4036,
+     "name": "Muka Card"
+    },
+    {
+     "id": 4068,
+     "name": "Scorpion Card"
+    },
+    {
+     "id": 4081,
+     "name": "Hode Card"
+    },
+    {
+     "id": 4082,
+     "name": "Desert Wolf Card"
+    }
+   ],
+   "rewards": [
+    "AGI +1"
+   ]
+  },
+  {
+   "id": 7,
+   "title": "พรานป่า Payon",
+   "desc": "สัตว์ป่าในพงไพรทางใต้",
+   "cards": [
+    {
+     "id": 4022,
+     "name": "Spore Card"
+    },
+    {
+     "id": 4029,
+     "name": "Wolf Card"
+    },
+    {
+     "id": 4034,
+     "name": "Wormtail Card"
+    },
+    {
+     "id": 4037,
+     "name": "Snake Card"
+    },
+    {
+     "id": 4074,
+     "name": "Bigfoot Card"
+    }
+   ],
+   "rewards": [
+    "STR +1"
+   ]
+  },
+  {
+   "id": 8,
+   "title": "เสียงกระซิบจากพืชพรรณ",
+   "desc": "พืชและต้นไม้ที่มีชีวิต",
+   "cards": [
+    {
+     "id": 4030,
+     "name": "Mandragora Card"
+    },
+    {
+     "id": 4032,
+     "name": "Ambernite Card"
+    },
+    {
+     "id": 4048,
+     "name": "Poison Spore Card"
+    },
+    {
+     "id": 4052,
+     "name": "Elder Willow Card"
+    },
+    {
+     "id": 4080,
+     "name": "Flora Card"
+    }
+   ],
+   "rewards": [
+    "INT +1"
+   ]
+  },
+  {
+   "id": 9,
+   "title": "คนงานเหมือง Mjolnir",
+   "desc": "ผู้อาศัยในเหมืองถ่านหินร้าง",
+   "cards": [
+    {
+     "id": 4039,
+     "name": "Stainer Card"
+    },
+    {
+     "id": 4046,
+     "name": "Martin Card"
+    },
+    {
+     "id": 4087,
+     "name": "Giearth Card"
+    },
+    {
+     "id": 4092,
+     "name": "Skeleton Worker Card"
+    },
+    {
+     "id": 4108,
+     "name": "Myst Card"
+    }
+   ],
+   "rewards": [
+    "VIT +1"
+   ]
+  },
+  {
+   "id": 10,
+   "title": "อาณาจักรแมลง",
+   "desc": "แมลงจอมขยันที่แบกของเก่ง",
+   "cards": [
+    {
+     "id": 4021,
+     "name": "Rocker Card"
+    },
+    {
+     "id": 4043,
+     "name": "Andre Card"
+    },
+    {
+     "id": 4053,
+     "name": "Vitata Card"
+    },
+    {
+     "id": 4057,
+     "name": "Metaller Card"
+    },
+    {
+     "id": 4059,
+     "name": "Soldier Andre Card"
+    }
+   ],
+   "rewards": [
+    "น้ำหนักที่แบกได้ +100"
+   ]
+  },
+  {
+   "id": 11,
+   "title": "ชายฝั่ง Byalan",
+   "desc": "สิ่งมีชีวิตในถ้ำใต้ทะเลชั้นต้น",
+   "cards": [
+    {
+     "id": 4027,
+     "name": "Kukre Card"
+    },
+    {
+     "id": 4035,
+     "name": "Hydra Card"
+    },
+    {
+     "id": 4049,
+     "name": "Vadon Card"
+    },
+    {
+     "id": 4055,
+     "name": "Marina Card"
+    },
+    {
+     "id": 4061,
+     "name": "Cornutus Card"
+    }
+   ],
+   "rewards": [
+    "SP สูงสุด +1%"
+   ]
+  },
+  {
+   "id": 12,
+   "title": "ห้วงลึก Byalan",
+   "desc": "ผู้ครองก้นทะเลอันมืดมิด",
+   "cards": [
+    {
+     "id": 4077,
+     "name": "Phen Card"
+    },
+    {
+     "id": 4084,
+     "name": "Marine Sphere Card"
+    },
+    {
+     "id": 4089,
+     "name": "Swordfish Card"
+    },
+    {
+     "id": 4093,
+     "name": "Obeaune Card"
+    },
+    {
+     "id": 4095,
+     "name": "Marse Card"
+    }
+   ],
+   "rewards": [
+    "ต้านทานธาตุน้ำ +2%"
+   ]
+  },
+  {
+   "id": 13,
+   "title": "วิญญาณถ้ำ Payon",
+   "desc": "ดวงวิญญาณที่ยังไม่ไปสู่สุคติ",
+   "cards": [
+    {
+     "id": 4025,
+     "name": "Skeleton Card"
+    },
+    {
+     "id": 4038,
+     "name": "Zombie Card"
+    },
+    {
+     "id": 4090,
+     "name": "Munak Card"
+    },
+    {
+     "id": 4100,
+     "name": "Sohee Card"
+    },
+    {
+     "id": 4212,
+     "name": "Bongun Card"
+    }
+   ],
+   "rewards": [
+    "ความเสียหายต่อเผ่าอันเดด +1%"
+   ]
+  },
+  {
+   "id": 14,
+   "title": "เผ่า Orc",
+   "desc": "นักรบแห่งหมู่บ้าน Orc",
+   "cards": [
+    {
+     "id": 4066,
+     "name": "Orc Warrior Card"
+    },
+    {
+     "id": 4071,
+     "name": "Orc Zombie Card"
+    },
+    {
+     "id": 4085,
+     "name": "Orc Skeleton Card"
+    },
+    {
+     "id": 4096,
+     "name": "Zenorc Card"
+    },
+    {
+     "id": 4255,
+     "name": "Orc Lady Card"
+    }
+   ],
+   "rewards": [
+    "ATK พื้นฐาน +3"
+   ]
+  },
+  {
+   "id": 15,
+   "title": "เผ่า Goblin และ Kobold",
+   "desc": "กองโจรตัวเล็กแต่แม่นยำ",
+   "cards": [
+    {
+     "id": 4060,
+     "name": "Goblin Card"
+    },
+    {
+     "id": 4091,
+     "name": "Kobold Card"
+    },
+    {
+     "id": 4098,
+     "name": "Dokebi Card"
+    },
+    {
+     "id": 4157,
+     "name": "Goblin Archer Card"
+    },
+    {
+     "id": 4292,
+     "name": "Kobold Archer Card"
+    }
+   ],
+   "rewards": [
+    "HIT +3"
+   ]
+  },
+  {
+   "id": 16,
+   "title": "ความลับแห่งพีระมิด",
+   "desc": "ผู้เฝ้าสุสานใต้พีระมิด",
+   "cards": [
+    {
+     "id": 4086,
+     "name": "Soldier Skeleton Card"
+    },
+    {
+     "id": 4094,
+     "name": "Archer Skeleton Card"
+    },
+    {
+     "id": 4106,
+     "name": "Mummy Card"
+    },
+    {
+     "id": 4107,
+     "name": "Verit Card"
+    },
+    {
+     "id": 4116,
+     "name": "Isis Card"
+    }
+   ],
+   "rewards": [
+    "DEF +1"
+   ]
+  },
+  {
+   "id": 17,
+   "title": "คำสาปแห่ง Sphinx",
+   "desc": "ผู้พิทักษ์ใต้มหาสฟิงซ์",
+   "cards": [
+    {
+     "id": 4064,
+     "name": "Zerom Card"
+    },
+    {
+     "id": 4097,
+     "name": "Matyr Card"
+    },
+    {
+     "id": 4099,
+     "name": "Pasana Card"
+    },
+    {
+     "id": 4104,
+     "name": "Requiem Card"
+    },
+    {
+     "id": 4112,
+     "name": "Marduk Card"
+    }
+   ],
+   "rewards": [
+    "MDEF +1"
+   ]
+  },
+  {
+   "id": 18,
+   "title": "เงามืดใต้ Geffen",
+   "desc": "เหล่าปีศาจใต้หอคอยเวทมนตร์",
+   "cards": [
+    {
+     "id": 4102,
+     "name": "Whisper Card"
+    },
+    {
+     "id": 4109,
+     "name": "Jakk Card"
+    },
+    {
+     "id": 4113,
+     "name": "Marionette Card"
+    },
+    {
+     "id": 4122,
+     "name": "Deviruchi Card"
+    },
+    {
+     "id": 4127,
+     "name": "Nightmare Card"
+    }
+   ],
+   "rewards": [
+    "ความเสียหายต่อเผ่าปีศาจ +1%"
+   ]
+  },
+  {
+   "id": 19,
+   "title": "หอนาฬิกา Al De Baran",
+   "desc": "กลไกและหนังสือที่มีชีวิต",
+   "cards": [
+    {
+     "id": 4119,
+     "name": "Bathory Card"
+    },
+    {
+     "id": 4185,
+     "name": "Rideword Card"
+    },
+    {
+     "id": 4244,
+     "name": "Alarm Card"
+    },
+    {
+     "id": 4299,
+     "name": "Clock Card"
+    },
+    {
+     "id": 4313,
+     "name": "Punk Card"
+    }
+   ],
+   "rewards": [
+    "DEX +1"
+   ]
+  },
+  {
+   "id": 20,
+   "title": "ปราสาท Glast Heim",
+   "desc": "ซากอาณาจักรที่ถูกทอดทิ้ง",
+   "cards": [
+    {
+     "id": 4110,
+     "name": "Ghoul Card"
+    },
+    {
+     "id": 4133,
+     "name": "Raydric Card"
+    },
+    {
+     "id": 4141,
+     "name": "Evil Druid Card"
+    },
+    {
+     "id": 4187,
+     "name": "Raydric Archer Card"
+    },
+    {
+     "id": 4190,
+     "name": "Wraith Card"
+    }
+   ],
+   "rewards": [
+    "HP สูงสุด +1%"
+   ]
+  },
+  {
+   "id": 21,
+   "title": "ภูเขาไฟ Magma",
+   "desc": "ผู้ที่ทนไฟได้เท่านั้นจึงผ่านไปได้",
+   "cards": [
+    {
+     "id": 4065,
+     "name": "Kaho Card"
+    },
+    {
+     "id": 4162,
+     "name": "Grizzly Card"
+    },
+    {
+     "id": 4184,
+     "name": "Lava Golem Card"
+    },
+    {
+     "id": 4215,
+     "name": "Blazer Card"
+    },
+    {
+     "id": 4267,
+     "name": "Explosion Card"
+    }
+   ],
+   "rewards": [
+    "ต้านทานธาตุไฟ +2%"
+   ]
+  },
+  {
+   "id": 22,
+   "title": "คริสต์มาสที่ Lutie",
+   "desc": "ของขวัญจากเมืองหิมะ",
+   "cards": [
+    {
+     "id": 4005,
+     "name": "Santa Poring Card"
+    },
+    {
+     "id": 4206,
+     "name": "Myst Case Card"
+    },
+    {
+     "id": 4216,
+     "name": "Sasquatch Card"
+    },
+    {
+     "id": 4235,
+     "name": "Christmas Cookie Card"
+    },
+    {
+     "id": 4293,
+     "name": "Cookie Card"
+    }
+   ],
+   "rewards": [
+    "ฟื้นฟู HP +5%"
+   ]
+  },
+  {
+   "id": 23,
+   "title": "ตำนานตะวันออก",
+   "desc": "เรื่องเล่าจาก Amatsu และ Kunlun",
+   "cards": [
+    {
+     "id": 4160,
+     "name": "Firelock Soldier Card"
+    },
+    {
+     "id": 4208,
+     "name": "Miyabi Doll Card"
+    },
+    {
+     "id": 4217,
+     "name": "Enchanted Peach Tree Card"
+    },
+    {
+     "id": 4281,
+     "name": "Zipper Bear Card"
+    },
+    {
+     "id": 4286,
+     "name": "Karakasa Card"
+    }
+   ],
+   "rewards": [
+    "CRI +1"
+   ]
+  },
+  {
+   "id": 24,
+   "title": "นักล่าแห่งป่าลึก",
+   "desc": "นักล่าความเร็วสูงแห่งขุนเขา",
+   "cards": [
+    {
+     "id": 4075,
+     "name": "Argos Card"
+    },
+    {
+     "id": 4078,
+     "name": "Savage Card"
+    },
+    {
+     "id": 4079,
+     "name": "Mantis Card"
+    },
+    {
+     "id": 4114,
+     "name": "Argiope Card"
+    },
+    {
+     "id": 4115,
+     "name": "Hunter Fly Card"
+    }
+   ],
+   "rewards": [
+    "ความเร็วโจมตี +1%"
+   ]
+  }
+ ],
+ "membership": {
+  "begin": "2026-12-10 10:00",
+  "reward": "2027-02-10 10:00",
+  "expire": "2027-02-17 10:00",
+  "unlockLevel": 40,
+  "weeklyExpLimit": 12000,
+  "dailyShown": 6,
+  "rerollPerDay": 10,
+  "rerollCost": [
+   0,
+   5000,
+   10000
+  ],
+  "totalExp": 75000,
+  "maxLevel": 50,
+  "ticket": 1003094,
+  "key": 1003372,
+  "missions": {
+   "daily": [
+    {
+     "id": 100001,
+     "name": "ลาดตระเวนถิ่นออร์ค",
+     "text": "ล่า Orc Warrior หรือ High Orc 40 ตัว",
+     "exp": 200,
+     "party": true
+    },
+    {
+     "id": 100002,
+     "name": "ล่ามอนสเตอร์ไฟ",
+     "text": "ล่ามอนสเตอร์ธาตุไฟ 60 ตัว",
+     "exp": 200,
+     "party": true
+    },
+    {
+     "id": 100003,
+     "name": "ล่ามอนสเตอร์น้ำ",
+     "text": "ล่ามอนสเตอร์ธาตุน้ำ 60 ตัว",
+     "exp": 200,
+     "party": true
+    },
+    {
+     "id": 100004,
+     "name": "ล่ามอนสเตอร์ขนาดกลาง",
+     "text": "ล่ามอนสเตอร์ขนาดกลาง 80 ตัว",
+     "exp": 200,
+     "party": true
+    },
+    {
+     "id": 100005,
+     "name": "ล่าหมาป่า",
+     "text": "ล่า Wolf หรือ Desert Wolf 50 ตัว",
+     "exp": 200,
+     "party": true
+    },
+    {
+     "id": 100006,
+     "name": "สำรวจถ้ำ Payon",
+     "text": "ล่ามอนสเตอร์ในถ้ำ Payon ชั้นใดก็ได้ 80 ตัว",
+     "exp": 200,
+     "party": true
+    },
+    {
+     "id": 100007,
+     "name": "สำรวจรังมด Ant Hell",
+     "text": "ล่ามอนสเตอร์ใน Ant Hell ชั้นใดก็ได้ 80 ตัว",
+     "exp": 200,
+     "party": true
+    },
+    {
+     "id": 100008,
+     "name": "วิญญาณไม่สงบ",
+     "text": "ล่ามอนสเตอร์เผ่าอันเดด 60 ตัว",
+     "exp": 200,
+     "party": true
+    },
+    {
+     "id": 100009,
+     "name": "กำจัดแมลง",
+     "text": "ล่ามอนสเตอร์เผ่าแมลง 60 ตัว",
+     "exp": 200,
+     "party": true
+    },
+    {
+     "id": 100010,
+     "name": "ล่าในดินแดนหิมะ Lutie",
+     "text": "ล่ามอนสเตอร์ที่ทุ่ง Lutie หรือโรงงานของเล่น 50 ตัว",
+     "exp": 200,
+     "party": true
+    },
+    {
+     "id": 100011,
+     "name": "เสบียงพร้อม",
+     "text": "ใช้ Orange, Yellow หรือ White Potion รวม 15 ครั้ง",
+     "exp": 200,
+     "party": false
+    },
+    {
+     "id": 100012,
+     "name": "ทักทายคาฟรา",
+     "text": "พูดคุยกับ Kafra Employee ในเมืองใดก็ได้",
+     "exp": 200,
+     "party": false
+    }
+   ],
+   "weekly": [
+    {
+     "id": 100013,
+     "name": "ลองจับมอนสเตอร์",
+     "text": "พยายามจับมอนสเตอร์ตัวใดก็ได้ 2 ครั้ง",
+     "exp": 800,
+     "party": false
+    },
+    {
+     "id": 100014,
+     "name": "แวะหาช่างตีบวก",
+     "text": "ตีบวกอุปกรณ์ชิ้นใดก็ได้ 5 ครั้ง",
+     "exp": 800,
+     "party": false
+    },
+    {
+     "id": 100015,
+     "name": "เข้าป่าล่าสัตว์",
+     "text": "ล่ามอนสเตอร์เผ่าสัตว์หรือเผ่าพืช 300 ตัว",
+     "exp": 800,
+     "party": true
+    },
+    {
+     "id": 100016,
+     "name": "ขาประจำร้านค้า",
+     "text": "ใช้จ่าย 30,000 Zeny ที่ร้านค้า NPC",
+     "exp": 800,
+     "party": false
+    },
+    {
+     "id": 100017,
+     "name": "เริ่มการล่า",
+     "text": "ล่ามอนสเตอร์ชนิดใดก็ได้ 1,000 ตัว",
+     "exp": 2000,
+     "party": true
+    },
+    {
+     "id": 100018,
+     "name": "ล่าครบสามขนาด",
+     "text": "ล่ามอนสเตอร์ขนาดเล็ก 200 ตัว, ล่ามอนสเตอร์ขนาดกลาง 200 ตัว, ล่ามอนสเตอร์ขนาดใหญ่ 100 ตัว",
+     "exp": 2000,
+     "party": true
+    }
+   ],
+   "season": [
+    {
+     "id": 100019,
+     "name": "กวาดล้าง Al De Baran",
+     "text": "ล่ามอนสเตอร์รอบเมือง Al De Baran 1,500 ตัว (mjolnir_12, ท่อน้ำ Al De Baran หรือหอนาฬิกา)",
+     "exp": 5500,
+     "party": true
+    },
+    {
+     "id": 100020,
+     "name": "ปิดฉากการล่า",
+     "text": "ล่ามอนสเตอร์ชนิดใดก็ได้ 8,000 ตัวตลอดกิจกรรม",
+     "exp": 5500,
+     "party": true
+    },
+    {
+     "id": 100021,
+     "name": "จับมอนสเตอร์สำเร็จ",
+     "text": "จับมอนสเตอร์ตัวใดก็ได้สำเร็จ 1 ครั้ง",
+     "exp": 5500,
+     "party": false
+    },
+    {
+     "id": 100022,
+     "name": "นักดื่มโพชั่น",
+     "text": "ใช้ Red, Orange, Yellow หรือ White Potion รวม 300 ครั้ง",
+     "exp": 3000,
+     "party": false
+    },
+    {
+     "id": 100023,
+     "name": "ตีบวกสำเร็จ",
+     "text": "ตีบวกอุปกรณ์ชิ้นใดก็ได้สำเร็จ 15 ครั้ง",
+     "exp": 3000,
+     "party": false
+    },
+    {
+     "id": 100024,
+     "name": "สมาชิกตัวยง",
+     "text": "ทำภารกิจสมาชิกสำเร็จรวม 30 ภารกิจ",
+     "exp": 2000,
+     "party": false
+    }
+   ]
+  },
+  "basic": [
+   {
+    "level": 1,
+    "item": 1003094,
+    "amount": 2
+   },
+   {
+    "level": 3,
+    "item": 1003094,
+    "amount": 2
+   },
+   {
+    "level": 5,
+    "item": 1003094,
+    "amount": 2
+   },
+   {
+    "level": 7,
+    "item": 1003094,
+    "amount": 2
+   },
+   {
+    "level": 9,
+    "item": 1003094,
+    "amount": 2
+   },
+   {
+    "level": 10,
+    "item": 608,
+    "amount": 5
+   },
+   {
+    "level": 11,
+    "item": 1003094,
+    "amount": 2
+   },
+   {
+    "level": 13,
+    "item": 1003094,
+    "amount": 2
+   },
+   {
+    "level": 15,
+    "item": 1003094,
+    "amount": 2
+   },
+   {
+    "level": 17,
+    "item": 1003094,
+    "amount": 2
+   },
+   {
+    "level": 19,
+    "item": 1003094,
+    "amount": 2
+   },
+   {
+    "level": 20,
+    "item": 1003372,
+    "amount": 1
+   },
+   {
+    "level": 21,
+    "item": 1003094,
+    "amount": 2
+   },
+   {
+    "level": 23,
+    "item": 1003094,
+    "amount": 2
+   },
+   {
+    "level": 25,
+    "item": 1003094,
+    "amount": 2
+   },
+   {
+    "level": 27,
+    "item": 1003094,
+    "amount": 2
+   },
+   {
+    "level": 29,
+    "item": 1003094,
+    "amount": 2
+   },
+   {
+    "level": 30,
+    "item": 608,
+    "amount": 5
+   },
+   {
+    "level": 31,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 33,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 35,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 37,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 39,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 40,
+    "item": 607,
+    "amount": 3
+   },
+   {
+    "level": 41,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 43,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 45,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 47,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 49,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 50,
+    "item": 107691,
+    "amount": 1
+   }
+  ],
+  "special": [
+   {
+    "level": 2,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 4,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 6,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 8,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 10,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 12,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 14,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 15,
+    "item": 608,
+    "amount": 5
+   },
+   {
+    "level": 16,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 18,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 20,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 22,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 24,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 25,
+    "item": 607,
+    "amount": 3
+   },
+   {
+    "level": 26,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 28,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 30,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 32,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 34,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 35,
+    "item": 608,
+    "amount": 5
+   },
+   {
+    "level": 36,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 38,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 40,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 42,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 44,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 45,
+    "item": 607,
+    "amount": 3
+   },
+   {
+    "level": 46,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 48,
+    "item": 1003094,
+    "amount": 3
+   },
+   {
+    "level": 50,
+    "item": 107706,
+    "amount": 1
+   }
+  ],
+  "shop": [
+   {
+    "item": 608,
+    "price": 5
+   },
+   {
+    "item": 607,
+    "price": 10
+   },
+   {
+    "item": 400692,
+    "price": 40
+   },
+   {
+    "item": 400693,
+    "price": 40
+   },
+   {
+    "item": 440007,
+    "price": 40
+   },
+   {
+    "item": 20575,
+    "price": 40
+   },
+   {
+    "item": 20615,
+    "price": 40
+   },
+   {
+    "item": 20616,
+    "price": 40
+   },
+   {
+    "item": 20300,
+    "price": 45
+   },
+   {
+    "item": 400664,
+    "price": 45
+   },
+   {
+    "item": 440003,
+    "price": 50
+   },
+   {
+    "item": 440006,
+    "price": 50
+   },
+   {
+    "item": 440009,
+    "price": 60
+   },
+   {
+    "item": 31690,
+    "price": 60
+   }
+  ],
+  "boxes": {
+   "107691": 5909,
+   "107706": 400309
+  }
+ },
+ "items": {
+  "607": {
+   "name": "Yggdrasil Berry",
+   "image": "607.png"
+  },
+  "608": {
+   "name": "Yggdrasil Seed",
+   "image": "608.png"
+  },
+  "5909": {
+   "name": "Costume Valkyrie Circlet",
+   "image": "5909.png"
+  },
+  "20300": {
+   "name": "Costume Hill Wind Mask",
+   "image": "20300.png"
+  },
+  "20575": {
+   "name": "Costume Beginner Black Backpack",
+   "image": "20575.png"
+  },
+  "20615": {
+   "name": "Costume Beginner Blue Backpack",
+   "image": "20615.png"
+  },
+  "20616": {
+   "name": "Costume Beginner Purple Backpack",
+   "image": "20616.png"
+  },
+  "31690": {
+   "name": "Costume Flame Bird",
+   "image": "31690.png"
+  },
+  "107691": {
+   "name": "Basic Membership Reward Box",
+   "image": "107691.png"
+  },
+  "107706": {
+   "name": "Special Membership Reward Box",
+   "image": "107706.png"
+  },
+  "400309": {
+   "name": "Costume 20th Anniversary Hat",
+   "image": "400309.png"
+  },
+  "400664": {
+   "name": "Costume Drooping Fei-Chai",
+   "image": "400664.png"
+  },
+  "400692": {
+   "name": "Costume Gold Paeonia",
+   "image": "400692.png"
+  },
+  "400693": {
+   "name": "Costume Red Paeonia",
+   "image": "400693.png"
+  },
+  "440003": {
+   "name": "Costume Beginner Rabbit Hood",
+   "image": "440003.png"
+  },
+  "440006": {
+   "name": "Costume Black Cat Hood",
+   "image": "440006.png"
+  },
+  "440007": {
+   "name": "Costume Beginner Squirrel Ear Hat",
+   "image": "440007.png"
+  },
+  "440009": {
+   "name": "Costume Beginner Black Moon Cat",
+   "image": "440009.png"
+  },
+  "1003094": {
+   "name": "Winter Hunt Membership Ticket",
+   "image": "1003094.png"
+  },
+  "1003372": {
+   "name": "Kafra Membership Special Key",
+   "image": "1003372.png"
+  }
+ }
+}
