@@ -69,3 +69,10 @@ export const EN_REWARD_WORDS: [th: string, en: string][] = [
   ["ธาตุน้ำ", "Water property"],
   ["ธาตุไฟ", "Fire property"],
 ];
+
+/** Words in the bonus texts of the rune sets (client file runeset_desc.lub), replaced in this order */
+export const EN_RUNE_WORDS: [th: string, en: string][] = [
+  ["ทุก 5 อัพเกรด, ", "Every 5 upgrades: "],
+  ["ลดความเสียหายธาตุน้ำ ", "Water damage taken -"],
+  ["น้ำหนักที่แบกได้", "Weight limit"],
+];

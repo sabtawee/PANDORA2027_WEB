@@ -6,15 +6,17 @@
  * Reads:
  *   - Kafra Membership: <server>/client_patch/client_20261216/tools/km_data.js
  *   - Set Card Collection: the running web-server of the game (what the window in the game shows right now)
+ *   - Runes: <server>/db/pre-re/rune_db.yml + runebook_db.yml, names and bonus texts from <client>/System/Rune/*.lub
  *   - pictures: <server>/web_ui/cardcol/img and the GRF files of the client (named in DATA.INI)
  * Writes src/modules/guide/data.json and public/guide/** (commit both).
  */
-import { copyFileSync, mkdirSync, openSync, readFileSync, readSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { inflateSync } from "node:zlib";
 import sharp from "sharp";
+import yaml from "js-yaml";
 
 const { values: args } = parseArgs({
   options: { server: { type: "string" }, client: { type: "string" }, cards: { type: "string", default: "http://127.0.0.1:8888" } },
@@ -67,8 +69,8 @@ const fromClient = (name) => {
   return null;
 };
 
-/** BMP (8 / 24 / 32 bit) to PNG, magenta becomes transparent. */
-async function savePng(bmp, file) {
+/** BMP (8 / 24 / 32 bit) to PNG or WebP (by file name), magenta becomes transparent. */
+async function savePicture(bmp, file) {
   const w = bmp.readInt32LE(18), rawH = bmp.readInt32LE(22), h = Math.abs(rawH), bpp = bmp.readUInt16LE(28), data = bmp.readUInt32LE(10);
   const pal = 14 + bmp.readUInt32LE(14), stride = Math.ceil((w * bpp) / 32) * 4, out = Buffer.alloc(w * h * 4);
   for (let y = 0; y < h; y++)
@@ -79,7 +81,7 @@ async function savePng(bmp, file) {
       if (r >= 0xf8 && g <= 8 && b >= 0xf8) continue;
       out[o] = r; out[o + 1] = g; out[o + 2] = b; out[o + 3] = 255;
     }
-  await sharp(out, { raw: { width: w, height: h, channels: 4 } }).png().toFile(file);
+  await sharp(out, { raw: { width: w, height: h, channels: 4 } }).toFile(file);
 }
 
 const itemText = ["SystemEN/itemInfo_C.lua", "SystemEN/LuaFiles514/itemInfo.lua"].map((f) => readFileSync(path.join(args.client, f), "latin1"));
@@ -97,7 +99,7 @@ function clientItem(id) {
 // ───────────── build ─────────────
 
 rmSync(pub, { recursive: true, force: true });
-for (const d of ["cards", "items", "ui"]) mkdirSync(path.join(pub, d), { recursive: true });
+for (const d of ["cards", "items", "runes", "ui"]) mkdirSync(path.join(pub, d), { recursive: true });
 
 const answer = await fetch(`${args.cards}/cardcol/api/data`);
 if (!answer.ok) throw new Error(`card collection data: HTTP ${answer.status}`);
@@ -128,8 +130,65 @@ for (const m of readFileSync(path.join(args.server, "db/import/kafra_membership_
 }
 membership.boxes = boxes;
 
+// ── Runes ──
+const runeYml = (name) => yaml.load(readFileSync(path.join(args.server, "db/pre-re", name), "utf8")).Body;
+const runeLua = (name) => new TextDecoder("windows-874").decode(readFileSync(path.join(args.client, "System/Rune", name)));
+const [runeDesc, runeInfo, setDesc, setInfo] = ["rune_desc.lub", "rune_info.lub", "runeset_desc.lub", "runeset_info.lub"].map(runeLua);
+const find = (text, re, what) => {
+  const m = re.exec(text);
+  if (!m) throw new Error(`rune client data: ${what} not found`);
+  return m[1];
+};
+const books = new Map(runeYml("runebook_db.yml").map((b) => [b.Name, b]));
+const runeSets = runeYml("rune_db.yml").flatMap((tag) => tag.Set);
+
+// Aegis names used by the rune files -> item id
+const names = new Set([...books.values()].flatMap((b) => b.Materials.map((m) => m.Material)));
+for (const s of runeSets) for (const n of [...s.Activation, ...s.Upgrades.flatMap((u) => u.Materials)]) names.add(n.Material);
+for (const s of runeSets) for (const n of s.Rewards) names.add(n.Item);
+const ids = {};
+for (const dir of ["db/pre-re", "db/import"])
+  for (const f of readdirSync(path.join(args.server, dir)).filter((f) => /^item_.*\.yml$/.test(f)))
+    for (const m of readFileSync(path.join(args.server, dir, f), "latin1").matchAll(/^ {2}- Id: (\d+)\r?\n\s+AegisName: (\S+)/gm)) if (names.has(m[2])) ids[m[2]] = Number(m[1]);
+for (const n of names) if (!ids[n]) throw new Error(`rune item ${n} is not in the item db`);
+const cost = (list) => list.map((m) => ({ item: ids[m.Material], amount: m.Amount }));
+
+const runePicture = async (dir, res, file) => {
+  const bmp = fromClient(`${UI}runesystem\\${dir}\\${res}.bmp`);
+  if (!bmp) throw new Error(`${res}.bmp not found in the client`);
+  await savePicture(bmp, path.join(pub, "runes", file));
+};
+const runes = [];
+for (const s of runeSets) {
+  const texts = find(setDesc, new RegExp(`\\.${s.Name}\\] = \\{([\\s\\S]*?)\\n\\t\\t\\}`), s.Name);
+  const upgrades = [];
+  for (const u of s.Upgrades) {
+    const step = { from: u.Grade + 1, to: u.Grade + 1, chance: u.Chance / 1000, perFail: u.ChancePerFail / 1000, cost: cost(u.Materials) };
+    const last = upgrades.at(-1);
+    if (last && last.chance === step.chance && JSON.stringify(last.cost) === JSON.stringify(step.cost)) last.to = step.to;
+    else upgrades.push(step);
+  }
+  await runePicture("runeset", find(setInfo, new RegExp(`\\.${s.Name}\\] = \\{\\s*RuneSetRes = "(.+?)"`), s.Name), `${s.Id}.webp`);
+  const list = [];
+  for (const { Name } of s.Books) {
+    const b = books.get(Name);
+    await runePicture("rune", find(runeInfo, new RegExp(`\\.${Name}\\] = \\{ Rune_Res = "(.+?)"`), Name), `${b.Id}.webp`);
+    list.push({ id: b.Id, name: find(runeDesc, new RegExp(`\\.${Name}\\] = \\{ Rune_DisplayName = "(.+?)"`), Name), cost: cost(b.Materials) });
+  }
+  runes.push({
+    id: s.Id,
+    name: find(texts, /RuneSetDisplayName = "(.+?)"/, "set name"),
+    bonuses: [...texts.matchAll(/\[(\d+)\] = \{ (.+?) \}/g)].map((m) => ({ runes: Number(m[1]), text: [...m[2].matchAll(/"(.+?)"/g)].map((t) => t[1]) })),
+    runes: list,
+    unlock: cost(s.Activation),
+    upgrades,
+    rewards: s.Rewards.map((w) => ({ slot: w.Slot, item: ids[w.Item] })),
+  });
+}
+await sharp(path.join(pub, "runes", `${runes[0].id}.webp`)).trim().resize(86, 86, { fit: "contain", background: "#0000" }).png().toFile(path.join(pub, "ui", "rune.png"));
+
 const wanted = new Set([...membership.basic, ...membership.special, ...membership.shop].map((r) => r.item));
-for (const id of [membership.key, ...Object.values(boxes)]) wanted.add(id);
+for (const id of [membership.key, ...Object.values(boxes), ...Object.values(ids)]) wanted.add(id);
 for (const id of [...wanted].sort((a, b) => a - b)) {
   const it = clientItem(id);
   let image = null;
@@ -137,7 +196,7 @@ for (const id of [...wanted].sort((a, b) => a - b)) {
     const bmp = it?.res && fromClient(`${UI}${dir}\\${it.res}.bmp`);
     if (!bmp) continue;
     image = `${id}.png`;
-    await savePng(bmp, path.join(pub, "items", image));
+    await savePicture(bmp, path.join(pub, "items", image));
     break;
   }
   if (!it?.name || !image) console.warn(`item ${id}: ${it ? "" : "not in itemInfo "}${image ? "" : "no picture"}`);
@@ -147,7 +206,7 @@ for (const id of [...wanted].sort((a, b) => a - b)) {
 for (const [file, name] of [["membership", "nc_kaframembership"], ["card", "nc_cardcollection"]]) {
   const bmp = fromClient(`${UI}kaframembership\\${name}.bmp`);
   if (!bmp) throw new Error(`${name}.bmp not found in the client`);
-  await savePng(bmp, path.join(pub, "ui", `${file}.png`));
+  await savePicture(bmp, path.join(pub, "ui", `${file}.png`));
 }
 
 const sets = live.sets;
@@ -156,5 +215,5 @@ for (const s of sets) for (const c of s.cards) {
   if (statSync(from, { throwIfNoEntry: false })) copyFileSync(from, path.join(pub, "cards", `${c.id}.jpg`));
   else console.warn(`card ${c.id}: no picture`);
 }
-writeFileSync(path.join(web, "src/modules/guide/data.json"), JSON.stringify({ sets, membership, items }, null, 1) + "\n");
-console.log(`guide: ${sets.length} card sets, ${Object.values(membership.missions).flat().length} missions, ${Object.keys(items).length} items`);
+writeFileSync(path.join(web, "src/modules/guide/data.json"), JSON.stringify({ sets, membership, runes, items }, null, 1) + "\n");
+console.log(`guide: ${sets.length} card sets, ${Object.values(membership.missions).flat().length} missions, ${runes.length} rune sets, ${Object.keys(items).length} items`);

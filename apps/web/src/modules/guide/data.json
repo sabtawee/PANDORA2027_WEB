@@ -1276,7 +1276,827 @@
    "107706": 400309
   }
  },
+ "runes": [
+  {
+   "id": 1290001,
+   "name": "Midgard Meadow",
+   "bonuses": [
+    {
+     "runes": 2,
+     "text": [
+      "MaxHP + 30",
+      "ทุก 5 อัพเกรด, MaxHP + 20"
+     ]
+    },
+    {
+     "runes": 4,
+     "text": [
+      "MaxSP + 15"
+     ]
+    }
+   ],
+   "runes": [
+    {
+     "id": 1291001,
+     "name": "Fabre",
+     "cost": [
+      {
+       "item": 914,
+       "amount": 100
+      }
+     ]
+    },
+    {
+     "id": 1291002,
+     "name": "PecoPeco Egg",
+     "cost": [
+      {
+       "item": 935,
+       "amount": 100
+      }
+     ]
+    },
+    {
+     "id": 1291003,
+     "name": "Mandragora",
+     "cost": [
+      {
+       "item": 905,
+       "amount": 100
+      }
+     ]
+    },
+    {
+     "id": 1291004,
+     "name": "Flora",
+     "cost": [
+      {
+       "item": 1032,
+       "amount": 100
+      },
+      {
+       "item": 4080,
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "unlock": [
+    {
+     "item": 985,
+     "amount": 3
+    },
+    {
+     "item": 984,
+     "amount": 3
+    }
+   ],
+   "upgrades": [
+    {
+     "from": 1,
+     "to": 5,
+     "chance": 100,
+     "perFail": 5,
+     "cost": [
+      {
+       "item": 1010,
+       "amount": 5
+      }
+     ]
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "chance": 80,
+     "perFail": 5,
+     "cost": [
+      {
+       "item": 1011,
+       "amount": 3
+      }
+     ]
+    },
+    {
+     "from": 11,
+     "to": 15,
+     "chance": 60,
+     "perFail": 5,
+     "cost": [
+      {
+       "item": 1011,
+       "amount": 5
+      }
+     ]
+    }
+   ],
+   "rewards": [
+    {
+     "slot": 1,
+     "item": 601
+    },
+    {
+     "slot": 2,
+     "item": 620
+    },
+    {
+     "slot": 3,
+     "item": 645
+    },
+    {
+     "slot": 4,
+     "item": 602
+    },
+    {
+     "slot": 7,
+     "item": 20303
+    }
+   ]
+  },
+  {
+   "id": 1290002,
+   "name": "Morroc Desert",
+   "bonuses": [
+    {
+     "runes": 2,
+     "text": [
+      "HIT + 2",
+      "ทุก 5 อัพเกรด, ATK + 1"
+     ]
+    },
+    {
+     "runes": 4,
+     "text": [
+      "ATK + 3"
+     ]
+    }
+   ],
+   "runes": [
+    {
+     "id": 1291005,
+     "name": "Andre",
+     "cost": [
+      {
+       "item": 955,
+       "amount": 100
+      }
+     ]
+    },
+    {
+     "id": 1291006,
+     "name": "PecoPeco",
+     "cost": [
+      {
+       "item": 925,
+       "amount": 100
+      }
+     ]
+    },
+    {
+     "id": 1291007,
+     "name": "Minorous",
+     "cost": [
+      {
+       "item": 941,
+       "amount": 100
+      }
+     ]
+    },
+    {
+     "id": 1291008,
+     "name": "Desert Wolf",
+     "cost": [
+      {
+       "item": 7030,
+       "amount": 100
+      },
+      {
+       "item": 4082,
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "unlock": [
+    {
+     "item": 985,
+     "amount": 3
+    },
+    {
+     "item": 984,
+     "amount": 3
+    }
+   ],
+   "upgrades": [
+    {
+     "from": 1,
+     "to": 5,
+     "chance": 100,
+     "perFail": 5,
+     "cost": [
+      {
+       "item": 1010,
+       "amount": 5
+      }
+     ]
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "chance": 80,
+     "perFail": 5,
+     "cost": [
+      {
+       "item": 1011,
+       "amount": 3
+      }
+     ]
+    },
+    {
+     "from": 11,
+     "to": 15,
+     "chance": 60,
+     "perFail": 5,
+     "cost": [
+      {
+       "item": 1011,
+       "amount": 5
+      }
+     ]
+    }
+   ],
+   "rewards": [
+    {
+     "slot": 1,
+     "item": 601
+    },
+    {
+     "slot": 2,
+     "item": 620
+    },
+    {
+     "slot": 3,
+     "item": 645
+    },
+    {
+     "slot": 4,
+     "item": 602
+    },
+    {
+     "slot": 7,
+     "item": 19844
+    }
+   ]
+  },
+  {
+   "id": 1290003,
+   "name": "Byalan Depths",
+   "bonuses": [
+    {
+     "runes": 2,
+     "text": [
+      "MaxSP + 15",
+      "ทุก 5 อัพเกรด, ลดความเสียหายธาตุน้ำ 1%"
+     ]
+    },
+    {
+     "runes": 4,
+     "text": [
+      "ลดความเสียหายธาตุน้ำ 3%"
+     ]
+    }
+   ],
+   "runes": [
+    {
+     "id": 1291009,
+     "name": "Vadon",
+     "cost": [
+      {
+       "item": 960,
+       "amount": 100
+      }
+     ]
+    },
+    {
+     "id": 1291010,
+     "name": "Thara Frog",
+     "cost": [
+      {
+       "item": 908,
+       "amount": 100
+      }
+     ]
+    },
+    {
+     "id": 1291011,
+     "name": "Marc",
+     "cost": [
+      {
+       "item": 956,
+       "amount": 100
+      }
+     ]
+    },
+    {
+     "id": 1291012,
+     "name": "Crab",
+     "cost": [
+      {
+       "item": 964,
+       "amount": 100
+      },
+      {
+       "item": 4153,
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "unlock": [
+    {
+     "item": 985,
+     "amount": 3
+    },
+    {
+     "item": 984,
+     "amount": 3
+    }
+   ],
+   "upgrades": [
+    {
+     "from": 1,
+     "to": 5,
+     "chance": 100,
+     "perFail": 5,
+     "cost": [
+      {
+       "item": 1010,
+       "amount": 5
+      }
+     ]
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "chance": 80,
+     "perFail": 5,
+     "cost": [
+      {
+       "item": 1011,
+       "amount": 3
+      }
+     ]
+    },
+    {
+     "from": 11,
+     "to": 15,
+     "chance": 60,
+     "perFail": 5,
+     "cost": [
+      {
+       "item": 1011,
+       "amount": 5
+      }
+     ]
+    }
+   ],
+   "rewards": [
+    {
+     "slot": 1,
+     "item": 601
+    },
+    {
+     "slot": 2,
+     "item": 620
+    },
+    {
+     "slot": 3,
+     "item": 645
+    },
+    {
+     "slot": 4,
+     "item": 602
+    },
+    {
+     "slot": 7,
+     "item": 20107
+    }
+   ]
+  },
+  {
+   "id": 1290004,
+   "name": "Tribes and Old Mine",
+   "bonuses": [
+    {
+     "runes": 2,
+     "text": [
+      "FLEE + 2",
+      "ทุก 5 อัพเกรด, FLEE + 1"
+     ]
+    },
+    {
+     "runes": 4,
+     "text": [
+      "น้ำหนักที่แบกได้ + 100"
+     ]
+    }
+   ],
+   "runes": [
+    {
+     "id": 1291013,
+     "name": "Skeleton Worker",
+     "cost": [
+      {
+       "item": 1041,
+       "amount": 150
+      }
+     ]
+    },
+    {
+     "id": 1291014,
+     "name": "Orc Warrior",
+     "cost": [
+      {
+       "item": 931,
+       "amount": 150
+      }
+     ]
+    },
+    {
+     "id": 1291015,
+     "name": "Kobold",
+     "cost": [
+      {
+       "item": 1034,
+       "amount": 150
+      }
+     ]
+    },
+    {
+     "id": 1291016,
+     "name": "Goblin Archer",
+     "cost": [
+      {
+       "item": 1765,
+       "amount": 100
+      },
+      {
+       "item": 4157,
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "unlock": [
+    {
+     "item": 985,
+     "amount": 3
+    },
+    {
+     "item": 984,
+     "amount": 3
+    }
+   ],
+   "upgrades": [
+    {
+     "from": 1,
+     "to": 5,
+     "chance": 100,
+     "perFail": 5,
+     "cost": [
+      {
+       "item": 1010,
+       "amount": 5
+      }
+     ]
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "chance": 80,
+     "perFail": 5,
+     "cost": [
+      {
+       "item": 1011,
+       "amount": 3
+      }
+     ]
+    },
+    {
+     "from": 11,
+     "to": 15,
+     "chance": 60,
+     "perFail": 5,
+     "cost": [
+      {
+       "item": 1011,
+       "amount": 5
+      }
+     ]
+    }
+   ],
+   "rewards": [
+    {
+     "slot": 1,
+     "item": 601
+    },
+    {
+     "slot": 2,
+     "item": 620
+    },
+    {
+     "slot": 3,
+     "item": 645
+    },
+    {
+     "slot": 4,
+     "item": 602
+    },
+    {
+     "slot": 7,
+     "item": 19901
+    }
+   ]
+  },
+  {
+   "id": 1290005,
+   "name": "Glast Heim",
+   "bonuses": [
+    {
+     "runes": 2,
+     "text": [
+      "DEF + 1",
+      "ทุก 5 อัพเกรด, MaxHP + 20"
+     ]
+    },
+    {
+     "runes": 4,
+     "text": [
+      "MDEF + 1"
+     ]
+    }
+   ],
+   "runes": [
+    {
+     "id": 1291017,
+     "name": "Raydric",
+     "cost": [
+      {
+       "item": 7054,
+       "amount": 150
+      }
+     ]
+    },
+    {
+     "id": 1291018,
+     "name": "Khalitzburg",
+     "cost": [
+      {
+       "item": 932,
+       "amount": 150
+      }
+     ]
+    },
+    {
+     "id": 1291019,
+     "name": "Wraith",
+     "cost": [
+      {
+       "item": 1059,
+       "amount": 150
+      }
+     ]
+    },
+    {
+     "id": 1291020,
+     "name": "Drainliar",
+     "cost": [
+      {
+       "item": 7006,
+       "amount": 150
+      },
+      {
+       "item": 4069,
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "unlock": [
+    {
+     "item": 985,
+     "amount": 3
+    },
+    {
+     "item": 984,
+     "amount": 3
+    }
+   ],
+   "upgrades": [
+    {
+     "from": 1,
+     "to": 5,
+     "chance": 100,
+     "perFail": 5,
+     "cost": [
+      {
+       "item": 1010,
+       "amount": 5
+      }
+     ]
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "chance": 80,
+     "perFail": 5,
+     "cost": [
+      {
+       "item": 1011,
+       "amount": 3
+      }
+     ]
+    },
+    {
+     "from": 11,
+     "to": 15,
+     "chance": 60,
+     "perFail": 5,
+     "cost": [
+      {
+       "item": 1011,
+       "amount": 5
+      }
+     ]
+    }
+   ],
+   "rewards": [
+    {
+     "slot": 1,
+     "item": 601
+    },
+    {
+     "slot": 2,
+     "item": 620
+    },
+    {
+     "slot": 3,
+     "item": 645
+    },
+    {
+     "slot": 4,
+     "item": 602
+    },
+    {
+     "slot": 7,
+     "item": 19796
+    }
+   ]
+  },
+  {
+   "id": 1290006,
+   "name": "Hidden Lands",
+   "bonuses": [
+    {
+     "runes": 2,
+     "text": [
+      "MATK + 3",
+      "ทุก 5 อัพเกรด, MATK + 1"
+     ]
+    },
+    {
+     "runes": 4,
+     "text": [
+      "ATK + 3"
+     ]
+    }
+   ],
+   "runes": [
+    {
+     "id": 1291021,
+     "name": "Baphomet Jr.",
+     "cost": [
+      {
+       "item": 923,
+       "amount": 20
+      }
+     ]
+    },
+    {
+     "id": 1291022,
+     "name": "Anolian",
+     "cost": [
+      {
+       "item": 7003,
+       "amount": 150
+      }
+     ]
+    },
+    {
+     "id": 1291023,
+     "name": "Assaulter",
+     "cost": [
+      {
+       "item": 967,
+       "amount": 150
+      }
+     ]
+    },
+    {
+     "id": 1291024,
+     "name": "Cruiser",
+     "cost": [
+      {
+       "item": 911,
+       "amount": 100
+      },
+      {
+       "item": 4297,
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "unlock": [
+    {
+     "item": 985,
+     "amount": 3
+    },
+    {
+     "item": 984,
+     "amount": 3
+    }
+   ],
+   "upgrades": [
+    {
+     "from": 1,
+     "to": 5,
+     "chance": 100,
+     "perFail": 5,
+     "cost": [
+      {
+       "item": 1010,
+       "amount": 5
+      }
+     ]
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "chance": 80,
+     "perFail": 5,
+     "cost": [
+      {
+       "item": 1011,
+       "amount": 3
+      }
+     ]
+    },
+    {
+     "from": 11,
+     "to": 15,
+     "chance": 60,
+     "perFail": 5,
+     "cost": [
+      {
+       "item": 1011,
+       "amount": 5
+      }
+     ]
+    }
+   ],
+   "rewards": [
+    {
+     "slot": 1,
+     "item": 601
+    },
+    {
+     "slot": 2,
+     "item": 620
+    },
+    {
+     "slot": 3,
+     "item": 645
+    },
+    {
+     "slot": 4,
+     "item": 602
+    },
+    {
+     "slot": 7,
+     "item": 20234
+    }
+   ]
+  }
+ ],
  "items": {
+  "601": {
+   "name": "Fly Wing",
+   "image": "601.png"
+  },
+  "602": {
+   "name": "Butterfly Wing",
+   "image": "602.png"
+  },
   "607": {
    "name": "Yggdrasil Berry",
    "image": "607.png"
@@ -1285,13 +2105,181 @@
    "name": "Yggdrasil Seed",
    "image": "608.png"
   },
+  "620": {
+   "name": "Orange Juice",
+   "image": "620.png"
+  },
+  "645": {
+   "name": "Concentration Potion",
+   "image": "645.png"
+  },
+  "905": {
+   "name": "Stem",
+   "image": "905.png"
+  },
+  "908": {
+   "name": "Spawn",
+   "image": "908.png"
+  },
+  "911": {
+   "name": "Scell",
+   "image": "911.png"
+  },
+  "914": {
+   "name": "Fluff",
+   "image": "914.png"
+  },
+  "923": {
+   "name": "Evil Horn",
+   "image": "923.png"
+  },
+  "925": {
+   "name": "Bill of Birds",
+   "image": "925.png"
+  },
+  "931": {
+   "name": "Orc Warrior's Token",
+   "image": "931.png"
+  },
+  "932": {
+   "name": "Skel-Bone",
+   "image": "932.png"
+  },
+  "935": {
+   "name": "Shell",
+   "image": "935.png"
+  },
+  "941": {
+   "name": "Nose Ring",
+   "image": "941.png"
+  },
+  "955": {
+   "name": "Worm Peeling",
+   "image": "955.png"
+  },
+  "956": {
+   "name": "Gill",
+   "image": "956.png"
+  },
+  "960": {
+   "name": "Nipper",
+   "image": "960.png"
+  },
+  "964": {
+   "name": "Crab Shell",
+   "image": "964.png"
+  },
+  "967": {
+   "name": "Turtle Shell",
+   "image": "967.png"
+  },
+  "984": {
+   "name": "Oridecon",
+   "image": "984.png"
+  },
+  "985": {
+   "name": "Elunium",
+   "image": "985.png"
+  },
+  "1010": {
+   "name": "Phracon",
+   "image": "1010.png"
+  },
+  "1011": {
+   "name": "Emveretarcon",
+   "image": "1011.png"
+  },
+  "1032": {
+   "name": "Maneater Blossom",
+   "image": "1032.png"
+  },
+  "1034": {
+   "name": "Blue Hair",
+   "image": "1034.png"
+  },
+  "1041": {
+   "name": "Lantern",
+   "image": "1041.png"
+  },
+  "1059": {
+   "name": "Fabric",
+   "image": "1059.png"
+  },
+  "1765": {
+   "name": "Oridecon Arrow",
+   "image": "1765.png"
+  },
+  "4069": {
+   "name": "Drainliar Card",
+   "image": "4069.png"
+  },
+  "4080": {
+   "name": "Flora Card",
+   "image": "4080.png"
+  },
+  "4082": {
+   "name": "Desert Wolf Card",
+   "image": "4082.png"
+  },
+  "4153": {
+   "name": "Crab Card",
+   "image": "4153.png"
+  },
+  "4157": {
+   "name": "Goblin Archer Card",
+   "image": "4157.png"
+  },
+  "4297": {
+   "name": "Cruiser Card",
+   "image": "4297.png"
+  },
   "5909": {
    "name": "Costume Valkyrie Circlet",
    "image": "5909.png"
   },
+  "7003": {
+   "name": "Anolian Skin",
+   "image": "7003.png"
+  },
+  "7006": {
+   "name": "Wing of Red Bat",
+   "image": "7006.png"
+  },
+  "7030": {
+   "name": "Claw of Desert Wolf",
+   "image": "7030.png"
+  },
+  "7054": {
+   "name": "Brigan",
+   "image": "7054.png"
+  },
+  "19796": {
+   "name": "Costume Bone Helm",
+   "image": "19796.png"
+  },
+  "19844": {
+   "name": "Costume Turban",
+   "image": "19844.png"
+  },
+  "19901": {
+   "name": "Costume Orc Helm",
+   "image": "19901.png"
+  },
+  "20107": {
+   "name": "Costume Fish in mouth",
+   "image": "20107.png"
+  },
+  "20234": {
+   "name": "Costume Baphomet Hat",
+   "image": "20234.png"
+  },
   "20300": {
    "name": "Costume Hill Wind Mask",
    "image": "20300.png"
+  },
+  "20303": {
+   "name": "Costume Mandragora Cap",
+   "image": "20303.png"
   },
   "20575": {
    "name": "Costume Beginner Black Backpack",

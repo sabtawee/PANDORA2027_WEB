@@ -1,9 +1,9 @@
 import type { Locale } from "@/core/i18n/routing";
 import raw from "./data.json";
-import { EN_MISSIONS, EN_REWARD_WORDS, EN_SETS } from "./en";
+import { EN_MISSIONS, EN_REWARD_WORDS, EN_RUNE_WORDS, EN_SETS } from "./en";
 
 /**
- * Data of the two player guides. data.json is made from the game server by
+ * Data of the player guides. data.json is made from the game server by
  * `npm run guide:build -w web` (scripts/guide/build.mjs): run it again after the
  * missions, rewards or card sets change. Only the English texts live in en.ts.
  */
@@ -36,6 +36,30 @@ export function getMissions(tab: MissionTab, locale: Locale): GuideMission[] {
   return locale === "th" ? list : list.map((m) => ({ ...m, name: EN_MISSIONS[m.id]?.[0] ?? m.name, text: EN_MISSIONS[m.id]?.[1] ?? m.text }));
 }
 
+export type GuideCost = { item: number; amount: number };
+export type GuideRuneSet = {
+  id: number;
+  name: string;
+  bonuses: { runes: number; text: string[] }[];
+  runes: { id: number; name: string; cost: GuideCost[] }[];
+  unlock: GuideCost[];
+  upgrades: { from: number; to: number; chance: number; perFail: number; cost: GuideCost[] }[];
+  rewards: { slot: number; item: number }[];
+};
+
+export function getRuneSets(locale: Locale): GuideRuneSet[] {
+  const tidy = (text: string) => {
+    const t = text.replace(/ ([+-]) (?=\d)/g, " $1");
+    return locale === "th" ? t : EN_RUNE_WORDS.reduce((x, [th, en]) => x.replace(th, en), t);
+  };
+  return (raw.runes as GuideRuneSet[]).map((s) => ({ ...s, bonuses: s.bonuses.map((b) => ({ ...b, text: b.text.map(tidy) })) }));
+}
+
+/** The reward for a complete set sits in the last slot of the client window */
+export const LAST_REWARD = 7;
+
+const firstRune = raw.runes[0] as GuideRuneSet;
+
 const sum = (list: { exp: number }[]) => list.reduce((n, m) => n + m.exp, 0);
 const tickets = (list: GuideReward[]) => list.filter((r) => r.item === membership.ticket).reduce((n, r) => n + r.amount, 0);
 
@@ -46,6 +70,11 @@ export const facts = {
   dailyExp: membership.dailyShown * Math.min(...membership.missions.daily.map((m) => m.exp)),
   weeklyExp: sum(membership.missions.weekly),
   seasonExp: sum(membership.missions.season),
+  runeSets: raw.runes.length,
+  runes: raw.runes.reduce((n, s) => n + s.runes.length, 0),
+  runeMaxUpgrade: Math.max(...firstRune.upgrades.map((u) => u.to)),
+  runeSafeUpgrade: Math.max(...firstRune.upgrades.filter((u) => u.chance >= 100).map((u) => u.to)),
+  runePerFail: firstRune.upgrades.at(-1)?.perFail ?? 0,
   minWeeks: Math.ceil(membership.totalExp / membership.weeklyExpLimit),
   basicTickets: tickets(membership.basic),
   specialTickets: tickets(membership.special),
