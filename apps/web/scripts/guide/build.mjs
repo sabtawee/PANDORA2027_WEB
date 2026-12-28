@@ -13,9 +13,10 @@
  *   - Party Bonus: <server>/conf/battle/party.conf + inter_athena.conf, icon from the client
  *   - Party PvP: <server>/npc/addon/systems/party_pvp3.txt (settings in OnInit) + conf/battle/party.conf, icon from the client
  *   - pictures: <server>/web_ui/cardcol/img and the GRF files of the client (named in DATA.INI)
- * Writes src/modules/guide/data.json and public/guide/** (commit both).
+ *   - item details: descriptions from the client (Thai: <server>/client_patch/client_20261216/iteminfo/itemInfo_TH.lua), weight, defense and slots from <server>/db/item_db.yml
+ * Writes src/modules/guide/data.json, src/modules/guide/item-info.json and public/guide/** (commit all).
  */
-import { copyFileSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { parseArgs } from "node:util";
@@ -89,14 +90,20 @@ async function savePicture(bmp, file) {
   await sharp(out, { raw: { width: w, height: h, channels: 4 } }).toFile(file);
 }
 
-const itemText = ["SystemEN/itemInfo_C.lua", "SystemEN/LuaFiles514/itemInfo.lua"].map((f) => readFileSync(path.join(args.client, f), "latin1"));
+const itemText = ["SystemEN/itemInfo_C.lua", "SystemEN/LuaFiles514/itemInfo.lua"].map((f) => new TextDecoder("windows-874").decode(readFileSync(path.join(args.client, f))));
+/** Picture names are CP949, the other texts Thai: back to the raw bytes, as the GRF lists them */
+const thai = new Map(Array.from({ length: 256 }, (_, i) => [new TextDecoder("windows-874").decode(Uint8Array.of(i)), String.fromCharCode(i)]));
+const textBytes = (s) => s?.replace(/[^\x00-\x7f]/g, (c) => thai.get(c) ?? c);
 function clientItem(id) {
   for (const s of itemText) {
     const m = new RegExp(`^\\s*\\[${id}\\]\\s*=\\s*\\{`, "m").exec(s);
     if (!m) continue;
-    const part = s.slice(m.index, m.index + 6000);
+    const part = s.slice(m.index, m.index + 8000);
     const field = (k) => new RegExp(`[^n]${k}\\s*=\\s*"([^"]*)"`).exec(part)?.[1];
-    return { name: field("identifiedDisplayName"), res: field("identifiedResourceName") };
+    // The list of text lines, a "}" inside a line does not end it
+    const lines = /[^n]identifiedDescriptionName\s*=\s*\{((?:\s*"(?:[^"\\]|\\.)*"\s*,?|\s*--[^\n]*)*)\s*\}/.exec(part)?.[1] ?? "";
+    const desc = [...lines.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((x) => x[1].replace(/\\(.)/g, "$1").replace(/[\x80-\x9f]/g, ""));
+    return { name: field("identifiedDisplayName"), res: textBytes(field("identifiedResourceName")), desc };
   }
   return null;
 }
@@ -336,10 +343,41 @@ for (const [name, id] of [["laphine", laphine.stones[0].item], ["reform", reform
 }
 
 const sets = live.sets;
+
+// Item details for the tooltip. The client texts carry renewal numbers, the server decides weight and defense.
+const serverItems = new Map();
+(function load(rel) {
+  const file = path.join(args.server, rel);
+  if (!existsSync(file)) return;
+  const doc = yaml.load(readFileSync(file, "latin1"));
+  for (const x of doc?.Body ?? []) serverItems.set(x.Id, { ...serverItems.get(x.Id), ...x });
+  for (const i of doc?.Footer?.Imports ?? []) if (!i.Mode || i.Mode === "Prerenewal") load(i.Path);
+})("db/item_db.yml");
+const itemInfo = {};
+// Thai texts of the same lines, made by <server>/client_patch/client_20261216/tools/gen_iteminfo.js
+const thaiDesc = new Map();
+for (const m of new TextDecoder("windows-874").decode(readFileSync(path.join(args.server, "client_patch/client_20261216/iteminfo/itemInfo_TH.lua"))).matchAll(/^\[(\d+)\]=\{(.*)\},$/gm))
+  thaiDesc.set(Number(m[1]), [...m[2].matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((x) => x[1].replace(/\\(.)/g, "$1")));
+const setStat = (line, label, value) => line.replace(new RegExp(`^((?:\\^[0-9a-f]{6})*${label}\\s*:\\s*(?:\\^[0-9a-f]{6})*\\s*)[\\d.]+`, "i"), `$1${value}`);
+for (const id of new Set([...Object.keys(items).map(Number), ...sets.flatMap((s) => s.cards.map((c) => c.id))])) {
+  const it = clientItem(id), db = serverItems.get(id);
+  if (!it?.desc.length || !db) {
+    console.warn(`item ${id}: no details`);
+    continue;
+  }
+  itemInfo[id] = {
+    name: it.name,
+    slots: db.Slots ?? 0,
+    image: items[id] ? items[id].image && `items/${items[id].image}` : `cards/${id}.jpg`,
+    desc: it.desc.map((l) => setStat(setStat(l, "Weight", (db.Weight ?? 0) / 10), "Defense", db.Defense ?? 0)),
+    ...(thaiDesc.has(id) && { th: thaiDesc.get(id) }),
+  };
+}
 for (const s of sets) for (const c of s.cards) {
   const from = path.join(args.server, "web_ui/cardcol/img", `${c.id}.jpg`);
   if (statSync(from, { throwIfNoEntry: false })) copyFileSync(from, path.join(pub, "cards", `${c.id}.jpg`));
   else console.warn(`card ${c.id}: no picture`);
 }
 writeFileSync(path.join(web, "src/modules/guide/data.json"), JSON.stringify({ sets, membership, runes, grade, laphine, reform, party, pvp, items }, null, 1) + "\n");
+writeFileSync(path.join(web, "src/modules/guide/item-info.json"), JSON.stringify(itemInfo, null, 1) + "\n");
 console.log(`guide: ${sets.length} card sets, ${Object.values(membership.missions).flat().length} missions, ${runes.length} rune sets, ${Object.keys(items).length} items`);

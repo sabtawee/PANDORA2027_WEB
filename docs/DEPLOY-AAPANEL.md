@@ -97,6 +97,27 @@ location / {
 `X-Forwarded-For` / `X-Real-IP` จำเป็น — ระบบ anti-fraud, audit log และ `SYNC_IP_ALLOWLIST` อ่าน IP จาก header เหล่านี้
 (ถ้าใช้ Cloudflare proxy จะใช้ `CF-Connecting-IP` ให้อัตโนมัติ)
 
+## 6.4 ไฟล์แพตช์เกม (Pandora Patcher)
+
+ผู้เล่นโหลดแพตช์จาก `https://<โดเมน>/patch/` ซึ่ง nginx ส่งจากโฟลเดอร์ `/www/wwwroot/pandora-patch` ตรงๆ ไม่ผ่านเว็บ
+ใส่ในไฟล์ config ของเว็บ (aaPanel → Website → Config) เหนือบรรทัด `location` อื่นๆ แล้วกด Save:
+
+```nginx
+location ^~ /patch/ {
+    alias /www/wwwroot/pandora-patch/;
+    default_type application/octet-stream;
+    autoindex off;
+}
+location = /patch/latest.txt {
+    alias /www/wwwroot/pandora-patch/latest.txt;
+    default_type text/plain;
+    add_header Cache-Control "no-store";
+}
+```
+
+ออกแพตช์จากเครื่อง dev ด้วย `client_patch/client_20261216/tools/patch.js` ใน repo ของเซิร์ฟเวอร์ (`make` แล้ว `upload`)
+ข่าวในหน้าต่าง Patcher มาจาก `/api/patcher/news` (3 ข่าวล่าสุดที่เผยแพร่แล้ว)
+
 ## 6.5 ข้อมูลไอเทม + มอนสเตอร์ + รูป (หน้า "ดูไอเทม" ของตัวละคร และ /database)
 
 ชื่อ คำอธิบาย รูปไอเทม และฐานข้อมูลมอนสเตอร์ (ค่าสถานะ, % ดรอปตามเรทเซิร์ฟ, แมพที่เกิด, รูป sprite)
@@ -104,7 +125,7 @@ location / {
 ให้รันบนเครื่องที่มีทั้งสองโฟลเดอร์ (เช่นเครื่อง dev):
 
 ```bash
-npm run items:build -w web -- --server D:/Github/PANDORA2027_SV --client D:/RO/Game_20261112 --out ./item-assets
+npm run items:build -w web -- --server D:/Github/PANDORA2027_SV --client D:/RO/RO-FREE-2026-12-16/RO-FREE-2026-12-16/Client --out ./item-assets
 npm run mobs:build -w web -- --server D:/Github/PANDORA2027_SV --client D:/RO/Game_20261112 --out ./item-assets
 ```
 

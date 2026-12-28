@@ -21,7 +21,7 @@ function Cost({ title, list, zeny }: { title: string; list: GuideCost[]; zeny?: 
       <p className="mt-4 text-sm text-muted">{title}</p>
       <ul className="mt-1 space-y-2 text-sm">
         {list.map((c) => (
-          <li key={c.item} className="flex items-center gap-3">
+          <li key={c.item} data-item={c.item} tabIndex={0} className="flex w-fit items-center gap-3">
             <ItemPicture id={c.item} size={32} />
             {guideItem(c.item).name} × {c.amount}
           </li>
@@ -67,7 +67,7 @@ export default async function ItemReformGuide({ params }: PageProps<"/[locale]/g
         <ul className="grid gap-4 lg:grid-cols-3">
           {reformHammers.map((h) => (
             <li key={h.item} className="panel p-5">
-              <div className="flex items-center gap-3">
+              <div data-item={h.item} tabIndex={0} className="flex w-fit items-center gap-3">
                 <ItemPicture id={h.item} />
                 <h3 className="font-medium text-gold-bright">{guideItem(h.item).name}</h3>
               </div>
@@ -89,7 +89,7 @@ export default async function ItemReformGuide({ params }: PageProps<"/[locale]/g
                 </h3>
                 <ul className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
                   {list.map((x) => (
-                    <li key={x.item} className="flex items-center gap-3">
+                    <li key={x.item} data-item={x.item} tabIndex={0} className="flex items-center gap-3">
                       <ItemPicture id={x.item} size={40} />
                       <span className="min-w-0">
                         {guideItem(x.item).name}

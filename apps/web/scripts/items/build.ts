@@ -1,13 +1,13 @@
 /**
  * Builds the item catalog + icons the web shows for character items.
  *
- *   npm run items:build -w web -- --server D:/Github/PANDORA2027_SV --client D:/RO/Game_20261112 --out ./item-assets
+ *   npm run items:build -w web -- --server D:/Github/PANDORA2027_SV --client D:/RO/RO-FREE-2026-12-16/RO-FREE-2026-12-16/Client --out ./item-assets
  *   (add --no-images to refresh only names/stats and keep the pictures already in --out)
  *
  * Reads:
  *   - rAthena item_db YAML (follows Footer.Imports from db/item_db.yml; pre-renewal or renewal as the server is built)
- *   - client System/itemInfo*.lub(display names, descriptions, resource names)
- *   - client private.grf + data.grf (icons and collection images; private.grf wins)
+ *   - client SystemEN/LuaFiles514/itemInfo.lua + itemInfo_C.lua + itemInfo_TH.lua (Thai descriptions), or System/itemInfo*.lub of older clients
+ *   - client GRFs in the order of DATA.INI (icons and collection images; the first one wins)
  * Writes to --out (upload this folder to ITEM_ASSET_DIR on the server):
  *   items/<shard>.json   item info, 1000 ids per shard
  *   icon/<key>.png       small inventory icon
@@ -91,6 +91,8 @@ interface ClientItem {
   /** latin1 string holding raw CP949 bytes */
   res?: string;
   desc: string[];
+  /** Thai description (latin1 string holding raw CP874 bytes) */
+  th?: string[];
   slots?: number;
   costume?: boolean;
 }
@@ -172,7 +174,26 @@ function parseLuaTable(src: string, start: number): LuaTable {
   return table();
 }
 
-function loadItemInfo(): Map<number, ClientItem> {
+/** "name = {...}" of a Lua file of the client, or null. */
+function luaTable(rel: string, name: string): LuaTable | null {
+  const file = path.join(CLIENT, rel);
+  if (!existsSync(file)) return null;
+  const text = readFileSync(file).toString("latin1");
+  const start = text.search(new RegExp(`^(?:local\\s+)?${name}\\s*=\\s*\\{`, "m"));
+  return start < 0 ? null : parseLuaTable(text, text.indexOf("{", start));
+}
+
+/** Clients from 2026-12 on: SystemEN/itemInfo.lua merges several files, so they are merged the same way here. */
+function loadItemTable(): LuaTable {
+  const main = luaTable("SystemEN/LuaFiles514/itemInfo.lua", "tbl");
+  if (!main) return loadOldItemTable();
+  console.log("itemInfo: SystemEN/LuaFiles514/itemInfo.lua");
+  for (const [id, v] of luaTable("SystemEN/itemInfo_C.lua", "tbl_custom")?.keyed ?? []) if (!main.keyed.has(id)) main.keyed.set(id, v);
+  for (const [id, v] of luaTable("SystemEN/itemInfo_C.lua", "tbl_override")?.keyed ?? []) main.keyed.set(id, v);
+  return main;
+}
+
+function loadOldItemTable(): LuaTable {
   const candidates = ["System/itemInfo_true.lub", "System/itemInfo.lub", "System/itemInfo.lua", "SystemEN/itemInfo_true.lub", "SystemEN/itemInfo.lua"];
   const file = candidates.map((c) => path.join(CLIENT, c)).find((f) => existsSync(f) && readFileSync(f).subarray(0, 4).toString("latin1") !== "\x1bLua");
   if (!file) throw new Error("No readable (text) itemInfo found in the client folder");
@@ -180,8 +201,13 @@ function loadItemInfo(): Map<number, ClientItem> {
   const text = readFileSync(file).toString("latin1");
   const start = text.search(/\btbl\s*=\s*\{/);
   if (start < 0) throw new Error(`${file}: no "tbl = {" found`);
-  const tbl = parseLuaTable(text, text.indexOf("{", start));
+  return parseLuaTable(text, text.indexOf("{", start));
+}
 
+function loadItemInfo(): Map<number, ClientItem> {
+  const tbl = loadItemTable();
+  const thai = luaTable("SystemEN/itemInfo_TH.lua", "th");
+  const lines = (v: LuaValue | undefined) => (typeof v === "object" ? v.list.filter((l): l is string => typeof l === "string") : []);
   const out = new Map<number, ClientItem>();
   const s = (t: LuaTable, k: string) => (typeof t.keyed.get(k) === "string" ? (t.keyed.get(k) as string) : undefined);
   for (const [id, v] of tbl.keyed) {
@@ -192,7 +218,8 @@ function loadItemInfo(): Map<number, ClientItem> {
       name: s(v, "identifiedDisplayName"),
       unName: s(v, "unidentifiedDisplayName"),
       res: s(v, "identifiedResourceName"),
-      desc: typeof desc === "object" ? desc.list.filter((l): l is string => typeof l === "string") : [],
+      desc: lines(desc),
+      th: thai?.keyed.has(id) ? lines(thai.keyed.get(id)) : undefined,
       slots: typeof slots === "number" ? slots : undefined,
       costume: v.keyed.get("costume") === true,
     });
@@ -221,6 +248,7 @@ export interface ItemInfoJson {
   loc?: string[];
   costume?: boolean;
   desc?: string[];
+  th?: string[];
   icon?: string;
   big?: string;
 }
@@ -250,12 +278,17 @@ async function main() {
   const decode = new TextDecoder("euc-kr");
   const text = (s: string | undefined) => (s === undefined ? undefined : decode.decode(Buffer.from(s, "latin1")));
 
-  rmSync(path.join(OUT, "items"), { recursive: true, force: true });
-  for (const d of ["items", "icon", "collection"]) mkdirSync(path.join(OUT, d), { recursive: true });
+  const thaiDecoder = new TextDecoder("windows-874");
+  const thaiText = (s: string) => thaiDecoder.decode(Buffer.from(s, "latin1"));
+  const ini = path.join(CLIENT, "DATA.INI");
+  const grfNames = existsSync(ini) ? [...readFileSync(ini, "latin1").matchAll(/^\s*\d+\s*=\s*(.+?)\s*$/gm)].map((m) => m[1]) : ["private.grf", "data.grf"];
 
   const grfs = args["no-images"]
     ? null
-    : new GrfSet(["private.grf", "data.grf"].map((f) => path.join(CLIENT, f)).filter(existsSync).map((f) => new Grf(f)));
+    : new GrfSet(grfNames.map((f) => path.join(CLIENT, f)).filter(existsSync).map((f) => new Grf(f)));
+
+  rmSync(path.join(OUT, "items"), { recursive: true, force: true });
+  for (const d of ["items", "icon", "collection"]) mkdirSync(path.join(OUT, d), { recursive: true });
 
   const done = new Map<string, { icon: boolean; big: boolean }>();
   const shards = new Map<number, Record<number, ItemInfoJson>>();
@@ -283,6 +316,7 @@ async function main() {
       loc: s.Locations ? Object.keys(s.Locations).filter((k) => s.Locations![k]) : undefined,
       costume: c?.costume || undefined,
       desc: c?.desc.length ? c.desc.map((l) => text(l)!) : undefined,
+      th: c?.th?.length ? c.th.map(thaiText) : undefined,
     };
 
     if (c?.res) {

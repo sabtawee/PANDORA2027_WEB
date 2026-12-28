@@ -1,5 +1,5 @@
 /**
- * Minimal read-only GRF (0x200) reader for the item build script.
+ * Minimal read-only GRF (0x200 / 0x300) reader for the item build script.
  * File names are kept as latin1 strings so the raw CP949 bytes survive
  * untouched and can be matched against itemInfo resource names.
  */
@@ -30,18 +30,19 @@ export class Grf {
   constructor(readonly path: string) {
     this.fd = openSync(path, "r");
     const h = this.read(0, HEADER);
-    if (h.toString("latin1", 0, 15) !== "Master of Magic") throw new Error(`${path}: not a GRF`);
-    const tableOffset = h.readUInt32LE(30);
-    const seed = h.readUInt32LE(34);
-    const count = h.readUInt32LE(38) - seed - 7;
+    if (!["Master of Magic", "Event Horizon"].some((m) => h.toString("latin1", 0, m.length) === m)) throw new Error(`${path}: not a GRF`);
     const version = h.readUInt32LE(42);
-    if (version !== 0x200) throw new Error(`${path}: GRF version 0x${version.toString(16)} not supported (only 0x200)`);
+    if (version !== 0x200 && version !== 0x300) throw new Error(`${path}: GRF version 0x${version.toString(16)} not supported (only 0x200 and 0x300)`);
+    // 0x300: 64-bit offsets, and 4 more bytes in front of the file table
+    const v3 = version === 0x300;
+    const tableOffset = v3 ? Number(h.readBigUInt64LE(30)) : h.readUInt32LE(30);
 
-    const th = this.read(HEADER + tableOffset, 8);
-    const table = inflateSync(this.read(HEADER + tableOffset + 8, th.readUInt32LE(0)));
+    const th = this.read(HEADER + tableOffset, 12);
+    const table = inflateSync(this.read(HEADER + tableOffset + (v3 ? 12 : 8), th.readUInt32LE(v3 ? 4 : 0)));
     let p = 0;
-    for (let i = 0; i < count && p < table.length; i++) {
+    while (p < table.length) {
       const end = table.indexOf(0, p);
+      if (end < 0) break;
       const name = grfKey(table.toString("latin1", p, end));
       p = end + 1;
       const e: GrfEntry = {
@@ -50,9 +51,9 @@ export class Grf {
         alignedSize: table.readUInt32LE(p + 4),
         size: table.readUInt32LE(p + 8),
         flags: table[p + 12],
-        offset: table.readUInt32LE(p + 13),
+        offset: v3 ? Number(table.readBigUInt64LE(p + 13)) : table.readUInt32LE(p + 13),
       };
-      p += 17;
+      p += v3 ? 21 : 17;
       if (e.flags & FLAG_FILE) this.entries.set(name, e);
     }
   }

@@ -62,7 +62,7 @@ export default async function EnchantGradeGuide({ params }: PageProps<"/[locale]
               </h3>
               <ul className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {list.map((x) => (
-                  <li key={x.item} className="flex items-center gap-3">
+                  <li key={x.item} data-item={x.item} tabIndex={0} className="flex items-center gap-3">
                     <ItemPicture id={x.item} size={40} />
                     <span className="min-w-0">
                       {guideItem(x.item).name}
@@ -112,7 +112,7 @@ export default async function EnchantGradeGuide({ params }: PageProps<"/[locale]
       <Section title={t.materials} note={t.materialsNote}>
         <ul className="mb-5 flex flex-wrap gap-x-6 gap-y-3 text-sm">
           {[...ores, grades[0].catalyst.item].map((id) => (
-            <li key={id} className="flex items-center gap-3">
+            <li key={id} data-item={id} tabIndex={0} className="flex items-center gap-3">
               <ItemPicture id={id} size={40} />
               {guideItem(id).name}
             </li>

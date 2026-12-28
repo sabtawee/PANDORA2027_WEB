@@ -32,12 +32,12 @@ export default async function KafraMembershipGuide({ params }: PageProps<"/[loca
     if (!r) return <span className="text-faint">–</span>;
     const inside = boxContent(r.item);
     return (
-      <span className="flex items-center gap-3">
+      <span data-item={r.item} tabIndex={0} className="flex w-fit items-center gap-3">
         <ItemPicture id={r.item} size={36} />
         <span>
           {guideItem(r.item).name} <span className="whitespace-nowrap text-gold">× {r.amount}</span>
           {inside && (
-            <span className="block text-xs text-muted">
+            <span data-item={inside} tabIndex={0} className="block text-xs text-muted">
               {t.inside} {guideItem(inside).name}
             </span>
           )}
@@ -127,7 +127,7 @@ export default async function KafraMembershipGuide({ params }: PageProps<"/[loca
       <Section title={t.shop} note={t.shopNote}>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {km.shop.map((s) => (
-            <li key={s.item} className="panel flex items-center gap-4 p-3">
+            <li key={s.item} data-item={s.item} tabIndex={0} className="panel flex items-center gap-4 p-3">
               <ItemPicture id={s.item} size={76} />
               <div className="min-w-0 text-sm">
                 <p>{guideItem(s.item).name}</p>

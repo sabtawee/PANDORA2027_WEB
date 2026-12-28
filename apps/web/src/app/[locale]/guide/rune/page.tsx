@@ -18,7 +18,7 @@ function Cost({ list }: { list: GuideCost[] }) {
     <ul className="space-y-1.5">
       {list.map((c) => (
         <li key={c.item}>
-          <Link href={`/database/items/${c.item}`} prefetch={false} className="flex items-center gap-2 text-sm text-muted hover:text-gold-bright">
+          <Link href={`/database/items/${c.item}`} prefetch={false} data-item={c.item} className="flex w-fit items-center gap-2 text-sm text-muted hover:text-gold-bright">
             <ItemPicture id={c.item} size={28} />
             <span>
               {guideItem(c.item).name} <span className="whitespace-nowrap text-gold">× {c.amount}</span>
@@ -136,7 +136,7 @@ export default async function RuneGuide({ params }: PageProps<"/[locale]/guide/r
                     const item = s.rewards.find((x) => x.slot === LAST_REWARD)?.item;
                     return (
                       item && (
-                        <li key={s.id} className="flex items-center gap-3">
+                        <li key={s.id} data-item={item} tabIndex={0} className="flex items-center gap-3">
                           <ItemPicture id={item} size={48} />
                           <span>
                             {guideItem(item).name}
@@ -148,7 +148,7 @@ export default async function RuneGuide({ params }: PageProps<"/[locale]/guide/r
                   })}
                 </ul>
               ) : (
-                <span className="flex items-center gap-3">
+                <span data-item={r.item} tabIndex={0} className="flex w-fit items-center gap-3">
                   <ItemPicture id={r.item} size={36} />
                   {guideItem(r.item).name}
                 </span>

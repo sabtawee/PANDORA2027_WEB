@@ -35,7 +35,7 @@ export function CardSets({ sets, labels }: { sets: GuideSet[]; labels: Labels })
             <ul className="mt-4 grid flex-1 grid-cols-5 gap-2">
               {s.cards.map((c) => (
                 <li key={c.id}>
-                  <Link href={`/database/items/${c.id}`} prefetch={false} className="group block text-center">
+                  <Link href={`/database/items/${c.id}`} prefetch={false} data-item={c.id} className="group block text-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={`/guide/cards/${c.id}.jpg`} alt="" width={180} height={240} loading="lazy" className="w-full rounded border border-line group-hover:border-gold" />
                     <span className="mt-1.5 block text-xs leading-snug text-muted group-hover:text-gold-bright">{c.name.replace(/ Card$/, "")}</span>

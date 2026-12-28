@@ -28,6 +28,8 @@ export interface ItemInfo {
   loc?: string[];
   costume?: boolean;
   desc?: string[];
+  /** Thai description */
+  th?: string[];
   icon?: string;
   big?: string;
 }

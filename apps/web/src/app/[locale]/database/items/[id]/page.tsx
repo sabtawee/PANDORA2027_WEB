@@ -27,6 +27,7 @@ export default async function ItemPage({ params }: PageProps<"/[locale]/database
   const id = /^\d{1,7}$/.test(rawId) ? Number(rawId) : null;
   const item = enabled && id !== null ? ((await getItemInfos([id])).get(id) ?? null) : null;
   if (enabled && !item) notFound();
+  const desc = (locale === "th" && item?.th) || item?.desc;
   const droppedBy = item && id !== null ? await getDroppedBy(id) : [];
   const nf = new Intl.NumberFormat(locale === "th" ? "th-TH" : "en-US", { maximumFractionDigits: 1 });
 
@@ -86,8 +87,8 @@ export default async function ItemPage({ params }: PageProps<"/[locale]/database
                   />
                 )}
                 <div className="text-sm leading-relaxed">
-                  {item.desc?.length ? (
-                    item.desc.map((line, i) => (
+                  {desc?.length ? (
+                    desc.map((line, i) => (
                       <p key={i} className="min-h-[1em]">
                         <ColoredLine line={line} />
                       </p>

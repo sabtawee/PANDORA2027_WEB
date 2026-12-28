@@ -53,7 +53,7 @@ export default async function LaphineUpgradeGuide({ params }: PageProps<"/[local
         <ul className="grid gap-4 lg:grid-cols-3">
           {laphineStones.map((s) => (
             <li key={s.item} className="panel p-5">
-              <div className="flex items-center gap-3">
+              <div data-item={s.item} tabIndex={0} className="flex w-fit items-center gap-3">
                 <ItemPicture id={s.item} />
                 <h3 className="font-medium text-gold-bright">{guideItem(s.item).name}</h3>
               </div>
@@ -62,7 +62,7 @@ export default async function LaphineUpgradeGuide({ params }: PageProps<"/[local
               <p className="mt-4 text-sm text-muted">{t.cost}</p>
               <ul className="mt-1 space-y-2 text-sm">
                 {s.cost.map((c) => (
-                  <li key={c.item} className="flex items-center gap-3">
+                  <li key={c.item} data-item={c.item} tabIndex={0} className="flex w-fit items-center gap-3">
                     <ItemPicture id={c.item} size={32} />
                     {guideItem(c.item).name} × {c.amount}
                   </li>
