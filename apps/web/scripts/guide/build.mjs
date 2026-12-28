@@ -14,7 +14,8 @@
  *   - Party PvP: <server>/npc/addon/systems/party_pvp3.txt (settings in OnInit) + conf/battle/party.conf, icon from the client
  *   - pictures: <server>/web_ui/cardcol/img and the GRF files of the client (named in DATA.INI)
  *   - item details: descriptions from the client (Thai: <server>/client_patch/client_20261216/iteminfo/itemInfo_TH.lua), weight, defense and slots from <server>/db/item_db.yml
- * Writes src/modules/guide/data.json, src/modules/guide/item-info.json and public/guide/** (commit all).
+ *   - Second job quests: questions and answers from <server>/npc/jobs/2-1 (job-quiz.mjs)
+ * Writes src/modules/guide/data.json, src/modules/guide/job-quiz.json, src/modules/guide/item-info.json and public/guide/** (commit all).
  */
 import { copyFileSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -23,6 +24,7 @@ import { parseArgs } from "node:util";
 import { inflateSync } from "node:zlib";
 import sharp from "sharp";
 import yaml from "js-yaml";
+import { jobQuiz } from "./job-quiz.mjs";
 
 const { values: args } = parseArgs({
   options: { server: { type: "string" }, client: { type: "string" }, cards: { type: "string", default: "http://127.0.0.1:8888" } },
@@ -309,8 +311,26 @@ for (const [file, n] of [["party", 44], ["pvp", 50]]) {
   await sharp(rgba, { raw: { width: 32, height: 32, channels: 4 } }).png().toFile(path.join(pub, "ui", `${file}.png`));
 }
 
+// Items of the job change guides. The quest facts themselves are kept by hand in job-change.json and job-change-2.json
+const job = JSON.parse(readFileSync(path.join(web, "src/modules/guide/job-change.json"), "utf8"));
+const job2 = JSON.parse(readFileSync(path.join(web, "src/modules/guide/job-change-2.json"), "utf8"));
+// Icons: head of the Novice on the left of the artwork, and of the Knight behind
+const novice = sharp(path.join(web, "public/classes/novice.png"));
+const art = await novice.metadata();
+await novice.extract({ left: 0, top: Math.round(art.height * 0.13), width: Math.round(art.width * 0.41), height: Math.round(art.width * 0.41) }).resize(86, 86).png().toFile(path.join(pub, "ui", "job.png"));
+const knight = path.join(web, "public/classes/knight.png");
+const { width: kw } = await sharp(knight).metadata();
+await sharp(knight).extract({ left: Math.round(kw * 0.39), top: 0, width: Math.round(kw * 0.27), height: Math.round(kw * 0.27) }).resize(86, 86).png().toFile(path.join(pub, "ui", "job2.png"));
+const jobItems = [
+  ...job.archer.trunks.map((x) => x.item), job.archer.bow, job.archer.arrow, job.mage.tube,
+  ...job.mage.solutions.flatMap((s) => [s.item, ...s.cost.map(([id]) => id), ...(s.water ? [s.water] : [])]),
+  ...job.thief.mushrooms.map((x) => x.item), job.merchant.ticket,
+  ...Object.values(job2.gifts).flatMap((g) => [...g.quest, ...(g.better ?? [])].map(([id]) => id).concat(g.skip)),
+  ...Object.values(job2.sets).flat(2).map(([id]) => id), job2.clam, ...job2.keep,
+];
+
 const wanted = new Set([...membership.basic, ...membership.special, ...membership.shop].map((r) => r.item));
-for (const id of [984, 985, 1000, ...laphine.stones.flatMap((s) => [s.item, ...s.cost.map((c) => c.item)]), ...reform.hammers.flatMap((h) => [h.item, ...[...h.cost, ...h.weapon, ...h.armor].map((c) => c.item)]), membership.key, ...Object.values(boxes), ...Object.values(ids), ...grade.items.flatMap((g) => g.list.map((x) => x.item))]) wanted.add(id);
+for (const id of [984, 985, 1000, ...laphine.stones.flatMap((s) => [s.item, ...s.cost.map((c) => c.item)]), ...reform.hammers.flatMap((h) => [h.item, ...[...h.cost, ...h.weapon, ...h.armor].map((c) => c.item)]), membership.key, ...Object.values(boxes), ...Object.values(ids), ...grade.items.flatMap((g) => g.list.map((x) => x.item)), ...jobItems]) wanted.add(id);
 for (const id of [...wanted].sort((a, b) => a - b)) {
   const it = clientItem(id);
   let image = null;
@@ -379,5 +399,6 @@ for (const s of sets) for (const c of s.cards) {
   else console.warn(`card ${c.id}: no picture`);
 }
 writeFileSync(path.join(web, "src/modules/guide/data.json"), JSON.stringify({ sets, membership, runes, grade, laphine, reform, party, pvp, items }, null, 1) + "\n");
+writeFileSync(path.join(web, "src/modules/guide/job-quiz.json"), JSON.stringify(jobQuiz(args.server), null, 1) + "\n");
 writeFileSync(path.join(web, "src/modules/guide/item-info.json"), JSON.stringify(itemInfo, null, 1) + "\n");
 console.log(`guide: ${sets.length} card sets, ${Object.values(membership.missions).flat().length} missions, ${runes.length} rune sets, ${Object.keys(items).length} items`);

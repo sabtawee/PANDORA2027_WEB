@@ -8,6 +8,8 @@ export const revalidate = 3600;
 const PUBLIC_PATHS = [
   { path: "", priority: 1, changeFrequency: "daily" as const },
   { path: "/guide", priority: 0.7, changeFrequency: "weekly" as const },
+  { path: "/guide/job-change", priority: 0.7, changeFrequency: "weekly" as const },
+  { path: "/guide/job-change-2", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/guide/card-collection", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/guide/rune", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/guide/enchant-grade", priority: 0.7, changeFrequency: "weekly" as const },

@@ -1,4 +1,137 @@
 {
+ "505": {
+  "name": "Blue Potion",
+  "slots": 0,
+  "image": "items/505.png",
+  "desc": [
+   "A bottle of potion made from ground Blue Herbs.",
+   "_______________________",
+   "^0000CCType:^000000 Restorative",
+   "^0000CCHeal:^000000 40 ~ 60 SP",
+   "^0000CCWeight:^000000 15"
+  ],
+  "th": [
+   "ยาขวดที่ทำจากสมุนไพรน้ำเงินบด",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมฟื้นฟู",
+   "^0000CCฟื้นฟู:^000000 40 ~ 60 SP",
+   "^0000CCน้ำหนัก:^000000 15"
+  ]
+ },
+ "507": {
+  "name": "Red Herb",
+  "slots": 0,
+  "image": "items/507.png",
+  "desc": [
+   "A weak medicinal herb which heals wounds.",
+   "_______________________",
+   "^0000CCType:^000000 Restorative",
+   "^0000CCHeal:^000000 18 ~ 28 HP",
+   "^0000CCWeight:^000000 3"
+  ],
+  "th": [
+   "สมุนไพรฤทธิ์อ่อนที่ช่วยรักษาบาดแผล",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมฟื้นฟู",
+   "^0000CCฟื้นฟู:^000000 18 ~ 28 HP",
+   "^0000CCน้ำหนัก:^000000 3"
+  ]
+ },
+ "508": {
+  "name": "Yellow Herb",
+  "slots": 0,
+  "image": "items/508.png",
+  "desc": [
+   "A valuable medicinal herb which efficiently heals wounds.",
+   "_______________________",
+   "^0000CCType:^000000 Restorative",
+   "^0000CCHeal:^000000 38 ~ 58 HP",
+   "^0000CCWeight:^000000 5"
+  ],
+  "th": [
+   "สมุนไพรมีค่าที่รักษาบาดแผลได้ดี",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมฟื้นฟู",
+   "^0000CCฟื้นฟู:^000000 38 ~ 58 HP",
+   "^0000CCน้ำหนัก:^000000 5"
+  ]
+ },
+ "509": {
+  "name": "White Herb",
+  "slots": 0,
+  "image": "items/509.png",
+  "desc": [
+   "A valuable medicinal herb which greatly heals wounds.",
+   "_______________________",
+   "^0000CCType:^000000 Restorative",
+   "^0000CCHeal:^000000 75 ~ 115 HP",
+   "^0000CCWeight:^000000 7"
+  ],
+  "th": [
+   "สมุนไพรมีค่าที่รักษาบาดแผลได้ดีมาก",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมฟื้นฟู",
+   "^0000CCฟื้นฟู:^000000 75 ~ 115 HP",
+   "^0000CCน้ำหนัก:^000000 7"
+  ]
+ },
+ "511": {
+  "name": "Green Herb",
+  "slots": 0,
+  "image": "items/511.png",
+  "desc": [
+   "A precious medicinal herb that counteracts all poisons.",
+   "_______________________",
+   "^0000CCType:^000000 Restorative",
+   "^0000CCCure:^000000 Poison",
+   "^0000CCWeight:^000000 3"
+  ],
+  "th": [
+   "สมุนไพรล้ำค่าที่แก้พิษได้ทุกชนิด",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมฟื้นฟู",
+   "^0000CCรักษาสถานะ:^000000 Poison",
+   "^0000CCน้ำหนัก:^000000 3"
+  ]
+ },
+ "519": {
+  "name": "Milk",
+  "slots": 0,
+  "image": "items/519.png",
+  "desc": [
+   "Pasteurized and bottled cow milk that is chock full of bovine goodness.",
+   "_______________________",
+   "^0000CCType:^000000 Restorative",
+   "^0000CCHeal:^000000 27 ~ 37 HP",
+   "^0000CCWeight:^000000 3"
+  ],
+  "th": [
+   "นมวัวพาสเจอไรซ์บรรจุขวด เต็มไปด้วยคุณค่า",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมฟื้นฟู",
+   "^0000CCฟื้นฟู:^000000 27 ~ 37 HP",
+   "^0000CCน้ำหนัก:^000000 3"
+  ]
+ },
+ "531": {
+  "name": "Apple Juice",
+  "slots": 0,
+  "image": "items/531.png",
+  "desc": [
+   "Bottled apple juice that's easy to digest.",
+   "_______________________",
+   "^0000CCType:^000000 Restorative",
+   "^0000CCHeal:^000000 25 ~ 35 HP",
+   "^0000CCWeight:^000000 4"
+  ],
+  "th": [
+   "น้ำแอปเปิลบรรจุขวด ย่อยง่าย",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมฟื้นฟู",
+   "^0000CCฟื้นฟู:^000000 25 ~ 35 HP",
+   "^0000CCน้ำหนัก:^000000 4"
+  ]
+ },
  "601": {
   "name": "Fly Wing",
   "slots": 0,
@@ -75,6 +208,23 @@
    "^0000CCน้ำหนัก:^000000 30"
   ]
  },
+ "618": {
+  "name": "Worn Out Scroll",
+  "slots": 0,
+  "image": "items/618.png",
+  "desc": [
+   "A rolled up piece of parchment, now brittle with age, on which faded text can scarcely be read.",
+   "_______________________",
+   "^0000CCType:^000000 Usable",
+   "^0000CCWeight:^000000 2"
+  ],
+  "th": [
+   "แผ่นหนังม้วนเก่ากรอบตามวัย ตัวหนังสือจางจนแทบอ่านไม่ออก",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมใช้งาน",
+   "^0000CCน้ำหนัก:^000000 2"
+  ]
+ },
  "620": {
   "name": "Orange Juice",
   "slots": 0,
@@ -115,6 +265,103 @@
    "^0000CCน้ำหนัก:^000000 10"
   ]
  },
+ "656": {
+  "name": "Awakening Potion",
+  "slots": 0,
+  "image": "items/656.png",
+  "desc": [
+   "Potion that possesses the effect of awakening. It is a mysterious medicine that helps to increase the character's attack speed.",
+   "_______________________",
+   "^0000CCType:^000000 Stat booster",
+   "^0000CCEffect:^000000 Increases Attack Speed",
+   "^0000CCDuration:^000000 30 minutes",
+   "^0000CCWeight:^000000 15",
+   "_______________________",
+   "^0000CCRequirement:^000000",
+   "Base Level 40",
+   "All classes except Acolyte, Priest, Bard and Dancer"
+  ],
+  "th": [
+   "ยาลึกลับที่มีฤทธิ์ปลุกให้ตื่นตัว ช่วยเพิ่มความเร็วโจมตี",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมเพิ่มค่าสถานะ",
+   "^0000CCผล:^000000 เพิ่มความเร็วโจมตี",
+   "^0000CCระยะเวลา:^000000 30 นาที",
+   "^0000CCน้ำหนัก:^000000 15",
+   "_______________________",
+   "^0000CCเงื่อนไข:^000000",
+   "Base Level 40",
+   "ทุกอาชีพยกเว้น Acolyte, Priest, Bard และ Dancer"
+  ]
+ },
+ "715": {
+  "name": "Yellow Gemstone",
+  "slots": 0,
+  "image": "items/715.png",
+  "desc": [
+   "An enchanted crystal that is used in conjuction with certain magic spells. Once used, it is powerless and immediately destroyed.",
+   "_______________________",
+   "^0000CCType:^000000 Essential",
+   "^0000CCWeight:^000000 3"
+  ],
+  "th": [
+   "คริสตัลลงอาคมที่ใช้คู่กับเวทบางอย่าง ใช้แล้วจะหมดพลังและสลายทันที",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมจำเป็น",
+   "^0000CCน้ำหนัก:^000000 3"
+  ]
+ },
+ "716": {
+  "name": "Red Gemstone",
+  "slots": 0,
+  "image": "items/716.png",
+  "desc": [
+   "An enchanted crystal that is used in conjuction with certain magic spells. Once used, it is powerless and immediately destroyed.",
+   "_______________________",
+   "^0000CCType:^000000 Essential",
+   "^0000CCWeight:^000000 3"
+  ],
+  "th": [
+   "คริสตัลลงอาคมที่ใช้คู่กับเวทบางอย่าง ใช้แล้วจะหมดพลังและสลายทันที",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมจำเป็น",
+   "^0000CCน้ำหนัก:^000000 3"
+  ]
+ },
+ "717": {
+  "name": "Blue Gemstone",
+  "slots": 0,
+  "image": "items/717.png",
+  "desc": [
+   "An enchanted crystal that is used in conjuction with certain magic spells. Once used, it is powerless and immediately destroyed.",
+   "_______________________",
+   "^0000CCType:^000000 Essential",
+   "^0000CCWeight:^000000 3"
+  ],
+  "th": [
+   "คริสตัลลงอาคมที่ใช้คู่กับเวทบางอย่าง ใช้แล้วจะหมดพลังและสลายทันที",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมจำเป็น",
+   "^0000CCน้ำหนัก:^000000 3"
+  ]
+ },
+ "903": {
+  "name": "Reptile Tongue",
+  "slots": 0,
+  "image": "items/903.png",
+  "desc": [
+   "Merely a severed reptile's tongue.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "แค่ลิ้นสัตว์เลื้อยคลานที่ถูกตัดมา",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
  "905": {
   "name": "Stem",
   "slots": 0,
@@ -144,6 +391,23 @@
   ],
   "th": [
    "ไข่กบ",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "909": {
+  "name": "Jellopy",
+  "slots": 0,
+  "image": "items/909.png",
+  "desc": [
+   "A small crystallization created by some monsters.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "ผลึกเล็กๆ ที่มอนสเตอร์บางตัวสร้างขึ้น",
    "_______________________",
    "^0000CCประเภท:^000000 ของสะสม",
    "^0000CCน้ำหนัก:^000000 1"
@@ -200,6 +464,23 @@
    "^0000CCน้ำหนัก:^000000 1"
   ]
  },
+ "913": {
+  "name": "Tooth of Bat",
+  "slots": 0,
+  "image": "items/913.png",
+  "desc": [
+   "Farmiliar's sharpened tooth.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "เขี้ยวแหลมของ Familiar",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
  "914": {
   "name": "Fluff",
   "slots": 0,
@@ -212,6 +493,23 @@
   ],
   "th": [
    "ก้อนขนมอนสเตอร์ที่ใช้ทำด้ายและผ้าได้",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "919": {
+  "name": "Animal Skin",
+  "slots": 0,
+  "image": "items/919.png",
+  "desc": [
+   "Animal hide that can be used in making clothes, coverings or beddings.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "หนังสัตว์ที่ใช้ทำเสื้อผ้า ผ้าคลุม หรือเครื่องนอนได้",
    "_______________________",
    "^0000CCประเภท:^000000 ของสะสม",
    "^0000CCน้ำหนัก:^000000 1"
@@ -248,6 +546,23 @@
   ],
   "th": [
    "จะงอยปากนก เก็บไว้ใช้ดีกว่าทิ้งเปล่า",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "930": {
+  "name": "Rotten Bandage",
+  "slots": 0,
+  "image": "items/930.png",
+  "desc": [
+   "Old, dirty bandage that's so soiled, it's almost worthless.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "ผ้าพันแผลเก่าสกปรกจนแทบไม่มีค่า",
    "_______________________",
    "^0000CCประเภท:^000000 ของสะสม",
    "^0000CCน้ำหนัก:^000000 1"
@@ -304,6 +619,40 @@
    "^0000CCน้ำหนัก:^000000 1"
   ]
  },
+ "937": {
+  "name": "Venom Canine",
+  "slots": 0,
+  "image": "items/937.png",
+  "desc": [
+   "A sharp, poisonous fang from a monster.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "เขี้ยวพิษแหลมคมของมอนสเตอร์",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "938": {
+  "name": "Sticky Mucus",
+  "slots": 0,
+  "image": "items/938.png",
+  "desc": [
+   "Mysteriously sticky liquid.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "ของเหลวเหนียวปริศนา",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
  "941": {
   "name": "Nose Ring",
   "slots": 0,
@@ -316,6 +665,74 @@
   ],
   "th": [
    "ห่วงที่ใส่จมูกวัวเพื่อให้จูงง่ายขึ้น",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "942": {
+  "name": "Yoyo Tail",
+  "slots": 0,
+  "image": "items/942.png",
+  "desc": [
+   "A prehensile tail from a Yoyo.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "หางที่ใช้จับยึดได้ของ Yoyo",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "946": {
+  "name": "Snail's Shell",
+  "slots": 0,
+  "image": "items/946.png",
+  "desc": [
+   "A hard, spiral shaped shell used by Snails.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "เปลือกแข็งรูปเกลียวของหอยทาก",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "948": {
+  "name": "Bear's Footskin",
+  "slots": 0,
+  "image": "items/948.png",
+  "desc": [
+   "A lazy bear's foot that supposedly has a unique flavor and the power to restore male vigor.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "อุ้งเท้าหมีขี้เกียจ ว่ากันว่ารสชาติไม่เหมือนใครและบำรุงกำลังชาย",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "950": {
+  "name": "Heart of Mermaid",
+  "slots": 0,
+  "image": "items/950.png",
+  "desc": [
+   "The heart of a mermaid.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "หัวใจนางเงือก",
    "_______________________",
    "^0000CCประเภท:^000000 ของสะสม",
    "^0000CCน้ำหนัก:^000000 1"
@@ -372,6 +789,23 @@
    "^0000CCน้ำหนัก:^000000 1"
   ]
  },
+ "961": {
+  "name": "Conch",
+  "slots": 0,
+  "image": "items/961.png",
+  "desc": [
+   "The shell of a marine mollusk.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "เปลือกหอยทะเล",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
  "964": {
   "name": "Crab Shell",
   "slots": 0,
@@ -384,6 +818,23 @@
   ],
   "th": [
    "กระดองปูแข็งกลิ่นเหม็นมาก",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "966": {
+  "name": "Clam Flesh",
+  "slots": 0,
+  "image": "items/966.png",
+  "desc": [
+   "Muscular and fatty clam tissue that can be cooked in all sorts of ways.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "เนื้อหอยแน่นมันที่นำไปปรุงได้สารพัด",
    "_______________________",
    "^0000CCประเภท:^000000 ของสะสม",
    "^0000CCน้ำหนัก:^000000 1"
@@ -480,6 +931,25 @@
    "^0000CCน้ำหนัก:^000000 5"
   ]
  },
+ "992": {
+  "name": "Wind of Verdure",
+  "slots": 0,
+  "image": "items/992.png",
+  "desc": [
+   "A lemon colored ore that contains a pale, greenish light.",
+   "Possesses the ^33CC00Wind^000000 attribute and forms the enchanted stone, ^33CC00Rough Wind^000000, when Refined.",
+   "_______________________",
+   "^0000CCType:^000000 Essential",
+   "^0000CCWeight:^000000 5"
+  ],
+  "th": [
+   "แร่สีเหลืองมะนาวที่มีแสงเขียวอ่อนข้างใน",
+   "มีธาตุ ^33CC00Wind^000000 เมื่อหลอมแล้วจะได้หินลงอาคม ^33CC00Rough Wind^000000",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมจำเป็น",
+   "^0000CCน้ำหนัก:^000000 5"
+  ]
+ },
  "993": {
   "name": "Green Live",
   "slots": 0,
@@ -550,6 +1020,108 @@
    "^0000CCน้ำหนัก:^000000 10"
   ]
  },
+ "1001": {
+  "name": "Star Dust",
+  "slots": 0,
+  "image": "items/1001.png",
+  "desc": [
+   "Stardust which can form a Star Crumb after being Refined.",
+   "_______________________",
+   "^0000CCType:^000000 Forging material",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "ละอองดาวที่หลอมเป็น Star Crumb ได้",
+   "_______________________",
+   "^0000CCประเภท:^000000 วัตถุดิบตีอาวุธ",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1002": {
+  "name": "Iron Ore",
+  "slots": 0,
+  "image": "items/1002.png",
+  "desc": [
+   "An impure ore that forms Iron after being Refined.",
+   "_______________________",
+   "^0000CCType:^000000 Forging material",
+   "^0000CCWeight:^000000 15"
+  ],
+  "th": [
+   "แร่ไม่บริสุทธิ์ที่หลอมเป็น Iron ได้",
+   "_______________________",
+   "^0000CCประเภท:^000000 วัตถุดิบตีอาวุธ",
+   "^0000CCน้ำหนัก:^000000 15"
+  ]
+ },
+ "1003": {
+  "name": "Coal",
+  "slots": 0,
+  "image": "items/1003.png",
+  "desc": [
+   "A black mineral substance that can form Steel once it is combined with Iron.",
+   "_______________________",
+   "^0000CCType:^000000 Forging material",
+   "^0000CCWeight:^000000 5"
+  ],
+  "th": [
+   "แร่สีดำที่รวมกับ Iron แล้วได้ Steel",
+   "_______________________",
+   "^0000CCประเภท:^000000 วัตถุดิบตีอาวุธ",
+   "^0000CCน้ำหนัก:^000000 5"
+  ]
+ },
+ "1005": {
+  "name": "Hammer of Blacksmith",
+  "slots": 0,
+  "image": "items/1005.png",
+  "desc": [
+   "A hammer for the Blacksmith class that is used for refining.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 80"
+  ],
+  "th": [
+   "ค้อนสำหรับ Blacksmith ที่ใช้ตีบวก",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 80"
+  ]
+ },
+ "1007": {
+  "name": "Necklace of Wisdom",
+  "slots": 0,
+  "image": "items/1007.png",
+  "desc": [
+   "A mysterious necklace that is rumored to possess the power of clairvoyance.",
+   "_______________________",
+   "^0000CCType:^000000 Essential",
+   "^0000CCWeight:^000000 4"
+  ],
+  "th": [
+   "สร้อยลึกลับที่ลือกันว่ามีพลังตาทิพย์",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมจำเป็น",
+   "^0000CCน้ำหนัก:^000000 4"
+  ]
+ },
+ "1008": {
+  "name": "Necklace of Oblivion",
+  "slots": 0,
+  "image": "items/1008.png",
+  "desc": [
+   "A necklace given from a master once one earns the honor of joining the Assassin Guild.",
+   "_______________________",
+   "^0000CCType:^000000 Essential",
+   "^0000CCWeight:^000000 10"
+  ],
+  "th": [
+   "สร้อยที่อาจารย์มอบให้เมื่อได้เกียรติเข้าร่วมกิลด์ Assassin",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมจำเป็น",
+   "^0000CCน้ำหนัก:^000000 10"
+  ]
+ },
  "1010": {
   "name": "Phracon",
   "slots": 0,
@@ -582,6 +1154,91 @@
    "_______________________",
    "^0000CCประเภท:^000000 วัตถุดิบตีอาวุธ",
    "^0000CCน้ำหนัก:^000000 20"
+  ]
+ },
+ "1019": {
+  "name": "Trunk",
+  "slots": 0,
+  "image": "items/1019.png",
+  "desc": [
+   "A woody stem from a tree that's useful for lumber.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "ลำต้นไม้ที่ใช้เป็นไม้แปรรูปได้",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1021": {
+  "name": "Dokkaebi Horn",
+  "slots": 0,
+  "image": "items/1021.png",
+  "desc": [
+   "Horns from a Dokkaebi which are rumored to bring great fortune to their owner.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "เขาของ Dokkaebi ที่ลือกันว่านำโชคใหญ่มาให้เจ้าของ",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1026": {
+  "name": "Acorn",
+  "slots": 0,
+  "image": "items/1026.png",
+  "desc": [
+   "A tough, woody shelled nut from an oak tree.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "ลูกโอ๊กเปลือกแข็ง",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1027": {
+  "name": "Porcupine Quill",
+  "slots": 0,
+  "image": "items/1027.png",
+  "desc": [
+   "Sharp, hollow quills which used to cover and protect some porcupine.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "ขนแหลมกลวงที่เคยปกป้องตัวเม่น",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1028": {
+  "name": "Mane",
+  "slots": 0,
+  "image": "items/1028.png",
+  "desc": [
+   "Bristly, tough hair cut from a wild boar.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "ขนหยาบแข็งที่ตัดจากหมูป่า",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
   ]
  },
  "1032": {
@@ -618,6 +1275,23 @@
    "^0000CCน้ำหนัก:^000000 1"
   ]
  },
+ "1040": {
+  "name": "Elder Pixie's Moustache",
+  "slots": 0,
+  "image": "items/1040.png",
+  "desc": [
+   "A moustache shaved off an old dwarf that has somehow maintained its entire shape and form.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "หนวดที่โกนจากคนแคระชรา แต่ยังคงรูปทรงเดิมไว้ได้อย่างน่าแปลก",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
  "1041": {
   "name": "Lantern",
   "slots": 0,
@@ -635,6 +1309,40 @@
    "^0000CCน้ำหนัก:^000000 1"
   ]
  },
+ "1042": {
+  "name": "Bug Leg",
+  "slots": 0,
+  "image": "items/1042.png",
+  "desc": [
+   "A hind leg that has been cut from a bug.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "ขาหลังที่ตัดจากแมลง",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1057": {
+  "name": "Moth Dust",
+  "slots": 0,
+  "image": "items/1057.png",
+  "desc": [
+   "Bottled powder from the wings of a moth.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "ผงปีกผีเสื้อกลางคืนบรรจุขวด",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
  "1059": {
   "name": "Fabric",
   "slots": 0,
@@ -647,6 +1355,227 @@
   ],
   "th": [
    "ผ้าเนื้อบางเกือบโปร่งใส",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1066": {
+  "name": "Fine-grained Trunk",
+  "slots": 0,
+  "image": "items/1066.png",
+  "desc": [
+   "A tree trunk of wood with an excellent grain.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "ท่อนไม้ลายเนื้อไม้ดีเยี่ยม",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1067": {
+  "name": "Solid Trunk",
+  "slots": 0,
+  "image": "items/1067.png",
+  "desc": [
+   "A tree trunk of wood that is nice and solid.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "ท่อนไม้เนื้อแน่นแข็งแรงดี",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1068": {
+  "name": "Barren Trunk",
+  "slots": 0,
+  "image": "items/1068.png",
+  "desc": [
+   "A tree trunk of wood that is pretty low quality.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "ท่อนไม้คุณภาพค่อนข้างต่ำ",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1069": {
+  "name": "Orange Net Mushroom",
+  "slots": 0,
+  "image": "items/1069.png",
+  "desc": [
+   "A sticky, smelly and poisonous mushroom that's commonly used in medicinal purposes.",
+   "_______________________",
+   "^0000CCType:^000000 Quest",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "เห็ดพิษเหนียวเหม็นที่มักใช้ทำยา",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมเควสต์",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1070": {
+  "name": "Orange Gooey Mushroom",
+  "slots": 0,
+  "image": "items/1070.png",
+  "desc": [
+   "A rubbery scented, gooey mushroom commonly used in medicinal purposes.",
+   "_______________________",
+   "^0000CCType:^000000 Quest",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "เห็ดเหนียวหนืดกลิ่นยางที่มักใช้ทำยา",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมเควสต์",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1071": {
+  "name": "Unknown Test Tube",
+  "slots": 0,
+  "image": "items/1071.png",
+  "desc": [
+   "A test tube that contains some sort of unidentified fluid.",
+   "_______________________",
+   "^0000CCType:^000000 Quest",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "หลอดทดลองที่บรรจุของเหลวไม่ทราบชนิด",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมเควสต์",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1073": {
+  "name": "Voucher",
+  "slots": 0,
+  "image": "items/1073.png",
+  "desc": [
+   "A delivery voucher with the serial number: 2485741",
+   "_______________________",
+   "^0000CCType:^000000 Quest",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "ใบส่งของหมายเลข: 2485741",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมเควสต์",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1085": {
+  "name": "Unknown Test Tube",
+  "slots": 0,
+  "image": "items/1085.png",
+  "desc": [
+   "A test tube that contains an unidentified substance.",
+   "_______________________",
+   "^0000CCType:^000000 Quest",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "หลอดทดลองที่บรรจุสารไม่ทราบชนิด",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมเควสต์",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1086": {
+  "name": "Unknown Test Tube",
+  "slots": 0,
+  "image": "items/1086.png",
+  "desc": [
+   "A test tube that contains an unidentified substance.",
+   "_______________________",
+   "^0000CCType:^000000 Quest",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "หลอดทดลองที่บรรจุสารไม่ทราบชนิด",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมเควสต์",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1087": {
+  "name": "Unknown Test Tube",
+  "slots": 0,
+  "image": "items/1087.png",
+  "desc": [
+   "A test tube that contains an unidentified substance.",
+   "_______________________",
+   "^0000CCType:^000000 Quest",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "หลอดทดลองที่บรรจุสารไม่ทราบชนิด",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมเควสต์",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1088": {
+  "name": "Morocc Solution",
+  "slots": 0,
+  "image": "items/1088.png",
+  "desc": [
+   "A test tube that contains Morocc solution.",
+   "_______________________",
+   "^0000CCType:^000000 Quest",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "หลอดทดลองที่บรรจุสารละลาย Morocc",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมเควสต์",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1089": {
+  "name": "Payon Solution",
+  "slots": 0,
+  "image": "items/1089.png",
+  "desc": [
+   "A test tube that contains Payon solution.",
+   "_______________________",
+   "^0000CCType:^000000 Quest",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "หลอดทดลองที่บรรจุสารละลาย Payon",
+   "_______________________",
+   "^0000CCประเภท:^000000 ไอเทมเควสต์",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "1092": {
+  "name": "Empty Test Tube",
+  "slots": 0,
+  "image": "items/1092.png",
+  "desc": [
+   "An empty test tube that can be used to contain some kind of solution.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "หลอดทดลองเปล่าที่ใช้ใส่สารละลายได้",
    "_______________________",
    "^0000CCประเภท:^000000 ของสะสม",
    "^0000CCน้ำหนัก:^000000 1"
@@ -797,6 +1726,35 @@
    "สาย Swordman"
   ]
  },
+ "1119": {
+  "name": "Tsurugi",
+  "slots": 1,
+  "image": "items/1119.png",
+  "desc": [
+   "One of the most powerful one-handed swords, the Tsurugi was favored by the Japanese samurai.",
+   "_______________________",
+   "^0000CCType:^000000 One-Handed Sword",
+   "^0000CCAttack:^000000 130",
+   "^0000CCWeight:^000000 120",
+   "^0000CCWeapon Level:^000000 3",
+   "_______________________",
+   "^0000CCRequirement:^000000",
+   "Base Level 27",
+   "Swordsman, Merchant and Thief classes"
+  ],
+  "th": [
+   "หนึ่งในดาบมือเดียวที่ทรงพลังที่สุด Tsurugi เป็นที่โปรดปรานของซามูไรญี่ปุ่น",
+   "_______________________",
+   "^0000CCประเภท:^000000 ดาบมือเดียว",
+   "^0000CCพลังโจมตี:^000000 130",
+   "^0000CCน้ำหนัก:^000000 120",
+   "^0000CCเลเวลอาวุธ:^000000 3",
+   "_______________________",
+   "^0000CCเงื่อนไข:^000000",
+   "Base Level 27",
+   "สาย Swordsman, Merchant และ Thief"
+  ]
+ },
  "1120": {
   "name": "Tsurugi",
   "slots": 2,
@@ -823,6 +1781,35 @@
    "_______________________",
    "^0000CCเงื่อนไข:^000000",
    "Base Level 27",
+   "สาย Swordsman, Merchant และ Thief"
+  ]
+ },
+ "1122": {
+  "name": "Ring Pommel Saber",
+  "slots": 2,
+  "image": "items/1122.png",
+  "desc": [
+   "A one-handed sword with an elaborately designed hilt.",
+   "_______________________",
+   "^0000CCType:^000000 One-Handed Sword",
+   "^0000CCAttack:^000000 100",
+   "^0000CCWeight:^000000 90",
+   "^0000CCWeapon Level:^000000 2",
+   "_______________________",
+   "^0000CCRequirement:^000000",
+   "Base Level 14",
+   "Swordsman, Merchant and Thief classes"
+  ],
+  "th": [
+   "ดาบมือเดียวที่ออกแบบด้ามอย่างประณีต",
+   "_______________________",
+   "^0000CCประเภท:^000000 ดาบมือเดียว",
+   "^0000CCพลังโจมตี:^000000 100",
+   "^0000CCน้ำหนัก:^000000 90",
+   "^0000CCเลเวลอาวุธ:^000000 2",
+   "_______________________",
+   "^0000CCเงื่อนไข:^000000",
+   "Base Level 14",
    "สาย Swordsman, Merchant และ Thief"
   ]
  },
@@ -1476,6 +2463,33 @@
    "สาย Swordman"
   ]
  },
+ "1201": {
+  "name": "Knife",
+  "slots": 3,
+  "image": "items/1201.png",
+  "desc": [
+   "A simple knife.",
+   "_______________________",
+   "^0000CCType:^000000 Dagger",
+   "^0000CCAttack:^000000 17",
+   "^0000CCWeight:^000000 40",
+   "^0000CCWeapon Level:^000000 1",
+   "_______________________",
+   "^0000CCRequirement:^000000",
+   "Swordsman, Magician, Archer, Merchant, Thief, Soul Linker, Ninja and Druid classes"
+  ],
+  "th": [
+   "มีดธรรมดา",
+   "_______________________",
+   "^0000CCประเภท:^000000 มีด",
+   "^0000CCพลังโจมตี:^000000 17",
+   "^0000CCน้ำหนัก:^000000 40",
+   "^0000CCเลเวลอาวุธ:^000000 1",
+   "_______________________",
+   "^0000CCเงื่อนไข:^000000",
+   "สาย Swordsman, Magician, Archer, Merchant, Thief, Soul Linker, Ninja และ Druid"
+  ]
+ },
  "1202": {
   "name": "Knife",
   "slots": 4,
@@ -1524,6 +2538,33 @@
    "^0000CCประเภท:^000000 มีด",
    "^0000CCพลังโจมตี:^000000 30",
    "^0000CCน้ำหนัก:^000000 50",
+   "^0000CCเลเวลอาวุธ:^000000 1",
+   "_______________________",
+   "^0000CCเงื่อนไข:^000000",
+   "สาย Swordsman, Magician, Archer, Merchant, Thief, Soul Linker, Ninja และ Druid"
+  ]
+ },
+ "1207": {
+  "name": "Main Gauche",
+  "slots": 3,
+  "image": "items/1207.png",
+  "desc": [
+   "A French dagger that is usually held in the left hand to parry attacks.",
+   "_______________________",
+   "^0000CCType:^000000 Dagger",
+   "^0000CCAttack:^000000 43",
+   "^0000CCWeight:^000000 60",
+   "^0000CCWeapon Level:^000000 1",
+   "_______________________",
+   "^0000CCRequirement:^000000",
+   "Swordsman, Magician, Archer, Merchant, Thief, Soul Linker, Ninja and Druid classes"
+  ],
+  "th": [
+   "มีดฝรั่งเศสที่มักถือมือซ้ายไว้ปัดการโจมตี",
+   "_______________________",
+   "^0000CCประเภท:^000000 มีด",
+   "^0000CCพลังโจมตี:^000000 43",
+   "^0000CCน้ำหนัก:^000000 60",
    "^0000CCเลเวลอาวุธ:^000000 1",
    "_______________________",
    "^0000CCเงื่อนไข:^000000",
@@ -1615,6 +2656,35 @@
    "สาย Swordsman, Magician, Archer, Merchant, Thief, Soul Linker, Ninja และ Druid"
   ]
  },
+ "1216": {
+  "name": "Stiletto",
+  "slots": 2,
+  "image": "items/1216.png",
+  "desc": [
+   "A long, thin blade that is known to be used as a concealed weapon by Assassins.",
+   "_______________________",
+   "^0000CCType:^000000 Dagger",
+   "^0000CCAttack:^000000 87",
+   "^0000CCWeight:^000000 70",
+   "^0000CCWeapon Level:^000000 2",
+   "_______________________",
+   "^0000CCRequirement:^000000",
+   "Base Level 12",
+   "Swordsman, Magician, Archer, Merchant, Thief, Soul Linker, Ninja and Druid classes"
+  ],
+  "th": [
+   "มีดใบเรียวยาว อาวุธซ่อนของเหล่า Assassin",
+   "_______________________",
+   "^0000CCประเภท:^000000 มีด",
+   "^0000CCพลังโจมตี:^000000 87",
+   "^0000CCน้ำหนัก:^000000 70",
+   "^0000CCเลเวลอาวุธ:^000000 2",
+   "_______________________",
+   "^0000CCเงื่อนไข:^000000",
+   "Base Level 12",
+   "สาย Swordsman, Magician, Archer, Merchant, Thief, Soul Linker, Ninja และ Druid"
+  ]
+ },
  "1217": {
   "name": "Stiletto",
   "slots": 3,
@@ -1642,6 +2712,35 @@
    "^0000CCเงื่อนไข:^000000",
    "Base Level 12",
    "สาย Swordsman, Magician, Archer, Merchant, Thief, Soul Linker, Ninja และ Druid"
+  ]
+ },
+ "1219": {
+  "name": "Gladius",
+  "slots": 2,
+  "image": "items/1219.png",
+  "desc": [
+   "A strong dagger that is usually crafted by traditional artisans.",
+   "_______________________",
+   "^0000CCType:^000000 Dagger",
+   "^0000CCAttack:^000000 105",
+   "^0000CCWeight:^000000 70",
+   "^0000CCWeapon Level:^000000 3",
+   "_______________________",
+   "^0000CCRequirement:^000000",
+   "Base Level 24",
+   "Swordsman, Magician, Archer, Merchant, Thief, Soul Linker and Ninja classes"
+  ],
+  "th": [
+   "มีดแข็งแกร่งที่มักทำโดยช่างฝีมือดั้งเดิม",
+   "_______________________",
+   "^0000CCประเภท:^000000 มีด",
+   "^0000CCพลังโจมตี:^000000 105",
+   "^0000CCน้ำหนัก:^000000 70",
+   "^0000CCเลเวลอาวุธ:^000000 3",
+   "_______________________",
+   "^0000CCเงื่อนไข:^000000",
+   "Base Level 24",
+   "สาย Swordsman, Magician, Archer, Merchant, Thief, Soul Linker และ Ninja"
   ]
  },
  "1220": {
@@ -1950,6 +3049,35 @@
    "สาย Swordsman, Magician, Archer, Merchant, Thief, Soul Linker และ Ninja"
   ]
  },
+ "1250": {
+  "name": "Jur",
+  "slots": 2,
+  "image": "items/1250.png",
+  "desc": [
+   "A set of Arabian style blades that are worn on the back of both hands or on the forearms.",
+   "_______________________",
+   "^0000CCType:^000000 Katar",
+   "^0000CCAttack:^000000 125",
+   "^0000CCWeight:^000000 80",
+   "^0000CCWeapon Level:^000000 2",
+   "_______________________",
+   "^0000CCRequirement:^000000",
+   "Base Level 18",
+   "Assassin classes"
+  ],
+  "th": [
+   "ชุดใบมีดแบบอาหรับ สวมที่หลังมือทั้งสองหรือท่อนแขน",
+   "_______________________",
+   "^0000CCประเภท:^000000 คาทาร์",
+   "^0000CCพลังโจมตี:^000000 125",
+   "^0000CCน้ำหนัก:^000000 80",
+   "^0000CCเลเวลอาวุธ:^000000 2",
+   "_______________________",
+   "^0000CCเงื่อนไข:^000000",
+   "Base Level 18",
+   "สาย Assassin"
+  ]
+ },
  "1251": {
   "name": "Jur",
   "slots": 3,
@@ -1979,6 +3107,39 @@
    "สาย Assassin"
   ]
  },
+ "1252": {
+  "name": "Katar",
+  "slots": 1,
+  "image": "items/1252.png",
+  "desc": [
+   "A set of daggers in which the blades are positioned above the knuckles for use in close range combat.",
+   "_______________________",
+   "DEX +1",
+   "_______________________",
+   "^0000CCType:^000000 Katar",
+   "^0000CCAttack:^000000 148",
+   "^0000CCWeight:^000000 120",
+   "^0000CCWeapon Level:^000000 3",
+   "_______________________",
+   "^0000CCRequirement:^000000",
+   "Base Level 33",
+   "Assassin classes"
+  ],
+  "th": [
+   "ชุดมีดที่ใบอยู่เหนือสนับมือ สำหรับต่อสู้ระยะประชิด",
+   "_______________________",
+   "DEX +1",
+   "_______________________",
+   "^0000CCประเภท:^000000 คาทาร์",
+   "^0000CCพลังโจมตี:^000000 148",
+   "^0000CCน้ำหนัก:^000000 120",
+   "^0000CCเลเวลอาวุธ:^000000 3",
+   "_______________________",
+   "^0000CCเงื่อนไข:^000000",
+   "Base Level 33",
+   "สาย Assassin"
+  ]
+ },
  "1253": {
   "name": "Katar",
   "slots": 2,
@@ -2005,6 +3166,35 @@
    "^0000CCประเภท:^000000 คาทาร์",
    "^0000CCพลังโจมตี:^000000 148",
    "^0000CCน้ำหนัก:^000000 120",
+   "^0000CCเลเวลอาวุธ:^000000 3",
+   "_______________________",
+   "^0000CCเงื่อนไข:^000000",
+   "Base Level 33",
+   "สาย Assassin"
+  ]
+ },
+ "1254": {
+  "name": "Jamadhar",
+  "slots": 0,
+  "image": "items/1254.png",
+  "desc": [
+   "A specially made Katar with two blades that move like scissors to reveal a third blade from within.",
+   "_______________________",
+   "^0000CCType:^000000 Katar",
+   "^0000CCAttack:^000000 165",
+   "^0000CCWeight:^000000 150",
+   "^0000CCWeapon Level:^000000 3",
+   "_______________________",
+   "^0000CCRequirement:^000000",
+   "Base Level 33",
+   "Assassin classes"
+  ],
+  "th": [
+   "คาทาร์พิเศษ ใบสองข้างเปิดเหมือนกรรไกรเผยใบที่สามซ่อนอยู่ข้างใน",
+   "_______________________",
+   "^0000CCประเภท:^000000 คาทาร์",
+   "^0000CCพลังโจมตี:^000000 165",
+   "^0000CCน้ำหนัก:^000000 150",
    "^0000CCเลเวลอาวุธ:^000000 3",
    "_______________________",
    "^0000CCเงื่อนไข:^000000",
@@ -2319,6 +3509,35 @@
    "^0000CCประเภท:^000000 ขวานสองมือ",
    "^0000CCพลังโจมตี:^000000 155",
    "^0000CCน้ำหนัก:^000000 220",
+   "^0000CCเลเวลอาวุธ:^000000 3",
+   "_______________________",
+   "^0000CCเงื่อนไข:^000000",
+   "Base Level 30",
+   "สาย Swordsman, Merchant และ Druid"
+  ]
+ },
+ "1360": {
+  "name": "Two-Handed Axe",
+  "slots": 1,
+  "image": "items/1360.png",
+  "desc": [
+   "A Two-Handed, double bladed axe.",
+   "_______________________",
+   "^0000CCType:^000000 Two-Handed Axe",
+   "^0000CCAttack:^000000 185",
+   "^0000CCWeight:^000000 250",
+   "^0000CCWeapon Level:^000000 3",
+   "_______________________",
+   "^0000CCRequirement:^000000",
+   "Base Level 30",
+   "Swordsman, Merchant and Druid classes"
+  ],
+  "th": [
+   "ขวานสองมือใบคู่",
+   "_______________________",
+   "^0000CCประเภท:^000000 ขวานสองมือ",
+   "^0000CCพลังโจมตี:^000000 185",
+   "^0000CCน้ำหนัก:^000000 250",
    "^0000CCเลเวลอาวุธ:^000000 3",
    "_______________________",
    "^0000CCเงื่อนไข:^000000",
@@ -3184,6 +4403,35 @@
    "Acolyte"
   ]
  },
+ "1550": {
+  "name": "Book",
+  "slots": 3,
+  "image": "items/1550.png",
+  "desc": [
+   "A book that's been put together sturdily enough to be wielded as a weapon in an emergency situation.",
+   "_______________________",
+   "^0000CCType:^000000 Book",
+   "^0000CCAttack:^000000 85",
+   "^0000CCWeight:^000000 60",
+   "^0000CCWeapon Level:^000000 2",
+   "_______________________",
+   "^0000CCRequirement:^000000",
+   "Base Level 14",
+   "Priest, Sage and Star Gladiator"
+  ],
+  "th": [
+   "หนังสือที่เย็บเล่มแข็งแรงพอจะใช้เป็นอาวุธยามฉุกเฉิน",
+   "_______________________",
+   "^0000CCประเภท:^000000 หนังสือ",
+   "^0000CCพลังโจมตี:^000000 85",
+   "^0000CCน้ำหนัก:^000000 60",
+   "^0000CCเลเวลอาวุธ:^000000 2",
+   "_______________________",
+   "^0000CCเงื่อนไข:^000000",
+   "Base Level 14",
+   "Priest, Sage และ Star Gladiator"
+  ]
+ },
  "1551": {
   "name": "Bible",
   "slots": 2,
@@ -3344,6 +4592,41 @@
    "_______________________",
    "^0000CCเงื่อนไข:^000000",
    "Base Level 12",
+   "Magician, Acolyte และ Soul Linker"
+  ]
+ },
+ "1610": {
+  "name": "Arc Wand",
+  "slots": 1,
+  "image": "items/1610.png",
+  "desc": [
+   "An ornate, elegantly crafted wand that grants powerful magical energy.",
+   "_______________________",
+   "INT +3",
+   "MATK +95",
+   "_______________________",
+   "^0000CCType:^000000 One-Handed Staff",
+   "^0000CCAttack:^000000 60",
+   "^0000CCWeight:^000000 40",
+   "^0000CCWeapon Level:^000000 3",
+   "_______________________",
+   "^0000CCRequirement:^000000",
+   "Base Level 24",
+   "Magician, Acolyte and Soul Linker"
+  ],
+  "th": [
+   "ไม้กายสิทธิ์หรูหราทำอย่างประณีต มอบพลังเวทอันทรงพลัง",
+   "_______________________",
+   "INT +3",
+   "MATK +95",
+   "_______________________",
+   "^0000CCประเภท:^000000 คทามือเดียว",
+   "^0000CCพลังโจมตี:^000000 60",
+   "^0000CCน้ำหนัก:^000000 40",
+   "^0000CCเลเวลอาวุธ:^000000 3",
+   "_______________________",
+   "^0000CCเงื่อนไข:^000000",
+   "Base Level 24",
    "Magician, Acolyte และ Soul Linker"
   ]
  },
@@ -3580,6 +4863,35 @@
    "Archer, Thief และ Rogue"
   ]
  },
+ "1710": {
+  "name": "Cross Bow",
+  "slots": 2,
+  "image": "items/1710.png",
+  "desc": [
+   "A specially made bow that uses a firing mechanism to launch arrows at enemies.",
+   "_______________________",
+   "^0000CCType:^000000 Bow",
+   "^0000CCAttack:^000000 65",
+   "^0000CCWeight:^000000 90",
+   "^0000CCWeapon Level:^000000 2",
+   "_______________________",
+   "^0000CCRequirement:^000000",
+   "Base Level 18",
+   "Archer, Thief and Rogue"
+  ],
+  "th": [
+   "ธนูพิเศษที่ใช้กลไกยิงลูกธนูใส่ศัตรู",
+   "_______________________",
+   "^0000CCประเภท:^000000 ธนู",
+   "^0000CCพลังโจมตี:^000000 65",
+   "^0000CCน้ำหนัก:^000000 90",
+   "^0000CCเลเวลอาวุธ:^000000 2",
+   "_______________________",
+   "^0000CCเงื่อนไข:^000000",
+   "Base Level 18",
+   "Archer, Thief และ Rogue"
+  ]
+ },
  "1711": {
   "name": "Cross Bow",
   "slots": 3,
@@ -3606,6 +4918,39 @@
    "_______________________",
    "^0000CCเงื่อนไข:^000000",
    "Base Level 18",
+   "Archer, Thief และ Rogue"
+  ]
+ },
+ "1713": {
+  "name": "Arbalest",
+  "slots": 1,
+  "image": "items/1713.png",
+  "desc": [
+   "A powerful siege weapon that is, in essense, a huge crossbow.",
+   "_______________________",
+   "DEX +2",
+   "_______________________",
+   "^0000CCType:^000000 Bow",
+   "^0000CCAttack:^000000 90",
+   "^0000CCWeight:^000000 100",
+   "^0000CCWeapon Level:^000000 3",
+   "_______________________",
+   "^0000CCRequirement:^000000",
+   "Base Level 33",
+   "Archer, Thief and Rogue"
+  ],
+  "th": [
+   "อาวุธล้อมเมืองทรงพลัง พูดง่ายๆ คือหน้าไม้ยักษ์",
+   "_______________________",
+   "DEX +2",
+   "_______________________",
+   "^0000CCประเภท:^000000 ธนู",
+   "^0000CCพลังโจมตี:^000000 90",
+   "^0000CCน้ำหนัก:^000000 100",
+   "^0000CCเลเวลอาวุธ:^000000 3",
+   "_______________________",
+   "^0000CCเงื่อนไข:^000000",
+   "Base Level 33",
    "Archer, Thief และ Rogue"
   ]
  },
@@ -3704,6 +5049,48 @@
    "^0000CCเงื่อนไข:^000000",
    "Base Level 33",
    "Hunter"
+  ]
+ },
+ "1750": {
+  "name": "Arrow",
+  "slots": 0,
+  "image": "items/1750.png",
+  "desc": [
+   "A common arrow.",
+   "_______________________",
+   "^0000CCType:^000000 Arrow",
+   "^0000CCAttack:^000000 25",
+   "^0000CCWeight:^000000 0",
+   "^0000CCElement:^777777 Neutral"
+  ],
+  "th": [
+   "ลูกธนูธรรมดา",
+   "_______________________",
+   "^0000CCประเภท:^000000 ลูกธนู",
+   "^0000CCพลังโจมตี:^000000 25",
+   "^0000CCน้ำหนัก:^000000 0",
+   "^0000CCธาตุ:^777777 Neutral"
+  ]
+ },
+ "1751": {
+  "name": "Silver Arrow",
+  "slots": 0,
+  "image": "items/1751.png",
+  "desc": [
+   "An arrow tipped with a silver point enchanted with the power of holiness.",
+   "_______________________",
+   "^0000CCType:^000000 Arrow",
+   "^0000CCAttack:^000000 30",
+   "^0000CCWeight:^000000 0",
+   "^0000CCElement:^777777 Holy"
+  ],
+  "th": [
+   "ลูกธนูหัวเงินที่ลงอาคมด้วยพลังศักดิ์สิทธิ์",
+   "_______________________",
+   "^0000CCประเภท:^000000 ลูกธนู",
+   "^0000CCพลังโจมตี:^000000 30",
+   "^0000CCน้ำหนัก:^000000 0",
+   "^0000CCธาตุ:^777777 Holy"
   ]
  },
  "1765": {
@@ -3864,6 +5251,35 @@
    "^0000CCตำแหน่ง:^000000 บน",
    "^0000CCน้ำหนัก:^000000 10",
    "^0000CCเลเวลเกราะ:^000000 1",
+   "_______________________",
+   "^0000CCเงื่อนไข:^000000 ไม่มี"
+  ]
+ },
+ "2212": {
+  "name": "Eye Patch",
+  "slots": 0,
+  "image": "items/2212.png",
+  "desc": [
+   "A patch used to cover one eye.",
+   "_______________________",
+   "^0000CCType:^000000 Headgear",
+   "^0000CCDefense:^000000 0",
+   "^0000CCPosition:^000000 Middle",
+   "^0000CCWeight:^000000 10",
+   "^0000CCArmor Level:^000000 1",
+   "^0000CCRefineable:^000000 No",
+   "_______________________",
+   "^0000CCRequirement:^000000 None"
+  ],
+  "th": [
+   "ผ้าปิดตาข้างเดียว",
+   "_______________________",
+   "^0000CCประเภท:^000000 หมวก",
+   "^0000CCพลังป้องกัน:^000000 0",
+   "^0000CCตำแหน่ง:^000000 กลาง",
+   "^0000CCน้ำหนัก:^000000 10",
+   "^0000CCเลเวลเกราะ:^000000 1",
+   "^0000CCตีบวก:^000000 ไม่ได้",
    "_______________________",
    "^0000CCเงื่อนไข:^000000 ไม่มี"
   ]
@@ -5189,6 +6605,41 @@
    "_______________________",
    "^0000CCเงื่อนไข:^000000",
    "Base Level 40",
+   "ทุกอาชีพยกเว้น Novice"
+  ]
+ },
+ "2608": {
+  "name": "Rosary",
+  "slots": 0,
+  "image": "items/2608.png",
+  "desc": [
+   "A string of beads used to count the number of repetitions that prayers are recited.",
+   "_______________________",
+   "LUK +2",
+   "MDEF +5",
+   "_______________________",
+   "^0000CCType:^000000 Accessory",
+   "^0000CCDefense:^000000 0",
+   "^0000CCWeight:^000000 10",
+   "^0000CCArmor Level:^000000 1",
+   "_______________________",
+   "^0000CCRequirement:^000000",
+   "Base Level 20",
+   "All Jobs except Novice"
+  ],
+  "th": [
+   "สายลูกประคำสำหรับนับจำนวนบทสวด",
+   "_______________________",
+   "LUK +2",
+   "MDEF +5",
+   "_______________________",
+   "^0000CCประเภท:^000000 เครื่องประดับ",
+   "^0000CCพลังป้องกัน:^000000 0",
+   "^0000CCน้ำหนัก:^000000 10",
+   "^0000CCเลเวลเกราะ:^000000 1",
+   "_______________________",
+   "^0000CCเงื่อนไข:^000000",
+   "Base Level 20",
    "ทุกอาชีพยกเว้น Novice"
   ]
  },
@@ -8336,6 +9787,40 @@
    "^0000CCน้ำหนัก:^000000 1"
   ]
  },
+ "7031": {
+  "name": "Old Frying Pan",
+  "slots": 0,
+  "image": "items/7031.png",
+  "desc": [
+   "An old frying pan that has outlived its usefulness.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "กระทะเก่าที่หมดประโยชน์แล้ว",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "7032": {
+  "name": "Piece of Egg Shell",
+  "slots": 0,
+  "image": "items/7032.png",
+  "desc": [
+   "An eggshell fragment that protected its egg to the final, tragic end.",
+   "_______________________",
+   "^0000CCType:^000000 Collectible",
+   "^0000CCWeight:^000000 1"
+  ],
+  "th": [
+   "เศษเปลือกไข่ที่ปกป้องไข่จนวาระสุดท้ายอันน่าเศร้า",
+   "_______________________",
+   "^0000CCประเภท:^000000 ของสะสม",
+   "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
  "7054": {
   "name": "Brigan",
   "slots": 0,
@@ -8351,6 +9836,21 @@
    "_______________________",
    "^0000CCประเภท:^000000 ของสะสม",
    "^0000CCน้ำหนัก:^000000 1"
+  ]
+ },
+ "7061": {
+  "name": "Free Ticket for the Cart Service",
+  "slots": 0,
+  "image": "items/7061.png",
+  "desc": [
+   "A ticket that entitles the bearer to use the Kafra Pushcart Rental Service one time without incurring the usual fee.",
+   "_______________________",
+   "^0000CCWeight:^000000 0"
+  ],
+  "th": [
+   "ตั๋วเช่ารถเข็น Kafra ฟรีหนึ่งครั้ง",
+   "_______________________",
+   "^0000CCน้ำหนัก:^000000 0"
   ]
  },
  "19796": {

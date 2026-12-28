@@ -4572,6 +4572,34 @@
   "drop": 10
  },
  "items": {
+  "505": {
+   "name": "Blue Potion",
+   "image": "505.png"
+  },
+  "507": {
+   "name": "Red Herb",
+   "image": "507.png"
+  },
+  "508": {
+   "name": "Yellow Herb",
+   "image": "508.png"
+  },
+  "509": {
+   "name": "White Herb",
+   "image": "509.png"
+  },
+  "511": {
+   "name": "Green Herb",
+   "image": "511.png"
+  },
+  "519": {
+   "name": "Milk",
+   "image": "519.png"
+  },
+  "531": {
+   "name": "Apple Juice",
+   "image": "531.png"
+  },
   "601": {
    "name": "Fly Wing",
    "image": "601.png"
@@ -4588,6 +4616,10 @@
    "name": "Yggdrasil Seed",
    "image": "608.png"
   },
+  "618": {
+   "name": "Worn Out Scroll",
+   "image": "618.png"
+  },
   "620": {
    "name": "Orange Juice",
    "image": "620.png"
@@ -4596,6 +4628,26 @@
    "name": "Concentration Potion",
    "image": "645.png"
   },
+  "656": {
+   "name": "Awakening Potion",
+   "image": "656.png"
+  },
+  "715": {
+   "name": "Yellow Gemstone",
+   "image": "715.png"
+  },
+  "716": {
+   "name": "Red Gemstone",
+   "image": "716.png"
+  },
+  "717": {
+   "name": "Blue Gemstone",
+   "image": "717.png"
+  },
+  "903": {
+   "name": "Reptile Tongue",
+   "image": "903.png"
+  },
   "905": {
    "name": "Stem",
    "image": "905.png"
@@ -4603,6 +4655,10 @@
   "908": {
    "name": "Spawn",
    "image": "908.png"
+  },
+  "909": {
+   "name": "Jellopy",
+   "image": "909.png"
   },
   "910": {
    "name": "Garlet",
@@ -4616,9 +4672,17 @@
    "name": "Zargon",
    "image": "912.png"
   },
+  "913": {
+   "name": "Tooth of Bat",
+   "image": "913.png"
+  },
   "914": {
    "name": "Fluff",
    "image": "914.png"
+  },
+  "919": {
+   "name": "Animal Skin",
+   "image": "919.png"
   },
   "923": {
    "name": "Evil Horn",
@@ -4627,6 +4691,10 @@
   "925": {
    "name": "Bill of Birds",
    "image": "925.png"
+  },
+  "930": {
+   "name": "Rotten Bandage",
+   "image": "930.png"
   },
   "931": {
    "name": "Orc Warrior's Token",
@@ -4640,9 +4708,33 @@
    "name": "Shell",
    "image": "935.png"
   },
+  "937": {
+   "name": "Venom Canine",
+   "image": "937.png"
+  },
+  "938": {
+   "name": "Sticky Mucus",
+   "image": "938.png"
+  },
   "941": {
    "name": "Nose Ring",
    "image": "941.png"
+  },
+  "942": {
+   "name": "Yoyo Tail",
+   "image": "942.png"
+  },
+  "946": {
+   "name": "Snail's Shell",
+   "image": "946.png"
+  },
+  "948": {
+   "name": "Bear's Footskin",
+   "image": "948.png"
+  },
+  "950": {
+   "name": "Heart of Mermaid",
+   "image": "950.png"
   },
   "955": {
    "name": "Worm Peeling",
@@ -4656,9 +4748,17 @@
    "name": "Nipper",
    "image": "960.png"
   },
+  "961": {
+   "name": "Conch",
+   "image": "961.png"
+  },
   "964": {
    "name": "Crab Shell",
    "image": "964.png"
+  },
+  "966": {
+   "name": "Clam Flesh",
+   "image": "966.png"
   },
   "967": {
    "name": "Turtle Shell",
@@ -4680,6 +4780,10 @@
    "name": "Crystal Blue",
    "image": "991.png"
   },
+  "992": {
+   "name": "Wind of Verdure",
+   "image": "992.png"
+  },
   "993": {
    "name": "Green Live",
    "image": "993.png"
@@ -4696,6 +4800,30 @@
    "name": "Star Crumb",
    "image": "1000.png"
   },
+  "1001": {
+   "name": "Star Dust",
+   "image": "1001.png"
+  },
+  "1002": {
+   "name": "Iron Ore",
+   "image": "1002.png"
+  },
+  "1003": {
+   "name": "Coal",
+   "image": "1003.png"
+  },
+  "1005": {
+   "name": "Hammer of Blacksmith",
+   "image": "1005.png"
+  },
+  "1007": {
+   "name": "Necklace of Wisdom",
+   "image": "1007.png"
+  },
+  "1008": {
+   "name": "Necklace of Oblivion",
+   "image": "1008.png"
+  },
   "1010": {
    "name": "Phracon",
    "image": "1010.png"
@@ -4703,6 +4831,26 @@
   "1011": {
    "name": "Emveretarcon",
    "image": "1011.png"
+  },
+  "1019": {
+   "name": "Trunk",
+   "image": "1019.png"
+  },
+  "1021": {
+   "name": "Dokkaebi Horn",
+   "image": "1021.png"
+  },
+  "1026": {
+   "name": "Acorn",
+   "image": "1026.png"
+  },
+  "1027": {
+   "name": "Porcupine Quill",
+   "image": "1027.png"
+  },
+  "1028": {
+   "name": "Mane",
+   "image": "1028.png"
   },
   "1032": {
    "name": "Maneater Blossom",
@@ -4712,13 +4860,77 @@
    "name": "Blue Hair",
    "image": "1034.png"
   },
+  "1040": {
+   "name": "Elder Pixie's Moustache",
+   "image": "1040.png"
+  },
   "1041": {
    "name": "Lantern",
    "image": "1041.png"
   },
+  "1042": {
+   "name": "Bug Leg",
+   "image": "1042.png"
+  },
+  "1057": {
+   "name": "Moth Dust",
+   "image": "1057.png"
+  },
   "1059": {
    "name": "Fabric",
    "image": "1059.png"
+  },
+  "1066": {
+   "name": "Fine-grained Trunk",
+   "image": "1066.png"
+  },
+  "1067": {
+   "name": "Solid Trunk",
+   "image": "1067.png"
+  },
+  "1068": {
+   "name": "Barren Trunk",
+   "image": "1068.png"
+  },
+  "1069": {
+   "name": "Orange Net Mushroom",
+   "image": "1069.png"
+  },
+  "1070": {
+   "name": "Orange Gooey Mushroom",
+   "image": "1070.png"
+  },
+  "1071": {
+   "name": "Unknown Test Tube",
+   "image": "1071.png"
+  },
+  "1073": {
+   "name": "Voucher",
+   "image": "1073.png"
+  },
+  "1085": {
+   "name": "Unknown Test Tube",
+   "image": "1085.png"
+  },
+  "1086": {
+   "name": "Unknown Test Tube",
+   "image": "1086.png"
+  },
+  "1087": {
+   "name": "Unknown Test Tube",
+   "image": "1087.png"
+  },
+  "1088": {
+   "name": "Morocc Solution",
+   "image": "1088.png"
+  },
+  "1089": {
+   "name": "Payon Solution",
+   "image": "1089.png"
+  },
+  "1092": {
+   "name": "Empty Test Tube",
+   "image": "1092.png"
   },
   "1105": {
    "name": "Falchion",
@@ -4740,9 +4952,17 @@
    "name": "Katana",
    "image": "1117.png"
   },
+  "1119": {
+   "name": "Tsurugi",
+   "image": "1119.png"
+  },
   "1120": {
    "name": "Tsurugi",
    "image": "1120.png"
+  },
+  "1122": {
+   "name": "Ring Pommel Saber",
+   "image": "1122.png"
   },
   "1124": {
    "name": "Orcish Sword",
@@ -4816,6 +5036,10 @@
    "name": "Katzbalger",
    "image": "1170.png"
   },
+  "1201": {
+   "name": "Knife",
+   "image": "1201.png"
+  },
   "1202": {
    "name": "Knife",
    "image": "1202.png"
@@ -4823,6 +5047,10 @@
   "1205": {
    "name": "Cutter",
    "image": "1205.png"
+  },
+  "1207": {
+   "name": "Main Gauche",
+   "image": "1207.png"
   },
   "1208": {
    "name": "Main Gauche",
@@ -4836,9 +5064,17 @@
    "name": "Dagger",
    "image": "1214.png"
   },
+  "1216": {
+   "name": "Stiletto",
+   "image": "1216.png"
+  },
   "1217": {
    "name": "Stiletto",
    "image": "1217.png"
+  },
+  "1219": {
+   "name": "Gladius",
+   "image": "1219.png"
   },
   "1220": {
    "name": "Gladius",
@@ -4872,13 +5108,25 @@
    "name": "Grimtooth",
    "image": "1237.png"
   },
+  "1250": {
+   "name": "Jur",
+   "image": "1250.png"
+  },
   "1251": {
    "name": "Jur",
    "image": "1251.png"
   },
+  "1252": {
+   "name": "Katar",
+   "image": "1252.png"
+  },
   "1253": {
    "name": "Katar",
    "image": "1253.png"
+  },
+  "1254": {
+   "name": "Jamadhar",
+   "image": "1254.png"
   },
   "1255": {
    "name": "Jamadhar",
@@ -4919,6 +5167,10 @@
   "1358": {
    "name": "Buster",
    "image": "1358.png"
+  },
+  "1360": {
+   "name": "Two-Handed Axe",
+   "image": "1360.png"
   },
   "1361": {
    "name": "Two-Handed Axe",
@@ -5024,6 +5276,10 @@
    "name": "Long Mace",
    "image": "1525.png"
   },
+  "1550": {
+   "name": "Book",
+   "image": "1550.png"
+  },
   "1551": {
    "name": "Bible",
    "image": "1551.png"
@@ -5043,6 +5299,10 @@
   "1608": {
    "name": "Staff",
    "image": "1608.png"
+  },
+  "1610": {
+   "name": "Arc Wand",
+   "image": "1610.png"
   },
   "1611": {
    "name": "Arc Wand",
@@ -5072,9 +5332,17 @@
    "name": "Great Bow",
    "image": "1708.png"
   },
+  "1710": {
+   "name": "Cross Bow",
+   "image": "1710.png"
+  },
   "1711": {
    "name": "Cross Bow",
    "image": "1711.png"
+  },
+  "1713": {
+   "name": "Arbalest",
+   "image": "1713.png"
   },
   "1715": {
    "name": "Arbalest",
@@ -5087,6 +5355,14 @@
   "1718": {
    "name": "Hunter Bow",
    "image": "1718.png"
+  },
+  "1750": {
+   "name": "Arrow",
+   "image": "1750.png"
+  },
+  "1751": {
+   "name": "Silver Arrow",
+   "image": "1751.png"
   },
   "1765": {
    "name": "Oridecon Arrow",
@@ -5111,6 +5387,10 @@
   "2209": {
    "name": "Ribbon",
    "image": "2209.png"
+  },
+  "2212": {
+   "name": "Eye Patch",
+   "image": "2212.png"
   },
   "2217": {
    "name": "Biretta",
@@ -5280,6 +5560,10 @@
    "name": "Cape of Ancient Lord",
    "image": "2507.png"
   },
+  "2608": {
+   "name": "Rosary",
+   "image": "2608.png"
+  },
   "4069": {
    "name": "Drainliar Card",
    "image": "4069.png"
@@ -5340,9 +5624,21 @@
    "name": "Claw of Desert Wolf",
    "image": "7030.png"
   },
+  "7031": {
+   "name": "Old Frying Pan",
+   "image": "7031.png"
+  },
+  "7032": {
+   "name": "Piece of Egg Shell",
+   "image": "7032.png"
+  },
   "7054": {
    "name": "Brigan",
    "image": "7054.png"
+  },
+  "7061": {
+   "name": "Free Ticket for the Cart Service",
+   "image": "7061.png"
   },
   "19796": {
    "name": "Costume Bone Helm",

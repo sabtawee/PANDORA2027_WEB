@@ -1,0 +1,44 @@
+{
+  "basicSkill": 9,
+  "jobLevel": 10,
+  "jobs": ["swordman", "mage", "archer", "acolyte", "merchant", "thief"],
+  "archer": {
+    "need": 25,
+    "trunks": [
+      { "item": 1066, "points": 5, "arrows": 0, "chance": 10 },
+      { "item": 1067, "points": 3, "arrows": 6, "chance": 20 },
+      { "item": 1068, "points": 2, "arrows": 4, "chance": 35 },
+      { "item": 1019, "points": 1, "arrows": 1, "chance": 1 }
+    ],
+    "bow": 1702,
+    "arrow": 1750
+  },
+  "mage": {
+    "tube": 1092,
+    "waterZeny": 50,
+    "solutions": [
+      { "item": 1071, "cost": [[909, 2], [914, 3], [519, 1]], "water": 1089, "code": 8472, "stone": "Yellow Gemstone" },
+      { "item": 1085, "cost": [[909, 3], [914, 1], [519, 1]], "water": null, "code": 3735, "stone": "Red Gemstone" },
+      { "item": 1086, "cost": [[909, 6], [914, 1]], "water": 1089, "code": 2750, "stone": "Blue Gemstone" },
+      { "item": 1087, "cost": [[909, 2], [914, 3]], "water": 1088, "code": 5429, "stone": "1carat Diamond" }
+    ]
+  },
+  "merchant": {
+    "fee": 1000,
+    "ticket": 7061,
+    "places": [
+      { "key": "prontera", "at": "prontera 248, 42", "serials": [2485741, 2328137] },
+      { "key": "geffen", "at": "geffen_in 155, 122", "serials": [2989396, 2191737] },
+      { "key": "morroc", "at": "morocc_in 140, 102", "serials": [3012685, 3487372] },
+      { "key": "byalan", "at": "izlu2dun 106, 58", "serials": [3318702, 3543625] }
+    ]
+  },
+  "thief": {
+    "need": 25,
+    "zeny": 200,
+    "mushrooms": [
+      { "item": 1069, "points": 3, "zeny": 15, "chance": 15 },
+      { "item": 1070, "points": 1, "zeny": 2, "chance": 30 }
+    ]
+  }
+}

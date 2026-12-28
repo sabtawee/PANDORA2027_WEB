@@ -1,5 +1,8 @@
 import type { Locale } from "@/core/i18n/routing";
 import raw from "./data.json";
+import jobRaw from "./job-change.json";
+import job2Raw from "./job-change-2.json";
+import quizRaw from "./job-quiz.json";
 import { EN_MISSIONS, EN_REWARD_WORDS, EN_RUNE_WORDS, EN_SETS } from "./en";
 
 /**
@@ -14,6 +17,15 @@ export type GuideReward = { level: number; item: number; amount: number };
 export type MissionTab = "daily" | "weekly" | "season";
 
 export const membership = raw.membership;
+
+/** First job quests (npc/pre-re/jobs/1-1 of the game server), written by hand. Chances in % */
+export const jobChange = jobRaw;
+export type JobKey = "swordman" | "mage" | "archer" | "acolyte" | "merchant" | "thief";
+
+/** Second job quests (npc/jobs/2-1), also by hand. The questions and answers are read from the scripts */
+export const jobChange2 = job2Raw;
+export type Job2Key = keyof typeof job2Raw.gifts;
+export const jobQuiz = quizRaw;
 
 const items = raw.items as Record<string, { name: string; image: string | null }>;
 export const guideItem = (id: number) => items[String(id)] ?? { name: `#${id}`, image: null };

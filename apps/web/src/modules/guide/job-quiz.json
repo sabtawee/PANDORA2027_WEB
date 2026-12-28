@@ -1,0 +1,1754 @@
+{
+ "siracuse": [
+  [
+   {
+    "th": {
+     "q": "อัศวินต้องมีความสามารถ ในด้านความแข็งแกร่ง ป้องกัน ความเร็ว และ การใช้ดาบสองมือ อาวุธ ชิ้นไหนที่ไม่มีผลเมื่อใช้ สกิล Two Hand Quicken",
+     "a": [
+      "Flamberge"
+     ]
+    },
+    "en": {
+     "q": "Which of the following weapons are not affected by the Two Hand Quicken skill?",
+     "a": [
+      "Flamberge"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ฉันจะถามเกี่ยวกับเรื่องสกิล สกิลไหนที่ไม่จำเป็น สำหรับการเรียนสกิล Bowling Bash!",
+     "a": [
+      "Provoke Lv.10"
+     ]
+    },
+    "en": {
+     "q": "Good, now let me ask about some skills. Which of the following is not necessary to learn Bowling Bash?",
+     "a": [
+      "Provoke Lv.10"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "Knight สามารถ ใช้หอกได้และบาง สกิลสามารถใช้ได้ หอกเท่านั้น สกิลไหน ที่ไม่จำเป็นสำหรับ เรียนสกิล Brandish Spear",
+     "a": [
+      "Spear Boomerang Lv.3"
+     ]
+    },
+    "en": {
+     "q": "What skills are not necessary to learn the skill Brandish Spear?",
+     "a": [
+      "Spear Boomerang Lv.3"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "หอกบางอันมีพลังเวทย์ มนตร์แฝงอยู่ หอกอันไหน ที่มีพลังที่จะทำให้โจมตี ใส่ Nightmare ซึ่งเป็น Ghost ได่",
+     "a": [
+      "Zephyrus"
+     ]
+    },
+    "en": {
+     "q": "Of the following, which can attack a Nightmare, which has the Ghost attribute?",
+     "a": [
+      "Zephyrus"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เพื่อทำให้ความเร็วใน การโจมตีเพิ่มขึ้น เมื่อ สกิล Cavalier Mastery เลเวล 3 คุณจะมี ความ เร็วในการโจมตีเท่าไหร่",
+     "a": [
+      "80 % ของความเร็วในการโจมตีปรกติ"
+     ]
+    },
+    "en": {
+     "q": "What percentage of your normal attack speed will you have after learning Level 3 Cavalier Mastery?",
+     "a": [
+      "80 % of normal attack speed"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "อะไรที่คุณจะทำ เมื่อคุณเห็น Novice ต้องการความ ช่วยเหลือในเมือง",
+     "a": [
+      "บอก Novice เกี่ยวกับสถานที่เก็บเลเวลที่เหมาะสม"
+     ]
+    },
+    "en": {
+     "q": "What should you do when you run into a Novice asking for help in town?",
+     "a": [
+      "Tell the Novice of a reasonable hunting area."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "โอเค... ต่อไป อะไรคือ หน้าที่ของคุณ เมื่ออยู่ในปาร์ตี้?",
+     "a": [
+      "ปกป้องทุกคนที่แถวหน้าของการต่อสู้"
+     ]
+    },
+    "en": {
+     "q": "Alright... Now, how should you act within a party?",
+     "a": [
+      "Protect everyone in the front of the battle."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ท้ายที่สุด... อะไรคือสิ่งที่สำคัญ ที่สุดที่ Knight ควรมี?",
+     "a": [
+      "เกียรติยศ"
+     ]
+    },
+    "en": {
+     "q": "Lastly... what's the most important value a Knight must have?",
+     "a": [
+      "Honor"
+     ]
+    }
+   }
+  ]
+ ],
+ "amy": [
+  [
+   {
+    "th": {
+     "q": "คุณเป็น Knight คนนึงที่กำลังหา ปาร์ตี้ใน Morroc คุณจะหาอย่างไร?",
+     "a": [
+      "เปิด chatroom และคอย",
+      "มองหาปาร์ตี้ที่ต้องการ Knight"
+     ]
+    },
+    "en": {
+     "q": "Aww... Alright~ You are a Knight and you are looking for a party in Morocc. How would you go about doing so?",
+     "a": [
+      "Open a chat room and wait.",
+      "Look for people seeking Knights."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เมื่อคุณได้ขึ้นไปยัง ชั้น 4 ของ Pyramids คุณจะทำอย่างไรต่อไป?",
+     "a": [
+      "มองหาที่และวางแผนล่วงหน้า",
+      "เดินนำทางให้กับปาร์ตี้อย่างช้าๆ"
+     ]
+    },
+    "en": {
+     "q": "You reach Level 4 of the Pyramids with your party. What should you do?",
+     "a": [
+      "Check out the area and plan ahead.",
+      "Lead the party slowly at the front."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "แต่มีผู้เล่นที่หยาบคาย ได้ลากมอนสเตอร์ เข้าใส่กลุ่มปาร์ตี้ ของคุณและหายไป คุณจะทำอย่างไร?",
+     "a": [
+      "ปกป้องมอนเตอร์เพื่อให้ปาร์ตี้ถอยไป"
+     ]
+    },
+    "en": {
+     "q": "But some rude players came with a group of monsters and disappeared! What should you do?",
+     "a": [
+      "Keep the monsters from reaching the party.",
+      "Defend while the party retreats."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เขาได้ขอความ ช่วยเหลืออย่าง สุภาพแก่คุณ คุณจะทำอย่างไร?",
+     "a": [
+      "ขอความช่วยเหลือจาก Priest ในปาร์ตี้"
+     ]
+    },
+    "en": {
+     "q": "The person is asking politely for help. What should you do?",
+     "a": [
+      "Ask your party's Priest to help."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "คุณต้องออกจากปาร์ตี้ เนื่องจากคุณต้องออก ไปธุระที่อื่น แต่คุณเจอ แรร์ไอเทมในขณะที่ ขณะที่อยู่ในปาร์ตี้ คุณจะทำอย่างไร?",
+     "a": [
+      "ให้ไอเทมกับผู้ที่ควรมากที่สุด",
+      "สอบถามปาร์ตี้ว่าใครควรจะได้มันไป"
+     ]
+    },
+    "en": {
+     "q": "But you find a rare item during the battle. What should you do?",
+     "a": [
+      "Give it to who deserves it the most.",
+      "Decide with party who gets it."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "คุณจะขายไอเทม นั้นอย่างไร?",
+     "a": [
+      "สอบถามว่ามีคนสนใจไอเทมชิ้นนี้ไหม"
+     ]
+    },
+    "en": {
+     "q": "What should you do to sell your item?",
+     "a": [
+      "Open a chat room and wait.",
+      "Inquire if there is anyone that is interested."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ในขณะที่คุณกำลังรอ ได้มีคนเข้ามาขอ ไอเทมและเงิน คุณจะทำอย่างไร?",
+     "a": [
+      "แนะนำสถานที่ให้เขาไปเก็บเลเวล"
+     ]
+    },
+    "en": {
+     "q": "While you are waiting, someone comes and begs for items and zeny. What do you do?",
+     "a": [
+      "Give suggestions for a place to hunt."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "แต่คุณได้พบกับ คนที่หลงทางอยู่ คุณจะทำอย่างไร?",
+     "a": [
+      "บอกเส้นทางที่จะไปยังทางออก",
+      "นำทางเขาเพื่อที่จะไปยังทางออก"
+     ]
+    },
+    "en": {
+     "q": "But you run into someone that is lost. What should you do?",
+     "a": [
+      "Tell the person how to reach the exit.",
+      "Lead the person to the exit."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "มื่อคุณผ่านไปเจอ Priest คนหนึ่ง คุณจะขอร้องให้เขา Heal คุุณอย่างไร?",
+     "a": [
+      "ช่วยกรุณา Healฉันหน่อยได้ไหม ถ้าคุณทำได้"
+     ]
+    },
+    "en": {
+     "q": "Ah, then a Priest happens to walk by. How would you ask the Priest for a Heal?",
+     "a": [
+      "Would it be possible to get a heal please?"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "แล้วคุณก็ได้ พบกับแรร์ไอเทม ตกอยู่บนถนน คุณจะทำอย่างไร?",
+     "a": [
+      "ถามรอบๆ ว่าใครเป็นเจ้าของ",
+      "เดินผ่านไป"
+     ]
+    },
+    "en": {
+     "q": "You then find a rare item on the street. What should you do?",
+     "a": [
+      "Ask around to find the owner.",
+      "Simply walk by."
+     ]
+    }
+   }
+  ]
+ ],
+ "sherin": [
+  [
+   {
+    "th": {
+     "q": "เจ้าคือ Archer, และเจ้าไม่รู้ ที่ไหน เจ้าควรไปล่า monster. เจ้าจะทำอย่างไร?",
+     "a": [
+      "อยู่เงียบๆ และถามคนที่เดินผ่าน",
+      "เดินด้วยตัวคนเดียว และ ค้นหาสถานที่"
+     ]
+    },
+    "en": {
+     "q": "You are an Archer, and you don't know where you should go to hunt. What do you do?",
+     "a": [
+      "Quietly ask a person passing by.",
+      "Wander around alone and search for a place."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "แต่เจ้ายังอยู่ที่ Payon!! เจ้าจะไปสถานที นั้นได้อย่างไร?",
+     "a": [
+      "ใช้บริการ Kafra",
+      "เดินไปกับเพื่อน"
+     ]
+    },
+    "en": {
+     "q": "But you are in Payon!! How do you go to the desert?",
+     "a": [
+      "Use the Kafra service.",
+      "Walk with a friend."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เจ้าจะไปหา...... เงิน ที่เจ้า... ต้องการได้อย่างไร?",
+     "a": [
+      "ขายสิ่งของ ที่ข้าไม่ต้องการ...",
+      "ล่า Item มาขาย ในสถานทีใกล้ๆ"
+     ]
+    },
+    "en": {
+     "q": "How would you go about to make the Zeny that you need?",
+     "a": [
+      "Sell items I do not need.",
+      "Hunt at a nearby field."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เจ้าจะทำอย่างไร... กับ ในสถานการณ์ แบบนี้?",
+     "a": [
+      "โจมตี Hode จากด้านบน ของหน้าผา",
+      "กลับไปที่เมือง"
+     ]
+    },
+    "en": {
+     "q": "What is your solution to this situation?",
+     "a": [
+      "Attack a Hode from the top of a hill.",
+      "Go back to town."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ถึงเวลานี้เจ้าได้ล่า Hodes มาเยอะ แล้วเจ้าได้กลับเข้ามือง ตอนนี้เจ้ามี HP เหลือน้อย และมี Priest อยู่รอบๆ เจ้าเต็มไปหมด เจ้าจะขอ Heal ยังไร?",
+     "a": [
+      "มีความเป็นไปได้ที่ข้าจะ Heal ให้ข้าได้ไหม, ได้โปรด?"
+     ]
+    },
+    "en": {
+     "q": "Now you are out of HP and a Priest happens to be around. How would you ask for a Heal?",
+     "a": [
+      "Would it be possible to get a Heal, please?"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เจ้าจะ.. ขายมัน.......... ยังไง?",
+     "a": [
+      "ตั้งห้อง และ นั่งรอ",
+      "มองหาคนที่ต้องการมัน.."
+     ]
+    },
+    "en": {
+     "q": "What is the best way to sell your item?",
+     "a": [
+      "Open a chatroom and wait.",
+      "Look to see if anyone already wants it."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ในขณะที่เจ้ากำลังนั่งรอ, ได้มีคนมาขอ ไอเทม และ เงิน เจ้าจะทำอย่างไร?",
+     "a": [
+      "ให้ไอเทม และเงินนิดหน่อย"
+     ]
+    },
+    "en": {
+     "q": "While you are waiting, someone is begging for items and Zeny. What should you do?",
+     "a": [
+      "Give some of my items and Zeny."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ในระหว่าง ที่เจ้ากำลังเดิน มีคนวิ่งมา ขอความช่วย เพราะ เขาหลงทาง. เจ้าจะทำอย่างไร?",
+     "a": [
+      "บอกทางที ที่เข้าอยากไป",
+      "พาเขาไปส่งที่จุดมุ่งหมาย"
+     ]
+    },
+    "en": {
+     "q": "But on your way, you run into someone that is lost. What should you do?",
+     "a": [
+      "Tell them which way to go.",
+      "Guide them to their destination."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เจ้า ควรทำอย่างไร?",
+     "a": [
+      "ดูเฉยๆ, จะโจมตี ต่อเมื่อ คนๆ นั้น ขอความช่วยเหลือ"
+     ]
+    },
+    "en": {
+     "q": "What should you do?",
+     "a": [
+      "Watch, then attack when asked for help."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "แต่เดียวก่อน นั่นอะไร!? เจ้าเห็น Item ราคาแพงตกอยู่บนพื้น! เจ้าจะทำอย่างไรกับมัน?",
+     "a": [
+      "เดินตาม หาเจ้าของ...",
+      "เดินผ่านไปไม่สนใจ อะไร"
+     ]
+    },
+    "en": {
+     "q": "But what's this!? You find an expensive item lying on the floor! What should you do with it?",
+     "a": [
+      "Try to find the owner.",
+      "Just walk by."
+     ]
+    }
+   }
+  ]
+ ],
+ "geschupenschte": [
+  [
+   {
+    "th": {
+     "q": "ข้อใดกล่าวเกี่ยวกับร้านค้าภายในเมืองต่างๆ ไม่ถูกต้อง?",
+     "a": [
+      "Alberta - Two Hand Axe"
+     ]
+    },
+    "en": {
+     "q": "Which one of the following regions is matched incorrectly with its specialty item?",
+     "a": [
+      "Alberta - Swordmace"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เมื่อใช้ทักษะ Hammer Fall เป้าหมายจะติดสถานะอะไร?",
+     "a": [
+      "Stun"
+     ]
+    },
+    "en": {
+     "q": "What status can be inflicted with the Hammer Fall skill?",
+     "a": [
+      "Stun"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ทักษะใดไม่เกี่ยวข้องกับ Merchant?",
+     "a": [
+      "Increase AGI"
+     ]
+    },
+    "en": {
+     "q": "Which one of the following skills cannot be performed by a Merchant?",
+     "a": [
+      "Increase AGI"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "Blue Gemstones สามารถหาซื้อได้ที่เมืองใด?",
+     "a": [
+      "Geffen"
+     ]
+    },
+    "en": {
+     "q": "Where can you find a store that sells Blue Gemstones?",
+     "a": [
+      "Geffen"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "พนักงานขายอุปกรณ์ทั่วไปในเมือง Geffen อยู่ทางทิศใด?",
+     "a": [
+      "ทางทิศ 8 นาฬิกาจากใจกลางเมือง"
+     ]
+    },
+    "en": {
+     "q": "Where is the Tool Dealer located in Geffen?",
+     "a": [
+      "8 o'clock direction from the town square"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "อาวุธใดที่ Merchant ไม่สามารถสวมใส่ได้?",
+     "a": [
+      "Bible"
+     ]
+    },
+    "en": {
+     "q": "Which weapon cannot be used by a Merchant?",
+     "a": [
+      "Bible"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ชุดเกราะใดในรายการนี้มีความสามารถในการป้องกันสูงสุด?",
+     "a": [
+      "Mink Coat"
+     ]
+    },
+    "en": {
+     "q": "Which one of the following has the highest defense rate?",
+     "a": [
+      "Mink Coat"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "สำหรับอาวุธเลเวล 3, สามารถอัพเกรดได้ในอัตรไม่เกินเสี่ยงที่เท่าไหร่? (คำนวนตามเซิฟเว่อร์หลัก)",
+     "a": [
+      "ไม่เกิน + 5"
+     ]
+    },
+    "en": {
+     "q": "For Level 3 weapons, what is the Safe limit for upgrading?",
+     "a": [
+      "up to + 5"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เราสามารถใช้ Trunks ในการสร้างไอเทมใด?",
+     "a": [
+      "Sakkat"
+     ]
+    },
+    "en": {
+     "q": "What item can be made using the Trunks item?",
+     "a": [
+      "Sakkat"
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "th": {
+     "q": "ข้อใดกล่าวเกี่ยวกับร้านค้าภายในเมืองต่างๆ ไม่ถูกต้อง?",
+     "a": [
+      "Al De Baran - Hammer"
+     ]
+    },
+    "en": {
+     "q": "Among the following cities, which one is not correctly matched with its specialty?",
+     "a": [
+      "Al De Baran - Hammer"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "Jellopy มีราคาขายเท่าไหร่?",
+     "a": [
+      "3 Zeny"
+     ]
+    },
+    "en": {
+     "q": "How much Zeny is one Jellopy worth?",
+     "a": [
+      "3 Zeny"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "สิ่งใดจำเป็นในการใช้ทักษะ Vending?",
+     "a": [
+      "จำเป็นต้องมี Cart"
+     ]
+    },
+    "en": {
+     "q": "What is required for a Merchant to use the Vending Skill?",
+     "a": [
+      "Must have a Cart."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เมืองใดที่คุณทำการเปลี่ยนอาชีพ Merchant?",
+     "a": [
+      "Alberta"
+     ]
+    },
+    "en": {
+     "q": "Where can you change your Job to become a Merchant?",
+     "a": [
+      "Alberta"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "พนักงานขายอุปกรณ์ทั่วไปในเมือง Morroc อยู่ทางทิศใด?",
+     "a": [
+      "ทางทิศ 5 นาฬิกาจากใจกลางเมือง"
+     ]
+    },
+    "en": {
+     "q": "Where is the Weapons Dealer located in Morocc?",
+     "a": [
+      "5 o'clock from the town's center"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "อาวุธใดที่ Merchant ไม่สามารถสวมใส่ได้?",
+     "a": [
+      "Claymore"
+     ]
+    },
+    "en": {
+     "q": "What weapon can a Merchant not use?",
+     "a": [
+      "Claymore"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ชุดเกราะใดในรายการนี้มีความสามารถในการป้องกันสูงสุด?",
+     "a": [
+      "Mink Coat"
+     ]
+    },
+    "en": {
+     "q": "Which one of the following has the highest defense rate?",
+     "a": [
+      "Mink Coat"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "สำหรับอาวุธเลเวล 3, สามารถอัพเกรดได้ในอัตรไม่เกินเสี่ยงที่เท่าไหร่? (คำนวนตามเซิฟเว่อร์หลัก)",
+     "a": [
+      "ไม่เกิน + 5"
+     ]
+    },
+    "en": {
+     "q": "For Level 3 weapons, what is the Safe limit for upgrading?",
+     "a": [
+      "up to + 5"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "มอนส์เตอร์ตัวใดไม่ดรอป Iron Ore?",
+     "a": [
+      "Anolian"
+     ]
+    },
+    "en": {
+     "q": "What monster does NOT drop Iron Ore?",
+     "a": [
+      "Anolian"
+     ]
+    }
+   }
+  ]
+ ],
+ "guildsman": [
+  [
+   {
+    "th": {
+     "q": "ทักษะใดจำเป็นในการเรียนรู้ Discount?",
+     "a": [
+      "Level 3 Enlarge Weight"
+     ]
+    },
+    "en": {
+     "q": "What ability is required to learn the Discount skill?",
+     "a": [
+      "Level 3 Enlarge Weight"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เมื่อใช้ทักษะ Hammer Fall เป้าหมายจะติดสถานะอะไร?",
+     "a": [
+      "Stun"
+     ]
+    },
+    "en": {
+     "q": "When you attack with Hammerfall, what status effect can you inflict on enemies?",
+     "a": [
+      "Stun"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ทักษะ Mammonite Lv. 10 ใช้เงิน Zeny จำนวนเท่าไหร่?",
+     "a": [
+      "1000 Zeny"
+     ]
+    },
+    "en": {
+     "q": "How much Zeny is spent when attacking with the mastered Mammonite skill? (Level 10 Mammonite)",
+     "a": [
+      "1000 Zeny"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ทักษะ Discount Lv. 10 สามารถลดราคาได้กี่%",
+     "a": [
+      "24 %"
+     ]
+    },
+    "en": {
+     "q": "What is the discount rate when the Discount skill is mastered?",
+     "a": [
+      "24 %"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ทักษะ Overcharge Lv. 10 สามารถขายราคาเพิ่มได้กี่%",
+     "a": [
+      "23 %"
+     ]
+    },
+    "en": {
+     "q": "What is the maximum percentage that you can overcharge items sold to NPCs after mastering the Overcharge skill?",
+     "a": [
+      "23 %"
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "th": {
+     "q": "มอนส์เตอร์ตัวใดดรอป Steel?",
+     "a": [
+      "Skel Worker"
+     ]
+    },
+    "en": {
+     "q": "Which of the following monsters drops Steel?",
+     "a": [
+      "Skel Worker"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เราสามารถใช้ Red Blood ในการสร้างไอเทมใด?",
+     "a": [
+      "Flame Heart"
+     ]
+    },
+    "en": {
+     "q": "Which of the following stones can be made from Red Bloods?",
+     "a": [
+      "Flame Heart"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "โดยปรกติแล้วอาวุธที่มึคุณสมบัติธาตุลม จะสามารถโจมตีมอนส์เตอร์ที่มีคุณสมบัติธาติใดได้รุนแรงที่สุด?",
+     "a": [
+      "ธาตุ Water"
+     ]
+    },
+    "en": {
+     "q": "In general, which of the following properties receives the most damage from a Wind attribute weapon?",
+     "a": [
+      "Water Property"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ในการสร้าง Steel จะต้องใช้ Iron Ore จำนวนเท่าไหร่?",
+     "a": [
+      "5 Iron Ore"
+     ]
+    },
+    "en": {
+     "q": "How many Iron Ore is required to make 1 Steel?",
+     "a": [
+      "5 Iron Ore"
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "th": {
+     "q": "ถ้ามีคนขอให้ช่วย ท่านจะทำอย่างไร?",
+     "a": [
+      "ถามเขาว่าต้องการอะไร",
+      "คุยกับเขาสักพัก"
+     ]
+    },
+    "en": {
+     "q": "What do you usually do when you meet someone randomly on the street?",
+     "a": [
+      "Ask them what they need.",
+      "Have a brief conversation."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ท่านสามารถเรียน Crazy Uproar และ Change Cart ได้ที่ไหน?",
+     "a": [
+      "Alberta"
+     ]
+    },
+    "en": {
+     "q": "In what village can you learn the Crazy Uproar and Change Cart skills?",
+     "a": [
+      "Alberta"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "จากกลางเมือง Geffen สมาคม Blacksmith อยู่ที่ไหน?",
+     "a": [
+      "5 o'clock"
+     ]
+    },
+    "en": {
+     "q": "From the center of Geffen, in which direction is the Blacksmith Guild?",
+     "a": [
+      "5 o'clock"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "Blacksmiths ส่วนใหญ่อยู่ที่ไหน?",
+     "a": [
+      "Geffen"
+     ]
+    },
+    "en": {
+     "q": "In which town can you find the most Blacksmiths?",
+     "a": [
+      "Geffen"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "Status ชนิดใดส่งผลต่อการสร้างไอเทม?",
+     "a": [
+      "DEX"
+     ]
+    },
+    "en": {
+     "q": "Which of the following statuses affect your skill as a Blacksmith?",
+     "a": [
+      "DEX"
+     ]
+    }
+   }
+  ]
+ ],
+ "raulel": [
+  [
+   {
+    "th": {
+     "q": "ทักษะใดไม่จำเป็นต้องเรียนรู้เพื่อมี fire wall?",
+     "a": [
+      "Napalm Beat Lv 4"
+     ]
+    },
+    "en": {
+     "q": "Which of the following is not necessary to learn Fire Wall?",
+     "a": [
+      "Napalm Beat Lv 4"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "อะไรที่เกิดขึ้นกับมอนสเตอร์หลังจากถูกแช่แข็งโดย Frost Diver?",
+     "a": [
+      "Water"
+     ]
+    },
+    "en": {
+     "q": "Regaurdless of it's previous attribute, What does the monster's attribute change to when you cast Frost Diver on it?",
+     "a": [
+      "Water"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เมื่อเจ้าใช้สกิล Napalm Beat ในเลเวลสูงสุด จะมีค่า MATK เท่าไหร่ ที่จะทำ Dmg?",
+     "a": [
+      "MATK x1.7"
+     ]
+    },
+    "en": {
+     "q": "When you completely master Napalm Beat, what is the ratio of the increased MATK using that spell?",
+     "a": [
+      "7 times"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ไอเท็มใดที่จำเป็นต่อการใช้สกิล Stone curse?",
+     "a": [
+      "Red Gemstone"
+     ]
+    },
+    "en": {
+     "q": "What item do you need when casting Stone Curse?",
+     "a": [
+      "Red Gemstone"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ทักษะใดไม่จำเป็นต้องเรียนรู้เพื่อมี Safety Wall?",
+     "a": [
+      "Increase SP Recovery Lv 6"
+     ]
+    },
+    "en": {
+     "q": "Which of the following is not required to master Safety Wall?",
+     "a": [
+      "Increase SP Recovery Lv 6"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เจ้าจะฟื้นค่า Sp ทุกๆ 10 วินาที เท่าใด หากท่านมีสกิล SP Recovery Lv. 7?",
+     "a": [
+      "21"
+     ]
+    },
+    "en": {
+     "q": "Without the INT bonus, what amount of SP is recovered every 10 seconds when you have learned Increase SP Recovery Lv 7?",
+     "a": [
+      "21"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "หากท่านมี Sp 50% ท่านจะโดนโจมตีลดลงและใช้ Sp เท่าใด เมื่อใช้ Energy Coat?",
+     "a": [
+      "Damage 18% SP2%"
+     ]
+    },
+    "en": {
+     "q": "Using Energy Coat, when you have 50% of your SP remaining, how much SP is used when hit, and what percentage is damage reduced by?",
+     "a": [
+      "Damage 18% SP2%"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "Lv 6 Safety Wall จะใช้ Sp เท่าใด และป้องกันการโจมตีได้กี่ครั้ง?",
+     "a": [
+      "SP 40, 7 ครั้ง"
+     ]
+    },
+    "en": {
+     "q": "How much SP is consumed and how many times can you avoid attacks when using Safety Wall Lv 6?",
+     "a": [
+      "SP 40, 7 times"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "Lv. 10 Thunder Storm's จะต้อง Sp เท่าใดในการใช้สกิล?",
+     "a": [
+      "74"
+     ]
+    },
+    "en": {
+     "q": "How much SP is needed when using Lv 10 Thunderstorm?",
+     "a": [
+      "74"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "สกิลชนิดใดที่สามารถใช้งานได้ดีที่สุดเมื่ออยู่ใน Byalan Dungeon?",
+     "a": [
+      "Lightning Bolt"
+     ]
+    },
+    "en": {
+     "q": "Which skill is most useful training in the Byalan Dungeon?",
+     "a": [
+      "Lightning Bolt"
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "th": {
+     "q": "Monster ใด ที่ดรอป Guard มี Slot?",
+     "a": [
+      "Pupa"
+     ]
+    },
+    "en": {
+     "q": "Which monster can you obtain a slotted Guard from?",
+     "a": [
+      "Pupa"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "มอนสเตอร์ชนิดใดที่กำจัดง่ายที่สุดสำหรับ Magicians?",
+     "a": [
+      "Flora"
+     ]
+    },
+    "en": {
+     "q": "Which of the following is the easiest monster for a low level Mage to hunt?",
+     "a": [
+      "Flora"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "มอนสเตอร์ชนิดใดที่ไม่โดนสกิล Stone Curse?",
+     "a": [
+      "Evil Druid"
+     ]
+    },
+    "en": {
+     "q": "Which monster will not be affected by Stone Curse?",
+     "a": [
+      "Evil Druid"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ท่านจะทำ Dmg เท่าไหร่เมื่อใช้ธาตุ Wind โจมตีมอนสเตอร์ธาตุ Water Lv 3?",
+     "a": [
+      "200%"
+     ]
+    },
+    "en": {
+     "q": "When attacking a Lv 3 water attribute monster with a wind attribute weapon, what is the damage percentage?",
+     "a": [
+      "200%"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "Baby Desert Wolf ต่อสู้กับ Familiar ฝ่ายใดจะเป็นฝ่ายชนะ?",
+     "a": [
+      "Baby Desert Wolf"
+     ]
+    },
+    "en": {
+     "q": "If a Baby Desert Wolf and a Familiar fought, which one would win?",
+     "a": [
+      "Baby Desert Wolf"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "มอนสเตอร์ชนิดใด ที่ไม่สามารถนำมาเป็นสัตว์เลี้ยง?",
+     "a": [
+      "Roda Frog"
+     ]
+    },
+    "en": {
+     "q": "Which of the following cannot be a Cute Pet?",
+     "a": [
+      "Roda Frog"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "มอนสเตอร์ชนิดใดที่แพ้ Fire Element ?",
+     "a": [
+      "Hammer Goblin"
+     ]
+    },
+    "en": {
+     "q": "Choose the monster that is weak against a fire attribute attack.",
+     "a": [
+      "Hammer Goblin"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "มอนสเตอร์ชนิดใดที่มีค่าป้องกันเวทย์มนตร์เยอะที่สุด?",
+     "a": [
+      "Caramel"
+     ]
+    },
+    "en": {
+     "q": "Which of the following has the highest defense?",
+     "a": [
+      "Caramel"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เลือกมอนสเตอร์ที่ไม่ได้อยู่ในแผนที่เดียวกัน?",
+     "a": [
+      "Ghostring"
+     ]
+    },
+    "en": {
+     "q": "Choose the monster that's of a different species.",
+     "a": [
+      "Ghostring"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "มอนสเตอร์ชนิดใดไม่ได้เป็น Undead?",
+     "a": [
+      "Deviace"
+     ]
+    },
+    "en": {
+     "q": "Which of the following is not an Undead monster?",
+     "a": [
+      "Deviace"
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "th": {
+     "q": "สเตตัสใดสำคัญที่สุดสำหรับ Mage?",
+     "a": [
+      "INT"
+     ]
+    },
+    "en": {
+     "q": "Which stat is the most important for a Mage?",
+     "a": [
+      "INT"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "การโจมตี Element ใด ไม่่มีการโจมตีรูปแบบ 'Bolt'?",
+     "a": [
+      "Earth"
+     ]
+    },
+    "en": {
+     "q": "Which attribute does not have a 'Bolt' type attack?",
+     "a": [
+      "Earth"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ข้อใดไม่ได้หมายถึง Mage?",
+     "a": [
+      "ค้าขายร่ำรวย"
+     ]
+    },
+    "en": {
+     "q": "Choose the one that does not relate to a Mage.",
+     "a": [
+      "Good at selling stuff."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เมืองใดเป็นเมืองของ Mage?",
+     "a": [
+      "Geffen"
+     ]
+    },
+    "en": {
+     "q": "Which town is the home of Mages?",
+     "a": [
+      "Geffen"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "การ์ดใบใดที่ไม่ได้มีคุณสมบัติเพิ่ม INT?",
+     "a": [
+      "Soldier Andre Card"
+     ]
+    },
+    "en": {
+     "q": "Which of the following cards has nothing to do with INT?",
+     "a": [
+      "Soldier Andre Card"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "Mage มีความเก่งกาจแบบใด เมื่อเปรียบเทียบกับอาชีพอื่น?",
+     "a": [
+      "ทักษะเวทมนตร์ที่ยอดเยี่ยม"
+     ]
+    },
+    "en": {
+     "q": "What is the Mage good at compared to other job classes?",
+     "a": [
+      "Exceptional Magic Skills"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ค่าโบนัส INT เมื่อมี Job Level 40 ของ Mage?",
+     "a": [
+      "5"
+     ]
+    },
+    "en": {
+     "q": "What is the INT bonus at Job Lv 40 for a Mage?",
+     "a": [
+      "5"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ไอเทมใดที่ Mage ไม่สามารถสวมใส่ได้?",
+     "a": [
+      "Boys Cap"
+     ]
+    },
+    "en": {
+     "q": "Which item can a Mage not equip?",
+     "a": [
+      "Boys Cap"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "Gemstone ชนิดใดใช้สำหรับการสร้างน้ำยา Mage Solution หมายเลข 3?",
+     "a": [
+      "Blue Gemstone"
+     ]
+    },
+    "en": {
+     "q": "Which of the following is the catalyst when making the Mage test solution 3?",
+     "a": [
+      "Blue Gemstone"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "การ์ดใบไหนไม่เกี่ยวข้องกับเวทย์มนตร์?",
+     "a": [
+      "Magnolia Card"
+     ]
+    },
+    "en": {
+     "q": "Which card is irrelevant to magic?",
+     "a": [
+      "Magnolia Card"
+     ]
+    }
+   }
+  ]
+ ],
+ "anonymous": [
+  [
+   {
+    "th": {
+     "q": "ทักษะใดไม่จำเป็น ต้องมีเพื่อให้ ได้ทักษะ Grimtooth.",
+     "a": [
+      "Right hand Mastery level 2"
+     ]
+    },
+    "en": {
+     "q": "Choose skill that is not required to learn Grimtooth.",
+     "a": [
+      "Right hand Mastery level 2"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "สกิล Enchant Poison เพิ่มธาตุใด?",
+     "a": [
+      "Poison"
+     ]
+    },
+    "en": {
+     "q": "What property does Enchant Poison possess?",
+     "a": [
+      "Poison"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "สกิลLevel 4 Right Hand Masteryทำงานยังไง?",
+     "a": [
+      "พลังโจมตีกลับคืนเป็น 90%"
+     ]
+    },
+    "en": {
+     "q": "How does Level 4 Right Hand Mastery work?",
+     "a": [
+      "Recover 90% of damage decrease"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ไอเท็มใดที่ใช้ใน ทักษะ Venom Dust ?",
+     "a": [
+      "Red Gemstone"
+     ]
+    },
+    "en": {
+     "q": "What is the item required for using Venom Dust?",
+     "a": [
+      "Red Gemstone"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ทักษะใดที่สามารถ เรียนรู้ได้หลังจากมี Level 5 Enchant Poison?",
+     "a": [
+      "Venom Dust"
+     ]
+    },
+    "en": {
+     "q": "Which skill can you learn when you reach Level 5 Enchant Poison?",
+     "a": [
+      "Venom Dust"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ทักษะใดที่ทำให้ล่องหน ?",
+     "a": [
+      "Cloaking"
+     ]
+    },
+    "en": {
+     "q": "Among the following skills, which allows you to walk while invisible?",
+     "a": [
+      "Cloaking"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เมื่อใดที่ท่านไม่สามารถ ใช้งาน Venom Splasher",
+     "a": [
+      "ไม่มีRed Gemstone."
+     ]
+    },
+    "en": {
+     "q": "Choose the condition that is unrelated to Venom Splasher.",
+     "a": [
+      "Red Gemstone."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "มอนสเตอร์ชนิดใด แพ้ต่ออาวุธใส่ Vadon card (เพิ่มพลังโจมตี 20% แก่มอนสเตอร์ธาตุไฟ)?",
+     "a": [
+      "Elder Willow"
+     ]
+    },
+    "en": {
+     "q": "Which monster is weak to a weapon with Vadon card (adds 20% damage on Fire property monster)?",
+     "a": [
+      "Elder Willow"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "สกิล Double Attack ใช้ sp เท่าไหร่?",
+     "a": [
+      "ใช้sp0เพราะเป็สกิลติดตัว"
+     ]
+    },
+    "en": {
+     "q": "How much SP does Double Attack need?",
+     "a": [
+      "It's a passive skill, so SP use is 0."
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "อาวุธธาตุใดใช้ ได้ดีใน Izlude dungeon ?",
+     "a": [
+      "Wind Main Gauche"
+     ]
+    },
+    "en": {
+     "q": "What is the best elemental Main Gauche weapon for hunting in Izlude dungeon?",
+     "a": [
+      "Wind Main Gauche"
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "th": {
+     "q": "มอนสเตอร์ใด ดรอป katar มี slotted?",
+     "a": [
+      "Desert Wolf"
+     ]
+    },
+    "en": {
+     "q": "Which monster drops a slotted Katar?",
+     "a": [
+      "Desert Wolf"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "มอนสเตอร์ใด ดรอป Jur มี slotted?",
+     "a": [
+      "Martin"
+     ]
+    },
+    "en": {
+     "q": "Which monster drops a slotted Jur?",
+     "a": [
+      "Martin"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "อาชีพใดที่สร้างอาวุธธาตุได้?",
+     "a": [
+      "Blacksmith"
+     ]
+    },
+    "en": {
+     "q": "Which class is allowed to craft elemental weapons?",
+     "a": [
+      "Blacksmith"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "อาวุธใดที่ไม่ใช่ ประเภท Katar class",
+     "a": [
+      "Gladius"
+     ]
+    },
+    "en": {
+     "q": "Choose the weapon which is not in the Katar class.",
+     "a": [
+      "Gladius"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "มอนสเตอร์ใน Izlude dungeon เป็นธาตุอะไร?",
+     "a": [
+      "Water"
+     ]
+    },
+    "en": {
+     "q": "What property do Izlude dungeon monsters posses?",
+     "a": [
+      "Water"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "มอนสเตอร์ อะไรเอามาเป็น สัตว์เลี้ยงไม่ได้?",
+     "a": [
+      "Roda Frog"
+     ]
+    },
+    "en": {
+     "q": "Which monster cannot be a Cute Pet?",
+     "a": [
+      "Roda Frog"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "Daggerธาตุไฟ สังหารมอนสเตอร์ใด ได้อย่างมีประสิทธิภาพ มากที่สุด",
+     "a": [
+      "Hammer Goblin"
+     ]
+    },
+    "en": {
+     "q": "Choose a monster that Fire property Daggers work the best on.",
+     "a": [
+      "Hammer Goblin"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "Katar ชนิดใดไม่มีธาตุ:",
+     "a": [
+      "Infiltrator"
+     ]
+    },
+    "en": {
+     "q": "Choose the non-elemental Katar from the following:",
+     "a": [
+      "Infiltrator"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "มอนสเตอร์อะไร ที่ต่างออกไป?",
+     "a": [
+      "Ghostring"
+     ]
+    },
+    "en": {
+     "q": "Which is the uncommon monster?",
+     "a": [
+      "Ghostring"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เลือกมอนสเตอร์ที่ ไม่ได้เป็น Undead",
+     "a": [
+      "Spore"
+     ]
+    },
+    "en": {
+     "q": "Choose the monster that is not Undead.",
+     "a": [
+      "Spore"
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "th": {
+     "q": "อัตราการหลบหลีก จะเพิ่มขึ้นเท่าไหร่ถ้าสกิล 'Increase Dodge'level 10",
+     "a": [
+      "30"
+     ]
+    },
+    "en": {
+     "q": "Choose the correct amount of the maximum dodge rate increase from the 'Increase Dodge' skill when at level 10.",
+     "a": [
+      "30"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "มอนสเตอร์ใดสามารถ มองเห็น hiding/cloaking. ของ Thieves และ Assassins",
+     "a": [
+      "Andre"
+     ]
+    },
+    "en": {
+     "q": "Choose a monster which detects hiding/cloaking Thieves and Assassins.",
+     "a": [
+      "Andre"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "อาวุธผสมกลุ่มใดที่ Assassinไม่สามารถ ถือทั้งสองมือได้",
+     "a": [
+      "Katar + Maingauche"
+     ]
+    },
+    "en": {
+     "q": "Choose a group of weapons that cannot be used by an Assassin at once.",
+     "a": [
+      "Katar + Maingauche"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "สถานที่เปลี่ยนอาชีพ ของ Thief คือที่ใด?",
+     "a": [
+      "Morocc"
+     ]
+    },
+    "en": {
+     "q": "Choose the town where Thieves can change their jobs.",
+     "a": [
+      "Morocc"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "การ์ดใดที่ไม่ เกี่ยวข้องกับ AGI?",
+     "a": [
+      "Whisper Card"
+     ]
+    },
+    "en": {
+     "q": "Choose a card that does not affect the AGI stat.",
+     "a": [
+      "Whisper Card"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ความสามารถใดของ Assassin ที่ดีกว่าอาชีพอื่น?",
+     "a": [
+      "หลบหลีกเก่ง"
+     ]
+    },
+    "en": {
+     "q": "Choose the correct specialty of the Assassin class.",
+     "a": [
+      "Excellent dodge ability"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "ค่า AGI บวกเพิ่มจะ เป็นเท่าใดเมื่อท่าน มี Job Lv50 ?",
+     "a": [
+      "10"
+     ]
+    },
+    "en": {
+     "q": "Choose the maximum AGI bonus an Assassin can get at job level 50.",
+     "a": [
+      "10"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "Assassin ไม่สามารถ ใช้ไอเท็มใด?",
+     "a": [
+      "Helm"
+     ]
+    },
+    "en": {
+     "q": "Choose the item that an Assassin cannot equip.",
+     "a": [
+      "Helm"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "เลือกไอเท็มที่ Thief ใช้เปลี่ยนอาชีพ.",
+     "a": [
+      "Orange Gooey Mushroom",
+      "Orange Net Mushroom"
+     ]
+    },
+    "en": {
+     "q": "Choose the job change item for Thief.",
+     "a": [
+      "Orange Gooey Mushroom",
+      "Orange Net Mushroom"
+     ]
+    }
+   },
+   {
+    "th": {
+     "q": "การ์ดใดที่ไม่เกี่ยว ข้องกับ Assassin?",
+     "a": [
+      "Elder Willow card"
+     ]
+    },
+    "en": {
+     "q": "Choose a card that would typically benefit an Assassin the least.",
+     "a": [
+      "Elder Willow card"
+     ]
+    }
+   }
+  ]
+ ]
+}
