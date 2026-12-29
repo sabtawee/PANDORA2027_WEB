@@ -52,6 +52,7 @@ model User {
   creditLedger   CreditLedger[]
   creditTopups   CreditTopup[]
   shopPurchases  ShopPurchase[]
+  cashPurchases  CashPurchase[]
   tradesSold     GameAccountTrade[] @relation("seller")
   tradesBought   GameAccountTrade[] @relation("buyer")
   signupFingerprint String?        @db.VarChar(64)
@@ -425,6 +426,8 @@ enum SyncJobType {
   TRANSFER_ACCOUNT
   PULL_ITEM_DB
   APPLY_ITEM_DB
+  DELIVER_CASH
+  CANCEL_CASH
 }
 
 enum SyncJobStatus {
@@ -487,6 +490,21 @@ model PvpWeek {
   /// Fights that gave points
   matches   Int
   /// PvpRankRow[] of @pandora/shared, best first
+  rows      Json
+  updatedAt DateTime @updatedAt
+}
+
+/// War of Emperium season ranking (top 20 guilds), pushed by the sync agent.
+model WarSeason {
+  /// war_season.id of the game
+  id        Int      @id
+  /// First and last day in Thai time, "2026-12-21"
+  startsOn  String   @db.VarChar(10)
+  endsOn    String   @db.VarChar(10)
+  finished  Boolean
+  /// Rounds that counted
+  rounds    Int
+  /// WarRankRow[] of @pandora/shared, best first
   rows      Json
   updatedAt DateTime @updatedAt
 }
@@ -609,7 +627,7 @@ model AuditLog {
 
 // ───────────────────────────── Web credits (escrow for the ID market) ─────────────────────────────
 
-/// Credits are bought from staff (top-up with a bank slip) and can only be spent on the site.
+/// Credits are bought from staff (top-up with a bank slip) and can only be spent on the site: ID market, packs, Cash Points.
 model CreditWallet {
   userId    String   @id
   /// Never negative; changed only together with a CreditLedger row
@@ -634,6 +652,10 @@ enum CreditReason {
   SHOP_PURCHASE
   /// Staff refunded a pack purchase that could not be delivered
   SHOP_REFUND
+  /// Bought Cash Points for a game ID (see CashPurchase)
+  CASH_PURCHASE
+  /// Cash Points that never reached the game were cancelled
+  CASH_REFUND
 }
 
 model CreditLedger {
@@ -644,7 +666,7 @@ model CreditLedger {
   reason       CreditReason
   tradeId      String?
   topupId      String?
-  /// ShopPurchase.id for SHOP_PURCHASE / SHOP_REFUND
+  /// ShopPurchase.id for SHOP_*, CashPurchase.id for CASH_*
   purchaseId   String?
   /// Staff member for TOPUP / ADJUST
   adminId      String?
@@ -933,4 +955,50 @@ model ShopPurchase {
   @@index([rathenaAccountId, periodKey])
   @@index([status, createdAt])
   @@index([packId, periodKey])
+}
+
+// ───────────────────────────── Cash Point packs (100 / 300 / 500 / 1000 baht) ─────────────────────────────
+
+enum CashPurchaseStatus {
+  /// Paid with credits; DELIVER_CASH job queued for the sync agent
+  SENDING
+  /// In the game's queue; paid when the ID is online or logs in
+  WAITING
+  /// The game added the Cash Points
+  DELIVERED
+  /// The agent gave up; staff retries or refunds
+  FAILED
+  /// Staff asked for a refund; waiting for the game to drop the unpaid row
+  CANCELLING
+  /// Credits returned
+  REFUNDED
+}
+
+/// Cash Points bought for one game ID. Price and amount are set by the server (setting shop.cash).
+model CashPurchase {
+  id               String             @id @db.VarChar(36)
+  userId           String
+  linkId           String
+  rathenaAccountId Int
+  gameUsername     String             @db.VarChar(23)
+  /// In web credits (1 credit = 1 baht)
+  price            Int
+  cash             Int
+  status           CashPurchaseStatus @default(SENDING)
+  /// One rendered form buys once
+  formKey          String             @unique @db.VarChar(120)
+  error            String?            @db.VarChar(255)
+  deliveredAt      DateTime?
+  refundedAt       DateTime?
+  adminId          String?
+  adminNote        String?            @db.VarChar(255)
+  ip               String?            @db.VarChar(45)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+  @@index([rathenaAccountId])
 }

@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -6,6 +7,8 @@ import { pickLocale } from "@/core/i18n/localized";
 import { Link } from "@/core/i18n/navigation";
 import type { Locale } from "@/core/i18n/routing";
 import { buildMetadata } from "@/core/seo";
+import { CashPacks } from "@/modules/cash/CashPacks";
+import { cashAccounts, cashPacks, cashSettings, myCashPurchases } from "@/modules/cash/service";
 import { creditBalance } from "@/modules/credits/service";
 import { jobName } from "@/modules/game-account/jobs";
 import { getItemInfos, itemImageUrl } from "@/modules/items/catalog";
@@ -21,6 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/shop">):
 }
 
 const STATUS_TONE = { DELIVERING: "text-gold-bright", DELIVERED: "text-success", FAILED: "text-ember", REFUNDED: "text-muted" } as const;
+const CASH_TONE = { SENDING: "text-gold-bright", WAITING: "text-gold-bright", DELIVERED: "text-success", FAILED: "text-ember", CANCELLING: "text-muted", REFUNDED: "text-muted" } as const;
 /** Accent per tier level, so 19 / 49 / 99 read as a ladder at a glance. */
 const LEVEL_ACCENT = ["#c08457", "#c9cfd8", "#f1cf7a", "#a982ff"];
 
@@ -29,11 +33,11 @@ export default async function ShopPage({ params, searchParams }: PageProps<"/[lo
   setRequestLocale(locale);
   if (!(await isShopEnabled())) notFound();
 
-  const [t, sp, session, packs] = await Promise.all([getTranslations("shop"), searchParams, auth(), shopPacksOnSale()]);
+  const [t, tc, sp, session, packs, cash, cashCfg] = await Promise.all([getTranslations("shop"), getTranslations("cash"), searchParams, auth(), shopPacksOnSale(), cashPacks(), cashSettings()]);
   const userId = session?.user?.id;
-  const [state, balance, history] = userId
-    ? await Promise.all([shopStateForUser(userId, packs), creditBalance(userId), myPurchases(userId)])
-    : [null, 0, []];
+  const [state, balance, history, cashIds, cashHistory] = userId
+    ? await Promise.all([shopStateForUser(userId, packs), creditBalance(userId), myPurchases(userId), cashAccounts(userId), myCashPurchases(userId)])
+    : [null, 0, [], [], []];
   const infos = await getItemInfos(packs.flatMap((p) => p.tiers.flatMap((tier) => (tier.items as RewardItem[]).map((i) => i.itemId))));
   const nf = new Intl.NumberFormat(locale === "th" ? "th-TH" : "en-US");
   const tt = t as unknown as { has(k: string): boolean; (k: string): string };
@@ -82,7 +86,46 @@ export default async function ShopPage({ params, searchParams }: PageProps<"/[lo
         </p>
       )}
 
-      {packs.length === 0 && <p className="panel mt-8 p-8 text-center text-muted">{t("empty")}</p>}
+      {cash.length > 0 && (
+        <div className="mt-10">
+          <h2 className="font-display text-2xl text-gilded">{tc("title")}</h2>
+          <p className="mt-1 text-sm text-muted">{tc("intro", { rate: cashCfg.rate })}</p>
+          {userId ? (
+            <CashPacks
+              packs={cash.map((p) => ({
+                ...p,
+                cashText: tc("cc", { cash: p.cash }),
+                confirm: tc("confirm", { cash: p.cash }),
+                notEnough: tc("notEnough", { missing: Math.max(10, p.baht - balance) }),
+              }))}
+              accounts={cashIds}
+              balance={balance}
+              formKey={randomUUID()}
+              locale={locale}
+              t={{ sendTo: tc("sendTo"), agree: tc("agree"), baht: tc("baht") }}
+            />
+          ) : (
+            <>
+              <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+                {cash.map((p) => (
+                  <li key={p.baht} className="panel px-3 py-5 text-center">
+                    <span className="block text-2xl font-semibold text-gold-bright tabular-nums">{tc("cc", { cash: p.cash })}</span>
+                    <span className="mt-1 block text-sm text-muted tabular-nums">
+                      {nf.format(p.baht)} {tc("baht")}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/login" className="btn-gold mt-4">
+                {tc("login")}
+              </Link>
+            </>
+          )}
+          <p className="mt-3 text-xs text-faint">{tc("note")}</p>
+        </div>
+      )}
+
+      {packs.length === 0 && cash.length === 0 && <p className="panel mt-8 p-8 text-center text-muted">{t("empty")}</p>}
 
       {packs.map((pack) => (
         <div key={pack.id} className="mt-10">
@@ -169,6 +212,25 @@ export default async function ShopPage({ params, searchParams }: PageProps<"/[lo
       ))}
 
       {packs.length > 0 && <p className="mt-6 text-xs text-faint">{t("deliveryNote")}</p>}
+
+      {cashHistory.length > 0 && (
+        <div className="panel mt-10 p-6">
+          <h2 className="mb-3 font-medium">{tc("history")}</h2>
+          <ul className="divide-y divide-line text-sm">
+            {cashHistory.map((h) => (
+              <li key={h.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                <span className="min-w-0">
+                  {tc("cc", { cash: h.cash })} → {h.gameUsername}
+                  <span className="block text-xs text-faint">
+                    {fmtTime(h.createdAt, locale)} · {nf.format(h.price)} {tc("baht")}
+                  </span>
+                </span>
+                <span className={`text-xs ${CASH_TONE[h.status]}`}>{tc(`status.${h.status}`)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {history.length > 0 && (
         <div className="panel mt-10 p-6">

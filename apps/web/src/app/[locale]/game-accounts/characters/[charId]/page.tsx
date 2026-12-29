@@ -24,7 +24,7 @@ export default async function CharacterItemsPage({ params }: PageProps<"/[locale
 
   const id = Number(charId);
   if (!Number.isInteger(id) || id <= 0) notFound();
-  const [t, view] = await Promise.all([getTranslations("items"), characterItemsForUser(session.user.id, id)]);
+  const [t, view] = await Promise.all([getTranslations("items"), characterItemsForUser(session.user.id, id, locale)]);
   if (!view) notFound();
   const { character: c } = view;
 

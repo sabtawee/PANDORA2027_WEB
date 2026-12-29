@@ -36,6 +36,23 @@ export async function ensureSyncLog(db: Pool) {
       PRIMARY KEY (idempotency_key, part),
       KEY char_id (char_id)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`);
+  // Cash Points bought on the web; the web_cash NPC pays them. The same table as in npc/addon/systems/web_cash.txt.
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS web_cash_delivery (
+      id          INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      ref         VARCHAR(64)  NOT NULL,
+      account_id  INT UNSIGNED NOT NULL,
+      amount      INT UNSIGNED NOT NULL,
+      state       TINYINT      NOT NULL DEFAULT 0,
+      reported    TINYINT      NOT NULL DEFAULT 0,
+      char_id     INT UNSIGNED NULL,
+      cash_before INT          NULL,
+      created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      paid_at     DATETIME     NULL,
+      UNIQUE KEY ref (ref),
+      KEY account (account_id, state),
+      KEY pending (state, reported)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`);
   // Reloads asked of the map server; the web_reload NPC (npc/custom/web_reload.txt) runs them.
   await db.query(`
     CREATE TABLE IF NOT EXISTS web_reload_request (

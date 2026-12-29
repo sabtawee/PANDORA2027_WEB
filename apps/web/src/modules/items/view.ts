@@ -90,7 +90,7 @@ const categoryOf = (type: string): ItemCategory => {
   return USABLE.has(t) ? "usable" : EQUIP.has(t) ? "equip" : "etc";
 };
 
-function toView(row: GameItem, info: ItemInfo | undefined, infos: Map<number, ItemInfo>): ItemView {
+function toView(row: GameItem, info: ItemInfo | undefined, infos: Map<number, ItemInfo>, thai: boolean): ItemView {
   const crafted = SPECIAL_CARD0.has(row.card0);
   const slots = info?.slots ?? 0;
   const cardIds = crafted ? [] : [row.card0, row.card1, row.card2, row.card3].filter((c) => c > 0);
@@ -132,16 +132,17 @@ function toView(row: GameItem, info: ItemInfo | undefined, infos: Map<number, It
     cards,
     crafted,
     options: Array.isArray(row.options) ? (row.options as ItemView["options"]) : [],
-    desc: unidentified ? [] : (info?.desc ?? []),
+    // Items without a Thai text show the English one
+    desc: unidentified ? [] : ((thai && info?.th) || info?.desc || []),
     known: !!info,
   };
 }
 
-/** Resolve names/icons for a set of item rows (cards included). */
-export async function toItemViews(rows: GameItem[]): Promise<ItemView[]> {
+/** Resolve names, icons and descriptions (Thai or English) for a set of item rows (cards included). */
+export async function toItemViews(rows: GameItem[], locale: string): Promise<ItemView[]> {
   const ids = rows.flatMap((r) => [r.itemId, r.card0, r.card1, r.card2, r.card3]);
   const infos = await getItemInfos(ids);
-  return rows.map((r) => toView(r, infos.get(r.itemId), infos));
+  return rows.map((r) => toView(r, infos.get(r.itemId), infos, locale === "th"));
 }
 
 /** Worn items per equipment slot. One item can fill several slots (e.g. top+mid headgear). */

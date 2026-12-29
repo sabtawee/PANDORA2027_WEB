@@ -53,6 +53,10 @@ export default async function LeaderboardPage({ params }: PageProps<"/[locale]/l
     <section className="mx-auto max-w-4xl px-4 py-12">
       <h1 data-reveal className="text-center font-display text-3xl text-gilded sm:text-4xl">{t("title")}</h1>
       <p className="mx-auto mt-3 max-w-xl text-center text-muted">{t("subtitle")}</p>
+      <nav className="mt-5 flex flex-wrap justify-center gap-2 text-sm">
+        <Link href="/war" className="rounded-full border border-line px-4 py-1.5 text-muted hover:text-text">{t("war")}</Link>
+        <Link href="/pvp" className="rounded-full border border-line px-4 py-1.5 text-muted hover:text-text">{t("pvp")}</Link>
+      </nav>
       {prize && (
         <p className="mx-auto mt-5 max-w-xl rounded-lg border border-gold/40 bg-gold/5 px-4 py-3 text-center text-sm text-gold-bright">
           🏆 {prize}

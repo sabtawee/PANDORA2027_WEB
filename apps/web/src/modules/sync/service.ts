@@ -10,6 +10,7 @@ import {
 import { prisma } from "@/core/db/prisma";
 import type { Prisma, SyncJob } from "@/generated/prisma/client";
 import { onTradeJobDone, onTradeJobFailed, shouldAbandonJob } from "@/modules/market/service";
+import { cashJobBlocked, onCashJobDone, onCashJobFailed } from "@/modules/cash/service";
 import { onShopJobDone, onShopJobFailed, shopJobBlocked } from "@/modules/shop/service";
 
 /** Give up after this many attempts; an admin can retry by hand later. */
@@ -116,10 +117,11 @@ export async function ackJob(id: string, ack: SyncJobAck): Promise<AckOutcome> {
       await onDone(tx, job, ack.result);
       await onTradeJobDone(tx, job, ack.result);
       await onShopJobDone(tx, job);
+      await onCashJobDone(tx, job);
       return "ok";
     }
 
-    const giveUp = ack.retry === false || job.attempts >= MAX_ATTEMPTS || (await shouldAbandonJob(tx, job)) || Boolean(await shopJobBlocked(tx, job));
+    const giveUp = ack.retry === false || job.attempts >= MAX_ATTEMPTS || (await shouldAbandonJob(tx, job)) || Boolean((await shopJobBlocked(tx, job)) ?? (await cashJobBlocked(tx, job)));
     const error = (ack.error ?? "unknown error").slice(0, 2000);
     await tx.syncJob.update({
       where: { id },
@@ -131,6 +133,7 @@ export async function ackJob(id: string, ack: SyncJobAck): Promise<AckOutcome> {
       await onFailed(tx, job, error);
       await onTradeJobFailed(tx, job, error);
       await onShopJobFailed(tx, job, error);
+      await onCashJobFailed(tx, job, error);
     }
     return "ok";
   });

@@ -163,6 +163,8 @@
     "cta": "Pre-register now"
   },
   "leaderboard": {
+    "war": "War season",
+    "pvp": "Party PvP 3v3",
     "title": "Top Inviters",
     "subtitle": "Counts friends who registered through your link and joined our Discord",
     "weekly": "This week",
@@ -172,6 +174,26 @@
     "friends": "{count, number} {count, plural, one {friend} other {friends}}",
     "empty": "No one on the board yet — be the first",
     "cta": "Get my invite link"
+  },
+  "war": {
+    "title": "War season",
+    "subtitle": "Guild ranking of the War of Emperium, every Friday 21:00-22:00 (Thailand time)",
+    "seasons": "Choose a season",
+    "season": "Season {id}",
+    "running": "Running",
+    "finished": "Finished",
+    "rounds": "{count, number} {count, plural, one {round} other {rounds}} counted",
+    "empty": "No guild has points in this season yet",
+    "none": "The first season has not started yet",
+    "rank": "#",
+    "guild": "Guild",
+    "points": "Points",
+    "ends": "Held at the end",
+    "holds": "Hold points",
+    "hint": "10 points for a castle held at the end, 1 for every 10 minutes, 1 for breaking the Emperium (up to 3 per castle and round)",
+    "hall": "Hall of fame",
+    "noChampion": "No champion yet",
+    "pointsOf": "{count, number} points"
   },
   "pvp": {
     "title": "Party PvP 3v3 ranking",
@@ -558,7 +580,7 @@
   },
   "wallet": {
     "title": "Credit wallet",
-    "intro": "Credits buy donate packs and game IDs on the market (site only, no cash-out).",
+    "intro": "Credits buy CC, item packs and game IDs on the market (no cash-out).",
     "balance": "Balance",
     "topupTitle": "Top up",
     "topupHint": "Transfer to the account below and attach the slip. Staff check it and add the credits (1 THB = 1 credit).",
@@ -583,7 +605,9 @@
       "REFUND": "Refund",
       "SALE": "ID sale",
       "SHOP_PURCHASE": "Donate pack",
-      "SHOP_REFUND": "Pack refund"
+      "SHOP_REFUND": "Pack refund",
+      "CASH_PURCHASE": "CC purchase",
+      "CASH_REFUND": "CC refund"
     },
     "ok": {
       "topup": "Request sent. Staff will check it soon."
@@ -782,9 +806,31 @@
       "off": "Not open yet"
     }
   },
+  "cash": {
+    "title": "Buy CC",
+    "intro": "1 baht = {rate, number} CC, for the Cash Shop in the game. The CC goes straight to the ID you choose.",
+    "cc": "{cash, number} CC",
+    "baht": "baht",
+    "sendTo": "Game ID",
+    "agree": "I checked the ID and the amount, and understand that CC already in the game can't be refunded",
+    "confirm": "Buy {cash, number} CC",
+    "notEnough": "Top up {missing, number} baht more",
+    "login": "Sign in to buy",
+    "note": "If the ID is online, the CC arrives in under half a minute. Otherwise it arrives at the next login.",
+    "history": "CC purchases",
+    "packs": "Item packs",
+    "status": {
+      "SENDING": "Sending",
+      "WAITING": "Waiting for login",
+      "DELIVERED": "In the game",
+      "FAILED": "Failed (staff is checking)",
+      "CANCELLING": "Refunding",
+      "REFUNDED": "Refunded"
+    }
+  },
   "shop": {
     "title": "Donate packs",
-    "intro": "Support the server and get items in game. Pay with site credits (1 THB = 1 credit), then pick the game ID and character that receives them.",
+    "intro": "Support the server and get CC or items in the game. Pay with site credits (1 THB = 1 credit).",
     "balance": "Your credits",
     "topup": "Top up",
     "resetsAt": "Resets {date}",
@@ -820,9 +866,13 @@
       "REFUNDED": "Refunded"
     },
     "ok": {
-      "bought": "Done! The items are on their way to the character's RoDEX mailbox."
+      "bought": "Done! The items are on their way to the character's RoDEX mailbox.",
+      "cash": "Done! The CC is on its way to your ID."
     },
     "err": {
+      "changed": "The rate just changed. Check the new CC amount before you buy.",
+      "twice": "This was already bought. See its status in the history below.",
+      "form": "This page expired. Please try again.",
       "disabled": "Packs are switched off",
       "banned": "This account is suspended",
       "notOnSale": "This tier is no longer on sale",

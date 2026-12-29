@@ -56,7 +56,7 @@ export default async function WalletPage({ params, searchParams }: PageProps<"/[
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block text-sm">
               <span className="text-muted">{t("amount")}</span>
-              <input type="number" name="amount" required min={TOPUP_MIN} max={TOPUP_MAX} className={fieldCls} />
+              <input type="number" name="amount" required min={TOPUP_MIN} max={TOPUP_MAX} defaultValue={typeof sp.amount === "string" && /^\d{1,6}$/.test(sp.amount) ? sp.amount : undefined} className={fieldCls} />
             </label>
             <label className="block text-sm">
               <span className="text-muted">{t("reference")}</span>

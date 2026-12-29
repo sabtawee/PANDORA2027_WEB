@@ -345,7 +345,7 @@ const th = {
     ],
     special: {
       title: "รางวัลสาย Special",
-      body: `รางวัลมี 2 สาย สาย Basic รับได้ทุกคน ส่วนสาย Special ต้องใช้ Kafra Membership Special Key 1 ดอก ซึ่งได้ฟรีจากรางวัล Basic เลเวล ${facts.keyLevel} หรือซื้อใน Cash Shop ถ้าอยากเปิดก่อน เปิดแล้วกดรับของสาย Special ย้อนหลังตั้งแต่เลเวลแรกได้`,
+      body: `รางวัลมี 2 สาย สาย Basic รับได้ทุกคน ส่วนสาย Special ต้องใช้ Kafra Membership Special Key 1 ดอก ซึ่งได้ฟรีจากรางวัล Basic เลเวล ${facts.keyLevel} เปิดแล้วกดรับของสาย Special ย้อนหลังตั้งแต่เลเวลแรกได้`,
     },
     missions: "ภารกิจทั้งหมด",
     tabs: {
@@ -371,7 +371,7 @@ const th = {
       "เตรียมช่องว่างและน้ำหนักในกระเป๋าก่อนกดรับของหลายเลเวลพร้อมกัน",
     ],
     faq: [
-      { q: "ต้องเติมเงินไหม", a: `ไม่ต้อง ทั้งสองสายเล่นได้ฟรี กุญแจสาย Special ได้จากเลเวล ${facts.keyLevel} ส่วนกุญแจใน Cash Shop มีไว้สำหรับคนที่อยากเปิดก่อน` },
+      { q: "ต้องเติมเงินไหม", a: `ไม่ต้อง ทั้งสองสายเล่นได้ฟรี กุญแจสาย Special ได้จากเลเวล ${facts.keyLevel}` },
       { q: "EXP สมาชิกคือ EXP ตัวละครไหม", a: "คนละส่วนกัน EXP สมาชิกใช้เพิ่มเลเวลสมาชิกเท่านั้น" },
       { q: "จบกิจกรรมแล้วตั๋วที่เหลือทำอย่างไร", a: "แลกของให้หมดก่อนวันสุดท้ายที่ระบุไว้ด้านบน หลังจากนั้นร้านแลกตั๋วจะปิด" },
     ] satisfies Faq[],
@@ -994,7 +994,7 @@ const en: GuideContent = {
     ],
     special: {
       title: "The Special track",
-      body: `There are two reward tracks. Basic is open to everybody. Special needs one Kafra Membership Special Key, a free Basic reward at level ${facts.keyLevel}. You can also buy it in the Cash Shop to unlock the track earlier. After unlocking it you can claim the Special rewards of all earlier levels too`,
+      body: `There are two reward tracks. Basic is open to everybody. Special needs one Kafra Membership Special Key, a free Basic reward at level ${facts.keyLevel}. After unlocking it you can claim the Special rewards of all earlier levels too`,
     },
     missions: "All missions",
     tabs: {
@@ -1020,7 +1020,7 @@ const en: GuideContent = {
       "Make room in your inventory before claiming several levels at once",
     ],
     faq: [
-      { q: "Do I have to pay?", a: `No, both tracks are free. The Special key comes from level ${facts.keyLevel}. The one in the Cash Shop only unlocks the track earlier` },
+      { q: "Do I have to pay?", a: `No, both tracks are free. The Special key comes from level ${facts.keyLevel}` },
       { q: "Is membership EXP the same as character EXP?", a: "No, it only raises your membership level" },
       { q: "What about tickets left after the event?", a: "Spend them before the last day shown above. The ticket shop closes after that" },
     ],

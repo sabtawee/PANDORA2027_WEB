@@ -30,6 +30,8 @@ export const SETTING_DEFAULTS = {
     /** Bank details shown on the top-up page */
     topupInfo: "",
   },
+  /** Cash Point packs on /shop. CC = baht × rate. Edited at /admin/shop/cash. */
+  "shop.cash": { enabled: true, rate: 10, packs: [100, 300, 500, 1000] as number[] },
   /** Written by the sync API each time the agent polls (not edited by hand). */
   "sync.agent": { lastSeenAt: null as string | null, ip: null as string | null },
   /** Last item_db upload from the agent (PULL_ITEM_DB), for /admin/item-db. Not edited by hand. */

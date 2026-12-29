@@ -3,7 +3,7 @@ import { prisma } from "@/core/db/prisma";
 import { equipmentSlots, toItemViews } from "./view";
 
 /** A character's items for its owner, or null if the character isn't theirs. */
-export async function characterItemsForUser(userId: string, charId: number) {
+export async function characterItemsForUser(userId: string, charId: number, locale: string) {
   const character = await prisma.gameCharacter.findFirst({
     where: { charId, account: { userId, status: "ACTIVE" } },
     include: { account: { select: { id: true, username: true, gameSyncedAt: true } } },
@@ -17,7 +17,7 @@ export async function characterItemsForUser(userId: string, charId: number) {
     },
     orderBy: { id: "asc" },
   });
-  const views = await toItemViews(rows);
+  const views = await toItemViews(rows, locale);
   const inv = views.filter((_, i) => rows[i].location === "INVENTORY");
   return {
     character,

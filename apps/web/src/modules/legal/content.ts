@@ -218,7 +218,8 @@ const terms: Record<Locale, LegalDoc> = {
       {
         heading: "5. เครดิตและการเติมเงิน",
         list: [
-          "เครดิตใช้ได้ภายในเว็บไซต์เท่านั้น อัตรา 1 บาท = 1 เครดิต ถอนเป็นเงินหรือโอนให้ผู้อื่นไม่ได้",
+          "เครดิตใช้ซื้อของบนเว็บไซต์เท่านั้น อัตรา 1 บาท = 1 เครดิต ถอนเป็นเงินหรือโอนให้ผู้อื่นไม่ได้",
+          "เครดิตใช้ซื้อ Cash Point (CC) เข้า ID เกมได้ตามเรทที่แสดงในหน้าแพ็กเติมเงิน CC ที่เข้าเกมแล้วแลกกลับเป็นเครดิตหรือเงินไม่ได้",
           "การเติมเครดิตจะสำเร็จเมื่อทีมงานตรวจสลิปแล้ว สลิปปลอม แก้ไข หรือใช้ซ้ำ จะถูกปฏิเสธและอาจถูกระงับบัญชี",
           "ไม่คืนเงินสำหรับเครดิตที่เติมสำเร็จแล้ว ยกเว้นกรณีความผิดพลาดของระบบหรือกฎหมายกำหนด",
         ],
@@ -298,7 +299,8 @@ const terms: Record<Locale, LegalDoc> = {
       {
         heading: "5. Credits and top-ups",
         list: [
-          "Credits can be used on the website only, at 1 baht = 1 credit. They cannot be withdrawn as cash or transferred to others.",
+          "Credits can only be spent on the website, at 1 baht = 1 credit. They cannot be withdrawn as cash or transferred to others.",
+          "Credits can buy Cash Points (CC) for a game ID at the rate shown on the donate pack page. CC already in the game cannot be turned back into credits or money.",
           "A top-up completes once staff have checked the slip. Fake, edited or reused slips are rejected and may lead to suspension.",
           "Credits that have been topped up are non-refundable, except for system errors or where the law requires.",
         ],

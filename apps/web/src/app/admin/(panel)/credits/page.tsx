@@ -15,7 +15,7 @@ export default async function AdminCreditsPage({ searchParams }: PageProps<"/adm
 
   return (
     <>
-      <PageTitle sub="ผู้เล่นโอนเงินแล้วแนบสลิป · ตรวจยอดเข้าบัญชีจริงก่อนกดเติม (1 บาท = 1 เครดิต) · เครดิตใช้ในเว็บเท่านั้น ถอนไม่ได้">เติมเครดิต</PageTitle>
+      <PageTitle sub="ผู้เล่นโอนเงินแล้วแนบสลิป · ตรวจยอดเข้าบัญชีจริงก่อนกดเติม (1 บาท = 1 เครดิต) · เครดิตใช้ซื้อ CC แพ็ก และ ID ถอนไม่ได้">เติมเครดิต</PageTitle>
       {typeof sp.done === "string" && <p className="mb-4 rounded-md border border-success/40 bg-success/10 px-3 py-2 text-sm text-success">{sp.done} ✓</p>}
       {typeof sp.err === "string" && <p className="mb-4 rounded-md border border-ember/40 bg-ember/10 px-3 py-2 text-sm text-ember">{sp.err}</p>}
 

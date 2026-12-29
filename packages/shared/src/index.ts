@@ -15,6 +15,8 @@ export const SYNC_JOB_TYPES = [
   "TRANSFER_ACCOUNT",
   "PULL_ITEM_DB",
   "APPLY_ITEM_DB",
+  "DELIVER_CASH",
+  "CANCEL_CASH",
 ] as const;
 
 export type SyncJobType = (typeof SYNC_JOB_TYPES)[number];
@@ -68,6 +70,27 @@ export interface BanPayload {
   until: number;
 }
 
+/**
+ * DELIVER_CASH puts Cash Points in the game's queue (web_cash_delivery); the
+ * web_cash NPC adds them when the ID is online. CANCEL_CASH drops them again
+ * if they were not paid yet.
+ */
+export interface CashPayload {
+  /** CashPurchase.id */
+  ref: string;
+  rathenaAccountId: number;
+  amount: number;
+}
+
+/** amount: Cash Points in one purchase; push: rows in one CashPush */
+export const CASH_MAX = { amount: 10_000_000, push: 200 } as const;
+
+/** Agent → web: purchases the game has paid */
+export interface CashPush {
+  /** paidAt in Unix seconds */
+  paid: { ref: string; paidAt: number }[];
+}
+
 export type SyncJobPayloadMap = {
   CREATE_GAME_ACCOUNT: CreateGameAccountPayload;
   CHANGE_PASSWORD: ChangePasswordPayload;
@@ -79,6 +102,8 @@ export type SyncJobPayloadMap = {
   TRANSFER_ACCOUNT: TransferAccountPayload;
   PULL_ITEM_DB: PullItemDbPayload;
   APPLY_ITEM_DB: ApplyItemDbPayload;
+  DELIVER_CASH: CashPayload;
+  CANCEL_CASH: CashPayload;
 };
 
 // ───────────────────────────── Item DB editor ─────────────────────────────
@@ -193,6 +218,10 @@ export const SYNC_ERRORS = {
   /** DELIVER_REWARD: the character is gone, being deleted, or not on that account */
   CHAR_NOT_FOUND: "CHAR_NOT_FOUND",
   BAD_PAYLOAD: "BAD_PAYLOAD",
+  /** CANCEL_CASH: the game already added the points */
+  ALREADY_PAID: "ALREADY_PAID",
+  /** DELIVER_CASH: the purchase was cancelled before */
+  CANCELLED: "CANCELLED",
 } as const;
 
 /** Game username/password rules. Both the web form and the agent enforce them. */
@@ -210,6 +239,10 @@ export const SYNC_API = {
   itemDb: "/api/sync/item-db",
   /** Agent → web: weekly Party PvP ranking (POST PvpPush) */
   pvp: "/api/sync/pvp",
+  /** Agent → web: War season ranking (POST WarPush) */
+  war: "/api/sync/war",
+  /** Agent → web: Cash Points the game has paid (POST CashPush) */
+  cash: "/api/sync/cash",
 } as const;
 
 // ───────────────────────────── Game → Web snapshots ─────────────────────────────
@@ -310,3 +343,30 @@ export interface PvpPush {
 }
 
 export const PVP_TOP = 20;
+
+/** One guild in a War season, best first */
+export interface WarRankRow {
+  guild: string;
+  points: number;
+  /** Castles owned at the end of a War */
+  ends: number;
+  /** 10-minute marks as owner */
+  holds: number;
+}
+
+export interface WarSeasonSnapshot {
+  id: number;
+  /** First and last day in Thai time, "2026-12-21" */
+  startsOn: string;
+  endsOn: string;
+  finished: boolean;
+  /** Rounds that counted */
+  rounds: number;
+  rows: WarRankRow[];
+}
+
+export interface WarPush {
+  seasons: WarSeasonSnapshot[];
+}
+
+export const WAR_TOP = 20;

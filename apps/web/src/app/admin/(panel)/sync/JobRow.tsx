@@ -16,6 +16,8 @@ export const TYPE_LABEL: Record<string, string> = {
   TRANSFER_ACCOUNT: "ส่งมอบ ID",
   PULL_ITEM_DB: "ดึง Item DB",
   APPLY_ITEM_DB: "Publish Item DB",
+  DELIVER_CASH: "ส่ง CC",
+  CANCEL_CASH: "ยกเลิก CC (คืนเครดิต)",
 };
 const ERROR_LABEL: Record<string, string> = {
   USERNAME_TAKEN: "ID นี้มีในเกมแล้ว",
@@ -23,6 +25,8 @@ const ERROR_LABEL: Record<string, string> = {
   WRONG_PASSWORD: "รหัสผ่านผู้ขายไม่ถูกต้อง",
   ACCOUNT_ONLINE: "ID ยังออนไลน์อยู่",
   NOT_LOCKED: "ID ไม่ได้ถูกล็อก",
+  ALREADY_PAID: "CC เข้าเกมแล้ว",
+  CANCELLED: "ยกเลิกไปแล้ว",
 };
 
 /** One sync job with its Sync now / Cancel buttons. Used on the Sync page and the user page. */

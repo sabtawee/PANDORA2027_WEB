@@ -6,12 +6,14 @@
 import type { SyncJobAck, SyncJobDTO, SyncJobType } from "@pandora/shared";
 import { loadConfig } from "./env.ts";
 import { closeGameDb, gameDb } from "./game-db.ts";
+import { reportPaidCash } from "./handlers/cash.ts";
 import { PermanentError } from "./handlers/errors.ts";
 import { handlers, supportedTypes } from "./handlers/index.ts";
 import { syncGameData } from "./game-data.ts";
 import { ensureSyncLog } from "./handlers/sync-log.ts";
 import { ensureWebFile } from "./item-db.ts";
 import { syncPvp } from "./pvp.ts";
+import { syncWar } from "./war.ts";
 import { webClient } from "./web-client.ts";
 
 const BATCH = 10;
@@ -37,6 +39,12 @@ async function maybeSyncGameData() {
     if (n) log(`party pvp ranking: sent ${n} week(s)`);
   } catch (err) {
     log("party pvp sync failed:", (err as Error).message);
+  }
+  try {
+    const n = await syncWar((seasons) => web.pushWar(seasons));
+    if (n) log(`war season ranking: sent ${n} season(s)`);
+  } catch (err) {
+    log("war season sync failed:", (err as Error).message);
   }
 }
 
@@ -86,6 +94,12 @@ async function main() {
       full = jobs.length === BATCH;
     } catch (err) {
       log("poll failed:", (err as Error).message);
+    }
+    try {
+      const n = await reportPaidCash((paid) => web.pushCashPaid(paid));
+      if (n) log(`cash points: ${n} purchase(s) paid in game`);
+    } catch (err) {
+      log("cash report failed:", (err as Error).message);
     }
     await maybeSyncGameData();
     if (!full) await sleep(cfg.pollMs); // a full batch means more may be waiting
