@@ -16,6 +16,7 @@ export const TYPE_LABEL: Record<string, string> = {
   TRANSFER_ACCOUNT: "ส่งมอบ ID",
   PULL_ITEM_DB: "ดึง Item DB",
   APPLY_ITEM_DB: "Publish Item DB",
+  APPLY_ITEM_COLLECTION: "สมุดสะสมไอเท็ม",
   DELIVER_CASH: "ส่ง CC",
   CANCEL_CASH: "ยกเลิก CC (คืนเครดิต)",
 };

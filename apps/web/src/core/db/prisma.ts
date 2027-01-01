@@ -15,7 +15,10 @@ function getClient(): PrismaClient {
   if (!url) throw new Error("DATABASE_URL is not set");
   // Rebuild if .env changed while `next dev` was running (it reloads env, not globals),
   // or `prisma generate` produced a new client class (new models after a migration).
-  if (!globalForPrisma.prisma || globalForPrisma.prismaUrl !== url || globalForPrisma.prismaClass !== PrismaClient) {
+  // Only in dev: a production build holds several copies of the class (one per bundle), and
+  // replacing the client for each of them closed the pool while another page was using it.
+  const newClass = process.env.NODE_ENV !== "production" && globalForPrisma.prismaClass !== PrismaClient;
+  if (!globalForPrisma.prisma || globalForPrisma.prismaUrl !== url || newClass) {
     void globalForPrisma.prisma?.$disconnect();
     globalForPrisma.prisma = createClient(url);
     globalForPrisma.prismaUrl = url;

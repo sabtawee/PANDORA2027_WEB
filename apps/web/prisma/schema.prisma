@@ -428,6 +428,7 @@ enum SyncJobType {
   APPLY_ITEM_DB
   DELIVER_CASH
   CANCEL_CASH
+  APPLY_ITEM_COLLECTION
 }
 
 enum SyncJobStatus {
@@ -843,6 +844,60 @@ model ItemDbRelease {
   note        String?  @db.VarChar(255)
   /// SyncJob.idempotencyKey ("item-db:<id>")
   jobKey      String   @unique @db.VarChar(128)
+  createdById String?
+  createdAt   DateTime @default(now())
+}
+
+// ───────────────────────────── Item Collection (in-game book) ─────────────────────────────
+
+/// One set as the staff edits it. Nothing here is live before it is sent (ItemColRelease).
+/// The id is also the set_id in the game and is never used again: player progress hangs on it.
+model ItemColSet {
+  id          Int      @id @default(autoincrement())
+  sort        Int      @default(0)
+  enabled     Boolean  @default(false)
+  title       String   @db.VarChar(100)
+  description String   @default("") @db.VarChar(255)
+  /// [{ itemId, amount }]
+  items       Json
+  /// [{ bonus, param, value }]
+  rewards     Json
+  updatedById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+/// One "send to the game": every set as it was sent
+model ItemColRelease {
+  id          Int      @id @default(autoincrement())
+  sets        Json
+  /// SyncJob.idempotencyKey ("item-collection:<id>")
+  jobKey      String   @unique @db.VarChar(128)
+  createdById String?
+  createdAt   DateTime @default(now())
+}
+
+// ───────────────────────────── Monsters per map ─────────────────────────────
+
+/// What the staff wants different from the NPC files, for one monster on one map. Not in the game before the script is pasted there.
+model MobSpawnEdit {
+  map         String   @db.VarChar(16)
+  mobId       Int
+  /// null = as in the NPC files, 0 = none
+  amount      Int?
+  /// seconds, null = as in the NPC files
+  respawn     Int?
+  updatedById String?
+  updatedAt   DateTime @updatedAt
+
+  @@id([map, mobId])
+}
+
+/// The numbers that are in the game: stored when the staff says the script was pasted and loaded
+model MobSpawnRelease {
+  id          Int      @id @default(autoincrement())
+  /// [{ map, mobId, amount, respawn }]
+  entries     Json
   createdById String?
   createdAt   DateTime @default(now())
 }

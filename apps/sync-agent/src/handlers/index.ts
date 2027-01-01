@@ -4,6 +4,7 @@ import { lockAccount, transferAccount, unlockAccount } from "./account-lock.ts";
 import { cancelCash, deliverCash } from "./cash.ts";
 import { createGameAccount } from "./create-account.ts";
 import { deliverReward } from "./deliver-reward.ts";
+import { applyItemCollection } from "./item-collection.ts";
 import { applyItemDb, pullItemDb } from "./item-db.ts";
 
 type Handler<T extends SyncJobType> = (job: SyncJobDTO<T>, cfg: AgentConfig) => Promise<Record<string, unknown>>;
@@ -22,6 +23,7 @@ export const handlers: { [T in SyncJobType]?: Handler<T> } = {
   APPLY_ITEM_DB: async (job, cfg) => ({ ...(await applyItemDb(job, cfg)) }),
   DELIVER_CASH: async (job) => ({ ...(await deliverCash(job)) }),
   CANCEL_CASH: async (job) => ({ ...(await cancelCash(job)) }),
+  APPLY_ITEM_COLLECTION: async (job, cfg) => ({ ...(await applyItemCollection(job, cfg)) }),
 };
 
 export const supportedTypes = Object.keys(handlers) as SyncJobType[];

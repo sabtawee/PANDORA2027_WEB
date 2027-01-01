@@ -125,8 +125,8 @@ location = /patch/latest.txt {
 ให้รันบนเครื่องที่มีทั้งสองโฟลเดอร์ (เช่นเครื่อง dev):
 
 ```bash
-npm run items:build -w web -- --server D:/Github/PANDORA2027_SV --client D:/RO/RO-FREE-2026-12-16/RO-FREE-2026-12-16/Client --out ./item-assets
-npm run mobs:build -w web -- --server D:/Github/PANDORA2027_SV --client D:/RO/Game_20261112 --out ./item-assets
+npm run items:build -w web -- --server D:/Github/PANDORA2027_RA --client D:/RO/RO-FREE-2026-12-16/RO-FREE-2026-12-16/Client --out ./item-assets
+npm run mobs:build -w web -- --server D:/Github/PANDORA2027_RA --client D:/RO/Game_20261112 --out ./item-assets
 ```
 
 ทั้งสองสคริปต์อ่านโหมด pre-renewal / renewal จาก `src/config/renewal.hpp` ของเซิร์ฟเอง
@@ -198,9 +198,9 @@ rAthena ตั้ง `use_sql_db: no` ไว้ item_db จึงเป็นไ
 - `apps/sync-agent/.env`:
   - `RATHENA_DIR=/path/to/rathena` — โฟลเดอร์ rAthena บนเครื่องที่ agent รัน
   - `RATHENA_MODE=renewal` (หรือ `prerenewal` ถ้าคอมไพล์ด้วย `PRERE`)
-- ฝั่ง rAthena (มีใน repo PANDORA2027_SV แล้ว):
+- ฝั่ง rAthena (มีใน repo PANDORA2027_RA แล้ว):
   - `db/import/item_db.yml` ต้องมี `Footer.Imports` → `db/import/item_db_web.yml` (agent จะไม่ยอมเขียนถ้าไม่มี)
-  - `npc/addon/systems/web_reload.txt` โหลดใน `npc/scripts_custom.conf` — สร้างตาราง `web_reload_request` เอง
+  - `npc/pandora/addon/systems/web_reload.txt` โหลดใน `npc/pandora/scripts_pandora.conf` — สร้างตาราง `web_reload_request` เอง
     และเช็คคำขอทุก 10 วิ (ใช้ SQL connection ของ map-server = DB เกม)
   - `item_db_web.yml` อยู่ใน `.gitignore` — agent สร้างไฟล์เปล่าให้ตอนเริ่มทำงาน
 - user ที่รัน agent ต้องเขียนไฟล์ใน `db/import/` ได้
@@ -210,3 +210,30 @@ rAthena ตั้ง `use_sql_db: no` ไว้ item_db จึงเป็นไ
 
 ข้อควรรู้: ชื่อ คำอธิบาย และรูปที่ผู้เล่นเห็นมาจาก client (itemInfo/GRF) — แก้จากเว็บไม่เปลี่ยน ·
 ไอเทม ID ใหม่ต้อง patch client ด้วย · Script ที่ผิด rAthena จะแจ้งใน log ของ map-server ตอน reload
+
+## สมุดสะสมไอเท็ม (`/admin/item-collection`)
+
+แก้เป็น draft → **ส่งเข้าเกม** → agent เขียนตาราง `itemcol_*` ใน DB เกมและก๊อปรูปไอเท็ม → map-server โหลดเอง ไม่ต้องรีสตาร์ต
+
+ตั้งค่าครั้งแรก:
+
+- เว็บ: `npm run db:deploy -w web` แล้ว build ใหม่ (มีชุดตัวอย่าง 3 ชุด ปิดไว้)
+- เกม: ใช้ได้กับ repo PANDORA2027_RA เท่านั้น รัน `sql-files/pandora/item_collection.sql` ใน DB เกม
+- `apps/sync-agent/.env`: `RATHENA_DIR` และ DB เกมต้องชี้ไปที่ RA แล้วรีสตาร์ต agent
+- user ที่รัน agent ต้องเขียนไฟล์ใน `web_ui/cardcol/item/` ได้
+- กด "ดึง item_db" ก่อน 1 ครั้ง ช่องค้นหาไอเท็มใช้รายการนั้น
+
+สิทธิ์: Admin ขึ้นไป · ทุกการแก้และการส่งบันทึกใน Audit Log
+
+## มอนตามแมพ (`/admin/mob-spawn`)
+
+แก้แล้วบันทึก → คัดลอกสคริปต์ → วางทับ `npc/pandora/web_spawn.txt` ใน server → `@reloadscript` → กด "วางในเกมแล้ว"
+หน้า `/database` แสดงค่าใหม่ภายใน 10 วินาทีหลังกดยืนยัน ไม่ผ่าน sync agent
+
+ตั้งค่าครั้งแรก:
+
+- เว็บ: `npm run db:deploy -w web` แล้ว build ใหม่
+- เกม: ใช้ได้กับ repo PANDORA2027_RA เท่านั้น ใช้ map-server ที่มีคำสั่ง `webspawn`
+- ค่าเดิมมาจาก `item-assets/mobs` ถ้าไฟล์ NPC เปลี่ยนต้องรัน `mobs:build` ใหม่
+
+สิทธิ์: Admin ขึ้นไป · ทุกการแก้และการยืนยันบันทึกใน Audit Log

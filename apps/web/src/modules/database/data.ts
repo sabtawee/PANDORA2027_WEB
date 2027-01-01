@@ -2,6 +2,7 @@ import "server-only";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { itemAssetDir, itemImageUrl } from "@/modules/items/catalog";
+import { liveSpawns, withSpawns } from "@/modules/mob-spawn/live";
 import { WORLD_GROUPS, WORLD_SKIP, WORLD_TILES, worldMapNames } from "./world-layout";
 
 /**
@@ -112,10 +113,14 @@ const mobFile = cachedJson<{ builtAt?: string; mobs: Mob[] }>(path.join("mobs", 
 const dropFile = cachedJson<Record<string, [number, number, number][]>>(path.join("mobs", "drops.json"), {});
 const itemIndexFile = cachedJson<ItemRow[]>(path.join("items", "index.json"), []);
 
-let mobIndex: { src: Mob[]; byId: Map<number, Mob> } | null = null;
+let mobIndex: { file: Mob[]; world: object; release: string; src: Mob[]; byId: Map<number, Mob> } | null = null;
+/** The monsters as they are in the game: the built file with the numbers the staff sent from /admin/mob-spawn */
 async function mobs() {
-  const { mobs } = await mobFile();
-  if (mobIndex?.src !== mobs) mobIndex = { src: mobs, byId: new Map(mobs.map((m) => [m.id, m])) };
+  const [{ mobs: file }, world, live] = await Promise.all([mobFile(), worldFile(), liveSpawns()]);
+  if (mobIndex?.file !== file || mobIndex.world !== world || mobIndex.release !== live.release) {
+    const src = withSpawns(file, live.entries, world);
+    mobIndex = { file, world, release: live.release, src, byId: new Map(src.map((m) => [m.id, m])) };
+  }
   return mobIndex;
 }
 
@@ -316,12 +321,25 @@ export async function getWorldSections(): Promise<WorldSections> {
   };
 }
 
-let worldIndex: { mobs: Mob[]; world: object; maps: Record<string, WorldMap> } | null = null;
+type MapIndex = { mobs: Mob[]; world: object; maps: Record<string, WorldMap> } | null;
+let worldIndex: MapIndex = null;
+let fileIndex: MapIndex = null;
 
 /** Every map of world.json (and every spawn map) with the monsters that spawn there: MVPs first, then bosses, then by level. */
 export async function getWorldMaps(): Promise<Record<string, WorldMap>> {
   const [{ src }, world] = await Promise.all([mobs(), worldFile()]);
-  if (worldIndex?.mobs === src && worldIndex.world === world) return worldIndex.maps;
+  if (worldIndex?.mobs !== src || worldIndex.world !== world) worldIndex = { mobs: src, world, maps: buildMaps(src, world) };
+  return worldIndex.maps;
+}
+
+/** The same with the numbers of the NPC files only, for the editor */
+export async function getFileMaps(): Promise<Record<string, WorldMap>> {
+  const [{ mobs: src }, world] = await Promise.all([mobFile(), worldFile()]);
+  if (fileIndex?.mobs !== src || fileIndex.world !== world) fileIndex = { mobs: src, world, maps: buildMaps(src, world) };
+  return fileIndex.maps;
+}
+
+function buildMaps(src: Mob[], world: Record<string, { name?: string; img?: string }>): Record<string, WorldMap> {
   const maps: Record<string, WorldMap> = {};
   const entry = (map: string) => {
     const w = world[map];
@@ -338,6 +356,5 @@ export async function getWorldMaps(): Promise<Record<string, WorldMap>> {
   }
   const rank = (x: WorldMob) => (x.mvp ? 0 : x.boss ? 1 : 2);
   for (const e of Object.values(maps)) e.mobs.sort((a, b) => rank(a) - rank(b) || a.lv - b.lv || a.id - b.id);
-  worldIndex = { mobs: src, world, maps };
   return maps;
 }

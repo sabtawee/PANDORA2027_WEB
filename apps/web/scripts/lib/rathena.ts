@@ -6,11 +6,12 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
 
-/** True when src/config/renewal.hpp has `#define PRERE` active (the server is built pre-renewal). */
+/** True when the server is built pre-renewal: `#define PRERE` active in renewal.hpp, or in our own src/custom/defines_pre.hpp (PANDORA2027_RA). */
 export function detectPrerenewal(server: string): boolean {
-  const file = path.join(server, "src", "config", "renewal.hpp");
-  if (!existsSync(file)) return false;
-  return /^\s*#define\s+PRERE\b/m.test(readFileSync(file, "utf8"));
+  return ["src/config/renewal.hpp", "src/custom/defines_pre.hpp"].some((rel) => {
+    const file = path.join(server, rel);
+    return existsSync(file) && /^\s*#define\s+PRERE\b/m.test(readFileSync(file, "utf8"));
+  });
 }
 
 /** `--renewal` / `--prerenewal` win; otherwise the mode is read from the server source. */
@@ -34,6 +35,7 @@ export function loadYamlDb<T extends object>(
   rel: string,
   prerenewal: boolean,
   keyOf: (entry: T) => number | string | undefined,
+  merge: (old: T | undefined, next: T) => T = (old, next) => ({ ...old, ...next }),
 ): Map<number | string, T> {
   const out = new Map<number | string, T>();
   const seen = new Set<string>();
@@ -45,7 +47,7 @@ export function loadYamlDb<T extends object>(
     for (const it of doc?.Body ?? []) {
       const k = it && keyOf(it);
       if (k === undefined) continue;
-      out.set(k, { ...out.get(k), ...it });
+      out.set(k, merge(out.get(k), it));
     }
     for (const imp of doc?.Footer?.Imports ?? []) {
       if (imp.Mode && imp.Mode.toLowerCase() !== (prerenewal ? "prerenewal" : "renewal")) continue;

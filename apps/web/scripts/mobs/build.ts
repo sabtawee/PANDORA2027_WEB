@@ -1,7 +1,7 @@
 /**
  * Builds the monster database the web shows at /database/monsters.
  *
- *   npm run mobs:build -w web -- --server D:/Github/PANDORA2027_SV --client D:/RO/Game_20261112 --out ./item-assets
+ *   npm run mobs:build -w web -- --server D:/Github/PANDORA2027_RA --client D:/RO/Game_20261112 --out ./item-assets
  *   (add --no-images to refresh only the data and keep the pictures already in --out)
  *
  * Reads:
@@ -121,7 +121,7 @@ interface YamlRatio {
 export interface MobDropJson {
   /** item id */
   id: number;
-  /** final chance in 1/10000, after the server's drop-rate settings */
+  /** final chance in 1/10000, after the server's drop-rate settings (0.5 = 0.005%, MVP cards) */
   rate: number;
   noSteal?: boolean;
 }
@@ -132,7 +132,7 @@ export interface MobSpawnJson {
   /** minimap key: map/<key>.png */
   img?: string;
   count: number;
-  /** respawn delay in ms (0 = immediately) */
+  /** respawn delay in ms */
   delay: number;
 }
 
@@ -215,17 +215,28 @@ function groupOf(type: string | undefined): Group {
   }
 }
 
+/** Drop lists of a later file change single places (Index) or add to the list, like MobDatabase::parseDropNode. */
+function mergeMob(old: YamlMob | undefined, next: YamlMob): YamlMob {
+  const list = (a: YamlDrop[] = [], b: YamlDrop[] = []) => {
+    const out = [...a];
+    for (const d of b) {
+      if (d.Index === undefined) out.push(d);
+      else if (d.Index <= out.length) out[d.Index] = d;
+    }
+    return out;
+  };
+  return { ...old, ...next, Drops: list(old?.Drops, next.Drops), MvpDrops: list(old?.MvpDrops, next.MvpDrops) };
+}
+
 // ───────────────────────────── spawns ─────────────────────────────
 
 const SPAWN_RE = /^([\w@.-]+),\d+,\d+(?:,\d+,\d+)?\s+(?:monster|boss_monster|miniboss_monster)\s+[^\t]*\t\s*(\d+),(\d+)(?:,(\d+))?/;
 
 function loadSpawns(): Map<number, Map<string, { count: number; delay: number }>> {
   const out = new Map<number, Map<string, { count: number; delay: number }>>();
-  const seen = new Set<string>();
   const loadScript = (rel: string) => {
     const file = path.join(SERVER, rel);
-    if (seen.has(file) || !existsSync(file)) return;
-    seen.add(file);
+    if (!existsSync(file)) return;
     let inComment = false;
     for (const raw of readFileSync(file, "latin1").split(/\r?\n/)) {
       let line = raw;
@@ -246,7 +257,9 @@ function loadSpawns(): Map<number, Map<string, { count: number; delay: number }>
       const map = m[1];
       const mob = Number(m[2]);
       const count = Number(m[3]);
-      const delay = Number(m[4] ?? 0);
+      // Like npc_parse_mob: 5 seconds when the line has no delay, or one below mob_respawn_time
+      let delay = Number(m[4] ?? 5000);
+      if (delay < 1000) delay = 5000;
       if (!mob || !count) continue;
       const maps = out.get(mob) ?? new Map();
       const prev = maps.get(map);
@@ -254,18 +267,24 @@ function loadSpawns(): Map<number, Map<string, { count: number; delay: number }>
       out.set(mob, maps);
     }
   };
+  // The final list is made first, like the map server does: "npc: clear" drops everything listed before it, "delnpc" one file
+  const seen = new Set<string>();
+  const scripts = new Set<string>();
   const loadConfFile = (rel: string) => {
     const file = path.join(SERVER, rel);
     if (seen.has(file) || !existsSync(file)) return;
     seen.add(file);
     for (const raw of readFileSync(file, "utf8").split(/\r?\n/)) {
-      const m = /^\s*(npc|import)\s*:\s*(\S+)/.exec(raw);
+      const m = /^\s*(npc|delnpc|import)\s*:\s*(\S+)/.exec(raw);
       if (!m) continue;
       if (m[1] === "import") loadConfFile(m[2]);
-      else loadScript(m[2]);
+      else if (m[2].toLowerCase() === "clear" || m[2].toLowerCase() === "all") scripts.clear();
+      else if (m[1] === "delnpc") scripts.delete(m[2]);
+      else scripts.add(m[2]);
     }
   };
   loadConfFile(`npc/${PRERE ? "pre-re" : "re"}/scripts_main.conf`);
+  for (const rel of scripts) loadScript(rel);
   return out;
 }
 
@@ -278,7 +297,7 @@ async function main() {
   const t0 = Date.now();
   console.log("mode:", PRERE ? "pre-renewal" : "renewal");
 
-  const mobs = loadYamlDb<YamlMob>(SERVER, "db/mob_db.yml", PRERE, (m) => (typeof m.Id === "number" ? m.Id : undefined)) as Map<number, YamlMob>;
+  const mobs = loadYamlDb<YamlMob>(SERVER, "db/mob_db.yml", PRERE, (m) => (typeof m.Id === "number" ? m.Id : undefined), mergeMob) as Map<number, YamlMob>;
   const items = loadYamlDb<YamlItem>(SERVER, "db/item_db.yml", PRERE, (i) => (typeof i.Id === "number" ? i.Id : undefined)) as Map<number, YamlItem>;
   const avail = loadYamlDb<YamlAvail>(SERVER, "db/mob_avail.yml", PRERE, (a) => a.Mob);
   const ratios = loadYamlDb<YamlRatio>(SERVER, "db/mob_item_ratio.yml", PRERE, (r) => r.Item);
@@ -421,7 +440,9 @@ async function main() {
       }
       adj = ratioFor(item, m, adj);
       if (adj === 0) continue;
-      const rate = adjust(base, adj, min, max);
+      let rate = adjust(base, adj, min, max);
+      // MVP cards: the server rolls the part below 0.01% too (src/pandora/drops.cpp)
+      if (mvp && !treasure && !logDrops && min === 1 && groupOf(item.Type) === "card" && base * adj < 100) rate = (base * adj) / 100;
       drops.push({ id: item.Id, rate, noSteal: d.StealProtected || undefined });
     }
 

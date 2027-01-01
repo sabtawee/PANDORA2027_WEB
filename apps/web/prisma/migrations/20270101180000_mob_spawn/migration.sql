@@ -1,0 +1,27 @@
+-- AlterTable
+ALTER TABLE `SyncJob`
+    MODIFY `type` ENUM('CREATE_GAME_ACCOUNT', 'CHANGE_PASSWORD', 'DELIVER_REWARD', 'BAN', 'UNBAN', 'LOCK_ACCOUNT', 'UNLOCK_ACCOUNT', 'TRANSFER_ACCOUNT', 'PULL_ITEM_DB', 'APPLY_ITEM_DB', 'DELIVER_CASH', 'CANCEL_CASH', 'APPLY_ITEM_COLLECTION', 'APPLY_MOB_SPAWN') NOT NULL;
+
+-- CreateTable
+CREATE TABLE `MobSpawnEdit` (
+    `map` VARCHAR(16) NOT NULL,
+    `mobId` INTEGER NOT NULL,
+    `amount` INTEGER NULL,
+    `respawn` INTEGER NULL,
+    `updatedById` VARCHAR(191) NULL,
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    PRIMARY KEY (`map`, `mobId`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `MobSpawnRelease` (
+    `id` INTEGER NOT NULL AUTO_INCREMENT,
+    `entries` JSON NOT NULL,
+    `jobKey` VARCHAR(128) NOT NULL,
+    `createdById` VARCHAR(191) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    UNIQUE INDEX `MobSpawnRelease_jobKey_key`(`jobKey`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

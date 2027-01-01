@@ -3,6 +3,7 @@
  * game server. Both sides import these types, so a change on one side that
  * the other does not follow fails to compile.
  */
+import type { ItemColSet } from "./item-collection.ts";
 
 export const SYNC_JOB_TYPES = [
   "CREATE_GAME_ACCOUNT",
@@ -17,6 +18,7 @@ export const SYNC_JOB_TYPES = [
   "APPLY_ITEM_DB",
   "DELIVER_CASH",
   "CANCEL_CASH",
+  "APPLY_ITEM_COLLECTION",
 ] as const;
 
 export type SyncJobType = (typeof SYNC_JOB_TYPES)[number];
@@ -104,7 +106,32 @@ export type SyncJobPayloadMap = {
   APPLY_ITEM_DB: ApplyItemDbPayload;
   DELIVER_CASH: CashPayload;
   CANCEL_CASH: CashPayload;
+  APPLY_ITEM_COLLECTION: ApplyItemCollectionPayload;
 };
+
+// ───────────────────────────── Item Collection ─────────────────────────────
+
+/** Replace all sets of the in-game item book (itemcol_* tables). The map server loads them by itself. */
+export interface ApplyItemCollectionPayload {
+  /** ItemColRelease.id; the agent never writes a release older than the one in the game */
+  releaseId: number;
+  sets: ItemColSet[];
+  /** Item id → picture key of /item-img/collection/<key>.png; the agent copies the pictures for the game window */
+  pictures: Record<string, string>;
+}
+
+export interface ApplyItemCollectionResult {
+  written: boolean;
+  /** true when a newer release was already in the game, so this one was skipped */
+  skipped?: boolean;
+  sets: number;
+  /** "done" = live in the game; "pending" = the map server did not answer in time (it loads them when it starts) */
+  reload: "done" | "pending" | "not_requested";
+  /** Sets the map server refused (hidden in the game) */
+  problems: string[];
+  /** Pictures that could not be copied (the window shows a placeholder) */
+  missingPictures: number;
+}
 
 // ───────────────────────────── Item DB editor ─────────────────────────────
 

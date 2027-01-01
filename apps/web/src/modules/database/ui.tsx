@@ -3,10 +3,10 @@ import { mapImageUrl, mobImageUrl, type Mob } from "./data";
 
 export const fieldCls = "mt-1 w-full rounded-lg border border-line-strong bg-bg-sunken px-3 py-2 text-sm outline-none focus:border-gold";
 
-/** Drop chance (1/10000) as a percentage: 7000 → "70%", 1 → "0.01%". */
+/** Drop chance (1/10000) as a percentage: 7000 → "70%", 1 → "0.01%", 0.5 → "0.005%". */
 export function rateText(rate: number) {
   const pct = rate / 100;
-  return `${pct.toLocaleString("en-US", { maximumFractionDigits: 2 })}%`;
+  return `${pct.toLocaleString("en-US", { maximumFractionDigits: 3 })}%`;
 }
 
 type DatabaseTab = "monsters" | "items" | "world";

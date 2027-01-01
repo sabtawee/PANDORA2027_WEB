@@ -1,7 +1,7 @@
 /**
  * Builds the item catalog + icons the web shows for character items.
  *
- *   npm run items:build -w web -- --server D:/Github/PANDORA2027_SV --client D:/RO/RO-FREE-2026-12-16/RO-FREE-2026-12-16/Client --out ./item-assets
+ *   npm run items:build -w web -- --server D:/Github/PANDORA2027_RA --client D:/RO/RO-FREE-2026-12-16/RO-FREE-2026-12-16/Client --out ./item-assets
  *   (add --no-images to refresh only names/stats and keep the pictures already in --out)
  *
  * Reads:
@@ -299,7 +299,8 @@ async function main() {
   for (const [id, s] of serverItems) {
     const c = client.get(id);
     const info: ItemInfoJson = {
-      name: text(c?.name) || s.Name || s.AegisName || `Item #${id}`,
+      // YAML reads a name such as 1234 as a number
+      name: text(c?.name) || String(s.Name ?? s.AegisName ?? `Item #${id}`),
       unName: text(c?.unName) || undefined,
       type: s.Type ?? "Etc",
       subType: s.SubType,

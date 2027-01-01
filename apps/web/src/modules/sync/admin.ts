@@ -27,7 +27,7 @@ export function jobTarget(job: Pick<SyncJob, "type" | "payload">): string {
   const p = (job.payload ?? {}) as Record<string, unknown>;
   if (typeof p.username === "string") return p.username;
   if (typeof p.rathenaAccountId === "number") return typeof p.charId === "number" ? `account #${p.rathenaAccountId} · char #${p.charId}` : `account #${p.rathenaAccountId}`;
-  if (typeof p.releaseId === "number") return `item db #${p.releaseId}`;
+  if (typeof p.releaseId === "number") return `${job.type === "APPLY_ITEM_COLLECTION" ? "item collection" : "item db"} #${p.releaseId}`;
   return "-";
 }
 
