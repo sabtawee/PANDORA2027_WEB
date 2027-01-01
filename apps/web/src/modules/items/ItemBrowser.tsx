@@ -77,10 +77,11 @@ export function ItemBrowser({ equipment, lists, labels, locale }: { equipment: S
         {/* ───── Equipment ───── */}
         <div className="grid gap-4 md:grid-cols-3">
           {(Object.keys(equipment) as EquipGroup[]).map((g) =>
-            g !== "main" && equipment[g].every((s) => !s.item) ? null : (
-              <section key={g} className={`panel p-3 ${g === "main" ? "md:col-span-3" : ""}`}>
+            // Costume slots always show, like in the game. Shadow gear only when some is worn
+            g === "shadow" && equipment[g].every((s) => !s.item) ? null : (
+              <section key={g} className={`panel p-3 ${g !== "shadow" ? "md:col-span-3" : ""}`}>
                 <h3 className="mb-2 px-1 text-xs tracking-wide text-faint uppercase">{labels.groups[g]}</h3>
-                <ul className={`grid gap-1.5 ${g === "main" ? "sm:grid-cols-2" : ""}`}>
+                <ul className={`grid gap-1.5 ${g !== "shadow" ? "sm:grid-cols-2" : ""}`}>
                   {equipment[g].map((s) => (
                     <li key={s.name}>
                       <button
