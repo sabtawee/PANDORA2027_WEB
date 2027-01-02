@@ -1,5 +1,6 @@
 import "server-only";
 import type { SyncJobType } from "@pandora/shared";
+import { CHANGE_PASSWORD_KEY, onPasswordJobFailed } from "@/modules/game-account/password-change";
 import { prisma } from "@/core/db/prisma";
 import { getSetting } from "@/core/settings";
 import type { Prisma, SyncJob, SyncJobStatus } from "@/generated/prisma/client";
@@ -56,7 +57,10 @@ export async function listJobs(f: { status?: SyncJobStatus; type?: SyncJobType; 
           OR: [
             { id: f.q },
             { idempotencyKey: { contains: f.q } },
-            { idempotencyKey: { in: (await prisma.gameAccountLink.findMany({ where: { username: { contains: f.q } }, select: { id: true }, take: 50 })).map((l) => `create-account:${l.id}`) } },
+            ...(await prisma.gameAccountLink.findMany({ where: { username: { contains: f.q } }, select: { id: true }, take: 50 })).flatMap((l) => [
+              { idempotencyKey: `create-account:${l.id}` },
+              { idempotencyKey: { startsWith: `${CHANGE_PASSWORD_KEY}${l.id}:` } },
+            ]),
           ],
         }
       : {}),
@@ -80,7 +84,7 @@ export async function syncJobNow(id: string): Promise<SyncAdminResult> {
     const before = await tx.syncJob.findUnique({ where: { id } });
     if (!before) return { ok: false, error: "ไม่พบงานนี้" };
     if (before.status === "DONE") return { ok: false, error: "งานนี้ซิงก์สำเร็จแล้ว" };
-    if (!canRetry(before)) return { ok: false, error: "ไม่มีรหัสผ่านแล้ว (งานถูกยกเลิก) ให้ผู้เล่นสร้าง ID ใหม่" };
+    if (!canRetry(before)) return { ok: false, error: before.type === "CHANGE_PASSWORD" ? "งานเปลี่ยนรหัสที่จบแล้วทำซ้ำไม่ได้ ให้ผู้เล่นส่งคำขอใหม่" : "ไม่มีรหัสผ่านแล้ว (งานถูกยกเลิก) ให้ผู้เล่นสร้าง ID ใหม่" };
     const trade = tradeIdOf(before);
     if (trade) {
       const t = await tx.gameAccountTrade.findUnique({ where: { id: trade.tradeId }, select: { status: true } });
@@ -130,6 +134,7 @@ export async function cancelJob(id: string): Promise<SyncAdminResult> {
     await onTradeJobFailed(tx, before, "CANCELLED_BY_ADMIN");
     await onShopJobFailed(tx, before, "CANCELLED_BY_ADMIN");
     await onCashJobFailed(tx, before, "CANCELLED_BY_ADMIN");
+    await onPasswordJobFailed(tx, before, "CANCELLED_BY_ADMIN");
     return { ok: true, job, before };
   });
 }

@@ -9,7 +9,8 @@
     "dev": "tsx watch src/main.ts",
     "check": "tsx src/check.ts",
     "keygen": "tsx src/keygen.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test \"test/**/*.test.ts\""
   },
   "dependencies": {
     "@pandora/shared": "^0.1.0",

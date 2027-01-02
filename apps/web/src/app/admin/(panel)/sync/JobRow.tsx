@@ -23,9 +23,11 @@ export const TYPE_LABEL: Record<string, string> = {
 const ERROR_LABEL: Record<string, string> = {
   USERNAME_TAKEN: "ID นี้มีในเกมแล้ว",
   CANCELLED_BY_ADMIN: "แอดมินยกเลิก",
-  WRONG_PASSWORD: "รหัสผ่านผู้ขายไม่ถูกต้อง",
+  WRONG_PASSWORD: "รหัสผ่านปัจจุบันไม่ถูกต้อง",
   ACCOUNT_ONLINE: "ID ยังออนไลน์อยู่",
   NOT_LOCKED: "ID ไม่ได้ถูกล็อก",
+  ACCOUNT_LOCKED: "ID ถูกล็อกเพื่อขายอยู่",
+  ACCOUNT_NOT_FOUND: "ไม่พบ ID นี้ในเกม",
   ALREADY_PAID: "CC เข้าเกมแล้ว",
   CANCELLED: "ยกเลิกไปแล้ว",
 };

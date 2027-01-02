@@ -3,15 +3,18 @@ import { getTranslations } from "next-intl/server";
 import type { GameCharacter } from "@/generated/prisma/client";
 import { Link } from "@/core/i18n/navigation";
 import type { Locale } from "@/core/i18n/routing";
-import { createGameAccount, removeGameAccount } from "./actions";
+import { changeGamePassword, createGameAccount, removeGameAccount } from "./actions";
 import { AutoRefresh } from "./AutoRefresh";
 import { jobArt, jobName, jobTier } from "./jobs";
 import { prisma } from "@/core/db/prisma";
 import { CancelTradeButton } from "@/modules/market/CancelTradeButton";
 import { isMarketEnabled, sellBlock, type SellBlock } from "@/modules/market/service";
+import { passwordChangeState, type PasswordChangeState } from "./password-change";
 import { listGameAccounts, maxGameAccounts, type GameAccountWithCharacters } from "./service";
 
 const RESULTS = ["ok", "disabled", "username", "password", "mismatch", "taken", "limit", "banned", "rate"] as const;
+const PASSWORD_ERRORS = ["current", "password", "mismatch", "same", "disabled", "notFound", "banned", "inTrade", "pending", "rate"] as const;
+type PasswordError = (typeof PASSWORD_ERRORS)[number];
 const input = "mt-1 w-full rounded-lg border border-line-strong bg-bg-sunken px-3 py-2 outline-none focus:border-gold";
 const TIER_ACCENT = { novice: "border-l-line-strong", first: "border-l-arcane", second: "border-l-gold", trans: "border-l-gold-bright" } as const;
 
@@ -21,11 +24,14 @@ export async function GameAccountsDashboard({
   userId,
   locale,
   result,
+  passwordError,
   selectedId,
 }: {
   userId: string;
   locale: Locale;
   result?: string;
+  /** Why the last password change was refused (ChangePasswordError) */
+  passwordError?: string;
   selectedId?: string;
 }) {
   const [t, accounts, max, market] = await Promise.all([getTranslations("gameAccount"), listGameAccounts(userId), maxGameAccounts(), isMarketEnabled()]);
@@ -43,6 +49,7 @@ export async function GameAccountsDashboard({
     ? await prisma.gameAccountTrade.findUnique({ where: { id: selected.activeTradeId }, select: { id: true, status: true, sellerId: true } })
     : null;
   const cancellable = activeTrade && activeTrade.sellerId === userId && ["PENDING_LOCK", "LISTED", "LOCKED"].includes(activeTrade.status) ? activeTrade : null;
+  const passwordState = selected?.status === "ACTIVE" ? await passwordChangeState(selected.id) : null;
   const tt = await getTranslations("trade");
   const cancelSlot = cancellable ? (
     <CancelTradeButton
@@ -60,7 +67,7 @@ export async function GameAccountsDashboard({
 
   return (
     <div className="mt-8 space-y-6">
-      {accounts.some((a) => a.status === "PENDING") && <AutoRefresh />}
+      {(accounts.some((a) => a.status === "PENDING") || passwordState === "pending") && <AutoRefresh />}
 
       {shown && (
         <p
@@ -154,7 +161,11 @@ export async function GameAccountsDashboard({
             ))}
           </nav>
 
-          <AccountDetail t={t} account={selected} locale={locale} nf={nf} market={market} block={block} cancelSlot={cancelSlot} />
+          <AccountDetail t={t} account={selected} locale={locale} nf={nf} market={market} block={block} cancelSlot={cancelSlot}>
+            {selected.status === "ACTIVE" && !selected.activeTradeId && (
+              <PasswordPanel key={selected.id} t={t} linkId={selected.id} username={selected.username} locale={locale} state={passwordState} error={PASSWORD_ERRORS.find((e) => e === passwordError)} />
+            )}
+          </AccountDetail>
         </div>
       )}
     </div>
@@ -195,6 +206,7 @@ function AccountDetail({
   market,
   block,
   cancelSlot,
+  children,
 }: {
   t: T;
   account: GameAccountWithCharacters;
@@ -203,6 +215,7 @@ function AccountDetail({
   market: boolean;
   block: SellBlock | null;
   cancelSlot: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   return (
     <section className="min-w-0 space-y-4">
@@ -265,6 +278,8 @@ function AccountDetail({
         )}
       </div>
 
+      {children}
+
       {account.status === "ACTIVE" && (
         <>
           <div className="flex items-baseline justify-between px-1">
@@ -283,6 +298,75 @@ function AccountDetail({
         </>
       )}
     </section>
+  );
+}
+
+const PASSWORD_TONE = {
+  pending: "border-gold/40 bg-gold/10 text-gold-bright",
+  done: "border-success/40 bg-success/10 text-success",
+  wrong: "border-ember/40 bg-ember/10 text-ember",
+  failed: "border-ember/40 bg-ember/10 text-ember",
+} as const;
+
+/** Change this ID's game password. The agent checks the current one, so the outcome arrives a few seconds later. */
+function PasswordPanel({
+  t,
+  linkId,
+  username,
+  locale,
+  state,
+  error,
+}: {
+  t: T;
+  linkId: string;
+  username: string;
+  locale: Locale;
+  state: PasswordChangeState | null;
+  error?: PasswordError;
+}) {
+  // "Still pending" is only true until that change ends; its state then says more.
+  const notice = error && error !== "pending" ? { tone: PASSWORD_TONE.failed, text: t(`changePassword.error.${error}`) } : state ? { tone: PASSWORD_TONE[state], text: t(`changePassword.state.${state}`) } : null;
+  return (
+    <div id="password" className="scroll-mt-24 space-y-3">
+      {notice && (
+        <p role="status" className={`rounded-lg border px-4 py-2 text-sm ${notice.tone}`}>
+          {notice.text}
+        </p>
+      )}
+      {state !== "pending" && (
+        <details open={(!!error && error !== "pending") || state === "wrong"} className="panel group">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4">
+            <span className="font-medium">{t("changePassword.title")}</span>
+            <span aria-hidden className="text-muted transition-transform group-open:rotate-45">＋</span>
+          </summary>
+          <form action={changeGamePassword} className="grid gap-4 border-t border-line p-5 sm:grid-cols-2">
+            <input type="hidden" name="id" value={linkId} />
+            <input type="hidden" name="locale" value={locale} />
+            {/* Tells password managers which game ID these passwords are for */}
+            <input type="text" name="username" value={username} readOnly hidden autoComplete="username" />
+            <label className="block sm:col-span-2">
+              <span className="text-sm text-muted">{t("changePassword.current")}</span>
+              <input name="current" type="password" required maxLength={32} autoComplete="current-password" className={input} />
+              <span className="mt-1 block text-xs text-faint">{t("changePassword.forgot")}</span>
+            </label>
+            <label className="block">
+              <span className="text-sm text-muted">{t("changePassword.new")}</span>
+              <input name="password" type="password" required minLength={6} maxLength={24} autoComplete="new-password" className={input} />
+            </label>
+            <label className="block">
+              <span className="text-sm text-muted">{t("changePassword.confirm")}</span>
+              <input name="confirm" type="password" required minLength={6} maxLength={24} autoComplete="new-password" className={input} />
+            </label>
+            <span className="block text-xs text-faint sm:col-span-2">{t("passwordHint")}</span>
+            <div className="sm:col-span-2">
+              <button type="submit" className="btn-gold">
+                {t("changePassword.submit")}
+              </button>
+            </div>
+          </form>
+        </details>
+      )}
+    </div>
   );
 }
 

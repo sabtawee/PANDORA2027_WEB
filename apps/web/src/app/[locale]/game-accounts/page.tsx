@@ -31,6 +31,7 @@ export default async function GameAccountsPage({ params, searchParams }: PagePro
           userId={session.user.id}
           locale={locale}
           result={typeof sp.game === "string" ? sp.game : undefined}
+          passwordError={typeof sp.pw === "string" ? sp.pw : undefined}
           selectedId={typeof sp.id === "string" ? sp.id : undefined}
         />
       ) : (

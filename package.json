@@ -9,6 +9,8 @@
     "dev": "npm run dev -w web",
     "build": "npm run build -w web",
     "lint": "npm run lint -w web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
     "db:generate": "npm run db:generate -w web",
     "db:migrate": "npm run db:migrate -w web",
     "db:seed": "npm run db:seed -w web",

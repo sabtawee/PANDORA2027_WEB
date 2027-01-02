@@ -131,6 +131,9 @@ export default async function UserDetailPage({ params, searchParams }: PageProps
                           </button>
                         </form>
                       )}
+                      <Link href={`/admin/audit?action=game-password&target=${encodeURIComponent(link.username)}`} className="text-xs text-gold-bright hover:underline">
+                        ประวัติเปลี่ยนรหัส
+                      </Link>
                       {job && (
                         <Link href={`/admin/sync?q=${encodeURIComponent(link.username)}`} className="text-xs text-gold-bright hover:underline">
                           ดูงานซิงก์

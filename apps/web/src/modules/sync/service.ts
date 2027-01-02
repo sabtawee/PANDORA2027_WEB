@@ -9,6 +9,7 @@ import {
 } from "@pandora/shared";
 import { prisma } from "@/core/db/prisma";
 import type { Prisma, SyncJob } from "@/generated/prisma/client";
+import { onPasswordJobDone, onPasswordJobFailed } from "@/modules/game-account/password-change";
 import { onTradeJobDone, onTradeJobFailed, shouldAbandonJob } from "@/modules/market/service";
 import { cashJobBlocked, onCashJobDone, onCashJobFailed } from "@/modules/cash/service";
 import { onShopJobDone, onShopJobFailed, shopJobBlocked } from "@/modules/shop/service";
@@ -84,11 +85,12 @@ function backoffMs(attempts: number) {
 /**
  * Drop secrets from a job that will never run again (DONE or cancelled).
  * A FAILED job keeps its sealed password so an admin can retry it; only the
- * agent's private key can open it anyway.
+ * agent's private key can open it anyway. Password changes are the exception:
+ * run later, one could undo a newer password, so they are scrubbed on failure too.
  */
 export function scrub(payload: Prisma.JsonValue): Prisma.InputJsonValue {
-  if (payload && typeof payload === "object" && !Array.isArray(payload) && "sealedPassword" in payload) {
-    return { ...payload, sealedPassword: "" };
+  if (payload && typeof payload === "object" && !Array.isArray(payload)) {
+    return Object.fromEntries(Object.entries(payload).map(([k, v]) => [k, k.startsWith("sealed") ? "" : v])) as Prisma.InputJsonObject;
   }
   return payload as Prisma.InputJsonValue;
 }
@@ -118,6 +120,7 @@ export async function ackJob(id: string, ack: SyncJobAck): Promise<AckOutcome> {
       await onTradeJobDone(tx, job, ack.result);
       await onShopJobDone(tx, job);
       await onCashJobDone(tx, job);
+      await onPasswordJobDone(tx, job);
       return "ok";
     }
 
@@ -126,7 +129,7 @@ export async function ackJob(id: string, ack: SyncJobAck): Promise<AckOutcome> {
     await tx.syncJob.update({
       where: { id },
       data: giveUp
-        ? { status: "FAILED", lockedAt: null, lastError: error }
+        ? { status: "FAILED", lockedAt: null, lastError: error, ...(job.type === "CHANGE_PASSWORD" ? { payload: scrub(job.payload) } : {}) }
         : { status: "PENDING", lockedAt: null, lastError: error, nextRunAt: new Date(Date.now() + backoffMs(job.attempts)) },
     });
     if (giveUp) {
@@ -134,6 +137,7 @@ export async function ackJob(id: string, ack: SyncJobAck): Promise<AckOutcome> {
       await onTradeJobFailed(tx, job, error);
       await onShopJobFailed(tx, job, error);
       await onCashJobFailed(tx, job, error);
+      await onPasswordJobFailed(tx, job, error);
     }
     return "ok";
   });

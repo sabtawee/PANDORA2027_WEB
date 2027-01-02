@@ -35,8 +35,10 @@ export interface CreateGameAccountPayload {
   sex: "M" | "F";
 }
 
+/** Both sealed. The agent checks the current password before it writes the new one. */
 export interface ChangePasswordPayload {
   rathenaAccountId: number;
+  sealedCurrentPassword: string;
   sealedPassword: string;
 }
 
@@ -236,12 +238,14 @@ export interface CreateGameAccountResult {
 export const SYNC_ERRORS = {
   USERNAME_TAKEN: "USERNAME_TAKEN",
   BAD_PASSWORD: "BAD_PASSWORD",
-  /** Seller's ownership proof did not match the game password */
+  /** LOCK_ACCOUNT / CHANGE_PASSWORD: the current password given did not match the game */
   WRONG_PASSWORD: "WRONG_PASSWORD",
   /** A character is still logged in; the lock stays and the job retries */
   ACCOUNT_ONLINE: "ACCOUNT_ONLINE",
   ACCOUNT_NOT_FOUND: "ACCOUNT_NOT_FOUND",
   NOT_LOCKED: "NOT_LOCKED",
+  /** CHANGE_PASSWORD: the ID is frozen for a sale */
+  ACCOUNT_LOCKED: "ACCOUNT_LOCKED",
   /** DELIVER_REWARD: the character is gone, being deleted, or not on that account */
   CHAR_NOT_FOUND: "CHAR_NOT_FOUND",
   BAD_PAYLOAD: "BAD_PAYLOAD",

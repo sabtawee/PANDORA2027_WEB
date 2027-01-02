@@ -1,10 +1,11 @@
 import "server-only";
-import { GAME_PASSWORD_RE, GAME_USERNAME_RE } from "@pandora/shared";
+import { GAME_USERNAME_RE } from "@pandora/shared";
 import { seal } from "@pandora/shared/crypto";
 import { prisma } from "@/core/db/prisma";
 import { getSetting } from "@/core/settings";
 import { Prisma } from "@/generated/prisma/client";
 import { CREATE_ACCOUNT_KEY, enqueueJob, scrub } from "@/modules/sync/service";
+import { validGamePassword } from "./password-rules";
 
 /** Game IDs one web member may own (pending + active); set in admin → Settings. */
 export async function maxGameAccounts() {
@@ -40,10 +41,8 @@ export async function requestGameAccount(
   const publicKey = process.env.SYNC_AGENT_PUBLIC_KEY;
   if (!publicKey || !(await isGameAccountEnabled())) return { ok: false, error: "disabled" };
   if (!GAME_USERNAME_RE.test(input.username)) return { ok: false, error: "username" };
-  if (!GAME_PASSWORD_RE.test(input.password)) return { ok: false, error: "password" };
+  if (!validGamePassword(input.password, input.username)) return { ok: false, error: "password" };
   if (input.password !== input.confirm) return { ok: false, error: "mismatch" };
-  // rAthena compares case-insensitively; don't let the password equal the ID.
-  if (input.password.toLowerCase() === input.username.toLowerCase()) return { ok: false, error: "password" };
 
   const user = await prisma.user.findUniqueOrThrow({ where: { id: userId }, select: { email: true, status: true } });
   if (user.status !== "ACTIVE") return { ok: false, error: "banned" };

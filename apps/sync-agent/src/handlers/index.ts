@@ -2,6 +2,7 @@ import type { SyncJobDTO, SyncJobType } from "@pandora/shared";
 import type { AgentConfig } from "../env.ts";
 import { lockAccount, transferAccount, unlockAccount } from "./account-lock.ts";
 import { cancelCash, deliverCash } from "./cash.ts";
+import { changePassword } from "./change-password.ts";
 import { createGameAccount } from "./create-account.ts";
 import { deliverReward } from "./deliver-reward.ts";
 import { applyItemCollection } from "./item-collection.ts";
@@ -15,6 +16,7 @@ type Handler<T extends SyncJobType> = (job: SyncJobDTO<T>, cfg: AgentConfig) => 
  */
 export const handlers: { [T in SyncJobType]?: Handler<T> } = {
   CREATE_GAME_ACCOUNT: async (job, cfg) => ({ ...(await createGameAccount(job, cfg)) }),
+  CHANGE_PASSWORD: async (job, cfg) => ({ ...(await changePassword(job, cfg)) }),
   DELIVER_REWARD: async (job, cfg) => ({ ...(await deliverReward(job, cfg)) }),
   LOCK_ACCOUNT: async (job, cfg) => ({ ...(await lockAccount(job, cfg)) }),
   UNLOCK_ACCOUNT: async (job) => ({ ...(await unlockAccount(job)) }),

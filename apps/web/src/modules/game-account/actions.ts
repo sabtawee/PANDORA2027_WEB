@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/core/auth";
 import { routing } from "@/core/i18n/routing";
 import { rateLimit } from "@/core/security/rate-limit";
+import { requestPasswordChange } from "./password-change";
 import { removeFailedGameAccount, requestGameAccount } from "./service";
 
 function backLocale(formData: FormData) {
@@ -29,6 +30,22 @@ export async function createGameAccount(formData: FormData) {
   });
   revalidatePath(`/${locale}/game-accounts`);
   redirect(`/${locale}/game-accounts?game=${res.ok ? "ok" : res.error}`);
+}
+
+export async function changeGamePassword(formData: FormData) {
+  const locale = backLocale(formData);
+  const session = await auth();
+  if (!session?.user) redirect(`/${locale}/login`);
+  const id = String(formData.get("id") ?? "");
+  // Limits and ownership are checked inside, so that refused tries reach the audit log too.
+  const res = await requestPasswordChange(session.user.id, id, {
+    current: String(formData.get("current") ?? ""),
+    password: String(formData.get("password") ?? ""),
+    confirm: String(formData.get("confirm") ?? ""),
+  });
+  revalidatePath(`/${locale}/game-accounts`);
+  const q = new URLSearchParams({ id, ...(res.ok ? {} : { pw: res.error }) });
+  redirect(`/${locale}/game-accounts?${q}#password`);
 }
 
 export async function removeGameAccount(formData: FormData) {

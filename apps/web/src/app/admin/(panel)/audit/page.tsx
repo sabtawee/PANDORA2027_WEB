@@ -14,6 +14,33 @@ const OP: Record<AuditOp, { label: string; tone: "success" | "danger" | "gold" |
   SECURITY: { label: "ความปลอดภัย", tone: "danger" },
 };
 
+/** Readable names for actions that players do themselves, and why one was refused. */
+const ACTION_LABEL: Record<string, string> = {
+  "game-password.requested": "ขอเปลี่ยนรหัส ID เกม",
+  "game-password.changed": "เปลี่ยนรหัส ID เกมสำเร็จ",
+  "game-password.rejected": "เปลี่ยนรหัส ID เกมไม่สำเร็จ",
+};
+const REASON: Record<string, string> = {
+  WRONG_PASSWORD: "รหัสเดิมไม่ถูกต้อง",
+  ACCOUNT_LOCKED: "ID ถูกล็อกเพื่อขายอยู่",
+  ACCOUNT_NOT_FOUND: "ไม่พบ ID ในเกม",
+  CANCELLED_BY_ADMIN: "แอดมินยกเลิกงาน",
+  current: "รหัสเดิมผิดรูปแบบ",
+  password: "รหัสใหม่ไม่ผ่านกฎ",
+  mismatch: "รหัสยืนยันไม่ตรง",
+  same: "รหัสใหม่เหมือนเดิม",
+  disabled: "ระบบ ID เกมปิดอยู่",
+  notFound: "ไม่ใช่ ID ของผู้เล่นนี้ หรือยังไม่พร้อมใช้",
+  banned: "บัญชีเว็บถูกแบน",
+  inTrade: "ID อยู่ระหว่างซื้อขาย",
+  pending: "มีคำขอเดิมค้างอยู่",
+  rate: "ลองบ่อยเกินไป",
+};
+const reasonOf = (data: unknown) => {
+  const r = data && typeof data === "object" ? (data as Record<string, unknown>).reason : undefined;
+  return typeof r === "string" ? (REASON[r] ?? r) : "";
+};
+
 const IGNORED = new Set(["updatedAt", "createdAt"]);
 const show = (v: unknown) => (v === undefined ? "—" : typeof v === "string" ? v : JSON.stringify(v));
 
@@ -33,6 +60,8 @@ export default async function AuditPage({ searchParams }: PageProps<"/admin/audi
   const action = str("action");
   const target = str("target");
   const adminId = str("admin");
+  const player = str("player");
+  const ip = str("ip");
   const op = str("op") in OP ? (str("op") as AuditOp) : undefined;
   const page = Math.max(1, Number(sp.page) || 1);
 
@@ -41,6 +70,8 @@ export default async function AuditPage({ searchParams }: PageProps<"/admin/audi
     ...(target ? { target } : {}),
     ...(adminId ? { adminId } : {}),
     ...(op ? { op } : {}),
+    ...(player ? { actor: { OR: [{ id: player }, { email: { contains: player } }, { name: { contains: player } }] } } : {}),
+    ...(ip ? { ip } : {}),
   };
   const [total, rows, actions, admins] = await Promise.all([
     prisma.auditLog.count({ where }),
@@ -60,9 +91,9 @@ export default async function AuditPage({ searchParams }: PageProps<"/admin/audi
 
   return (
     <>
-      <PageTitle sub="ทุกการเพิ่ม ลบ แก้ไขในหลังบ้าน ใครทำ เมื่อไร จากไหน และค่าก่อน → หลัง">Audit Log</PageTitle>
+      <PageTitle sub="ทุกการเพิ่ม ลบ แก้ไขในหลังบ้าน และการเปลี่ยนรหัส ID เกมของผู้เล่น ใครทำ เมื่อไร จากไหน">Audit Log</PageTitle>
 
-      <form className="mb-4 grid gap-2 sm:grid-cols-5">
+      <form className="mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         <select name="admin" defaultValue={adminId} className={inputCls}>
           <option value="">แอดมินทุกคน</option>
           {admins.map((a) => (
@@ -78,10 +109,12 @@ export default async function AuditPage({ searchParams }: PageProps<"/admin/audi
         <select name="action" defaultValue={action} className={inputCls}>
           <option value="">ทุกการกระทำ</option>
           {actions.map((a) => (
-            <option key={a.action} value={a.action}>{a.action}</option>
+            <option key={a.action} value={a.action}>{ACTION_LABEL[a.action] ?? a.action}</option>
           ))}
         </select>
-        <input name="target" defaultValue={target} placeholder="target (id / key)" className={inputCls} />
+        <input name="target" defaultValue={target} placeholder="target (ID เกม / id / key)" className={inputCls} />
+        <input name="player" defaultValue={player} placeholder="ผู้เล่น (อีเมล / ชื่อ / user id)" className={inputCls} />
+        <input name="ip" defaultValue={ip} placeholder="IP" className={inputCls} />
         <button className="btn-gold px-5 py-2 text-sm">กรอง</button>
       </form>
 
@@ -94,7 +127,8 @@ export default async function AuditPage({ searchParams }: PageProps<"/admin/audi
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <span className="text-xs whitespace-nowrap text-faint">{fmtDate(r.createdAt)}</span>
                   <Badge tone={OP[r.op].tone}>{OP[r.op].label}</Badge>
-                  <code className="text-xs text-gold-bright">{r.action}</code>
+                  {ACTION_LABEL[r.action] ? <span className="text-xs text-gold-bright">{ACTION_LABEL[r.action]}</span> : <code className="text-xs text-gold-bright">{r.action}</code>}
+                  {r.action === "game-password.rejected" && <span className="text-xs text-ember">{reasonOf(r.data)}</span>}
                   {r.target && (
                     <Link href={`?target=${encodeURIComponent(r.target)}`} className="truncate text-xs text-muted hover:underline">
                       {r.target}
@@ -104,11 +138,11 @@ export default async function AuditPage({ searchParams }: PageProps<"/admin/audi
                     {r.admin ? (
                       <Link href={`?admin=${r.admin.id}`} className="hover:underline">@{r.admin.username}</Link>
                     ) : r.actor ? (
-                      <span title="บัญชีผู้เล่น (ก่อนมีบัญชีแอดมินแยก)">{r.actor.email}</span>
+                      <Link href={`/admin/users/${r.actor.id}`} title="บัญชีผู้เล่น" className="hover:underline">{r.actor.email ?? r.actor.id}</Link>
                     ) : (
                       "system"
                     )}
-                    {r.ip && <span className="text-faint"> · {r.ip}</span>}
+                    {r.ip && <> · <Link href={`?ip=${encodeURIComponent(r.ip)}`} className="text-faint hover:underline">{r.ip}</Link></>}
                   </span>
                 </div>
 
@@ -154,7 +188,7 @@ export default async function AuditPage({ searchParams }: PageProps<"/admin/audi
           })}
         </ul>
         {rows.length === 0 && <p className="py-6 text-center text-sm text-faint">ไม่มีรายการ</p>}
-        <Pager page={page} pages={Math.max(1, Math.ceil(total / PAGE_SIZE))} params={{ action, target, admin: adminId, op: op ?? "" }} />
+        <Pager page={page} pages={Math.max(1, Math.ceil(total / PAGE_SIZE))} params={{ action, target, admin: adminId, op: op ?? "", player, ip }} />
       </Card>
     </>
   );

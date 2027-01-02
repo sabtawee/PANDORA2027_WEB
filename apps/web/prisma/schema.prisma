@@ -604,7 +604,7 @@ model AuditLog {
   id        String   @id @default(cuid())
   /// Staff member who made the change (null = system)
   adminId   String?
-  /// Legacy: player-account admins before staff accounts existed
+  /// Player who did it themselves (game password changes), or a player-account admin from before staff accounts
   actorId   String?
   op        AuditOp  @default(ACTION)
   action    String   @db.VarChar(80)

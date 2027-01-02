@@ -372,6 +372,32 @@
       "deleting": "This character is being deleted",
       "viewItems": "View items"
     },
+    "changePassword": {
+      "title": "Change this ID's password",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "submit": "Change password",
+      "forgot": "Forgot your current password? Contact the staff to have it reset.",
+      "state": {
+        "pending": "Changing the password in the game. This page updates by itself — it usually takes a few seconds.",
+        "done": "Password changed. Use the new one the next time you log in to the game.",
+        "wrong": "The current password is not correct. Your password was not changed.",
+        "failed": "The password could not be changed and is still the old one. Try again or contact the staff."
+      },
+      "error": {
+        "current": "The current password is not correct",
+        "password": "The new password must be 6–24 characters with no spaces, and not the same as the ID",
+        "mismatch": "The new passwords do not match",
+        "same": "The new password must be different from the current one",
+        "disabled": "Changing passwords is not open yet",
+        "notFound": "This game ID was not found in your account",
+        "banned": "This account cannot change game passwords",
+        "inTrade": "This ID is in a trade, so its password can't be changed",
+        "pending": "A password change is still being processed. Please wait a moment.",
+        "rate": "Too many tries. Try again in a few minutes"
+      }
+    },
     "sell": "Sell / transfer this ID",
     "inTrade": "In a trade",
     "viewTrade": "View trade",
