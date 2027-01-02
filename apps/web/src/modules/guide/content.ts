@@ -660,7 +660,7 @@ const th = {
     steps: [
       { title: "อัปเดตเกม", body: "เปิดเกมผ่าน Pandora Patcher ให้ได้แพตช์ล่าสุด ไม่ต้องรับเควสหรือคุยกับ NPC ก่อน ทุกตัวละครเริ่มสะสมได้ทันที" },
       { title: "สะสมแต้ม", body: "ฆ่ามอนสเตอร์ได้แต้มนักล่า ฆ่าผู้เล่นในปราสาทตอน War ได้แต้มนักฆ่า พิมพ์ @title เพื่อดูแต้มและแต้มที่ยังขาด" },
-      { title: "ถึงขั้นแล้วได้โบนัสทันที", body: "ไม่ต้องล็อกอินใหม่ ไอคอนรูปธนู (นักล่า) หรือหัวกะโหลก (นักฆ่า) ขึ้นที่แถบสถานะ ต่อจากไอคอน VIP" },
+      { title: "ถึงขั้นแล้วได้โบนัสทันที", body: "ไม่ต้องล็อกอินใหม่ ไอคอนรูปธนู (นักล่า) หรือหัวกะโหลก (นักฆ่า) ขึ้นที่แถบสถานะ ต่อจากไอคอน VIP เลขมุมไอคอนคือขั้นของคุณ ชี้ที่ไอคอนเพื่อดูโบนัสและแต้มของขั้นถัดไป" },
       { title: "เลือกฉายาที่จะโชว์", body: "เลือกที่หน้าต่างอุปกรณ์ แท็บหัวข้อ หรือพิมพ์ @title ตามด้วยเลขในรายการ พิมพ์ @title 0 ถ้าไม่อยากโชว์" },
     ] satisfies Point[],
     tiers: "ขั้นฉายาและโบนัส",
@@ -1355,7 +1355,7 @@ const en: GuideContent = {
     steps: [
       { title: "Update the game", body: "Start the game through Pandora Patcher to get the newest patch. There is no quest and no NPC to see first, every character can start right away" },
       { title: "Collect points", body: "Killing monsters gives Hunter points. Killing players in a castle during the War gives Killer points. Type @title to see your points and what the next title needs" },
-      { title: "The bonus starts at once", body: "No need to log in again. A bow (Hunter) or a skull (Killer) appears with your status icons, right after the VIP icon" },
+      { title: "The bonus starts at once", body: "No need to log in again. A bow (Hunter) or a skull (Killer) appears with your status icons, right after the VIP icon. The number in its corner is your tier. Point at it to see the bonus and the points of the next tier" },
       { title: "Choose the title to show", body: "Pick it in the title tab of the equipment window, or type @title and a number of the list. @title 0 shows none" },
     ],
     tiers: "Titles and bonuses",
