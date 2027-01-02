@@ -3,6 +3,7 @@ import raw from "./data.json";
 import jobRaw from "./job-change.json";
 import job2Raw from "./job-change-2.json";
 import quizRaw from "./job-quiz.json";
+import titlesRaw from "./titles.json";
 import { EN_MISSIONS, EN_REWARD_WORDS, EN_RUNE_WORDS, EN_SETS } from "./en";
 
 /**
@@ -100,6 +101,10 @@ export const partyTiers = raw.party.tiers as GuidePartyTier[];
 
 /** Party PvP 3v3: times in seconds, cooldown, buff and fight in minutes, exp and drop in % */
 export const pvp = raw.pvp;
+
+export type GuideTitle = { name: string; points: number; bonus: number; announce: boolean };
+/** Titles of hunters and killers, made by `npm run guide:titles -w web`. Party is the extra % per further member */
+export const titles = titlesRaw;
 
 const firstRune = raw.runes[0] as GuideRuneSet;
 

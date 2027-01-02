@@ -17,6 +17,7 @@ const PUBLIC_PATHS = [
   { path: "/guide/item-reform", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/guide/party-bonus", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/guide/party-pvp", priority: 0.7, changeFrequency: "weekly" as const },
+  { path: "/guide/titles", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/guide/kafra-membership", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/pvp", priority: 0.5, changeFrequency: "daily" as const },
   { path: "/war", priority: 0.6, changeFrequency: "weekly" as const },

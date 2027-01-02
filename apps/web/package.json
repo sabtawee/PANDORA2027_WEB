@@ -19,7 +19,8 @@
     "news:sample": "tsx scripts/seed-sample-news.ts",
     "items:build": "tsx scripts/items/build.ts",
     "mobs:build": "tsx scripts/mobs/build.ts",
-    "guide:build": "node scripts/guide/build.mjs"
+    "guide:build": "node scripts/guide/build.mjs",
+    "guide:titles": "node scripts/guide/titles.mjs"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",
